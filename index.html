@@ -1084,6 +1084,50 @@
   .dropzone.dragover { border-color: var(--celadon); background: rgba(168, 194, 185, 0.14); }
   .dropzone-title { font-size: 0.9375rem; font-weight: 600; margin-bottom: 4px; }
   .dropzone-sub { font-size: 0.8125rem; color: var(--dim); margin-bottom: 12px; }
+  .dropzone-plus {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 10px;
+    border-radius: 999px;
+    border: 1px solid var(--rule-glaze);
+    background: rgba(168, 194, 185, 0.1);
+    color: var(--celadon);
+    font-size: 1.35rem;
+    line-height: 38px;
+    text-align: center;
+  }
+  .opt-fold {
+    margin: 12px 0 14px;
+    border-radius: 18px;
+    border: 1px solid var(--rule);
+    background: rgba(20, 28, 26, 0.42);
+    overflow: hidden;
+  }
+  .opt-fold summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 16px;
+    font-size: 0.84rem;
+    color: var(--ru);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .opt-fold summary::-webkit-details-marker { display: none; }
+  .opt-fold summary::after {
+    content: "⌄";
+    font-size: 1rem;
+    color: var(--dim);
+    transition: transform 200ms var(--ease);
+  }
+  .opt-fold[open] summary::after { transform: rotate(180deg); }
+  .opt-fold-body {
+    padding: 2px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
   .upload-meter { display: none; padding: 14px 16px; border-radius: var(--r-sm); border: 1px solid var(--rule); background: #141b19; margin-bottom: 16px; }
   .upload-meter.show { display: block; }
   .meter-head { display: flex; justify-content: space-between; font-size: 0.8125rem; margin-bottom: 8px; }
@@ -1783,61 +1827,41 @@
   <div class="drawer-shade" onclick="closeDrawer('transferDrawer')"></div>
   <div class="drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="transferDrawerTitle">
     <div class="drawer-head">
-      <button type="button" class="drawer-brand-btn" onclick="openContact()" aria-label="点击查看大七Seven7cx联系方式">
+      <button type="button" class="drawer-brand-btn" onclick="openContact()" aria-label="查看大七Seven7cx联系方式">
         <img class="brand-logo js-brand-logo" alt="大七Seven7cx LOGO" decoding="async">
-        <div>
-          <h3 class="drawer-title" id="transferDrawerTitle" data-i18n="trTitle">私人放映室 · 加密交付台</h3>
-          <div class="drawer-sub" data-i18n="trSub">多文件与文字打包上传 · 品牌短链与访问时效管理（点击头像联系本人）</div>
-        </div>
+        <h3 class="drawer-title" id="transferDrawerTitle" data-i18n="trTitle">私人放映室</h3>
       </button>
       <button class="close-btn" onclick="closeDrawer('transferDrawer')" data-i18n="closeBtn">关闭 ✕</button>
     </div>
 
     <div class="transfer-bar">
-      <span class="drawer-sub" id="transferStatusText" data-i18n="trStatus">私人片库通道 · 凭主人密钥解锁</span>
+      <span class="drawer-sub" id="transferStatusText" data-i18n="trStatus">输入密钥解锁</span>
       <div style="display:inline-flex;align-items:center;gap:8px;">
-        <button type="button" class="btn-outline" id="refreshSharesBtn" style="display:none;min-height:34px;padding:0 12px;" onclick="loadRemoteShares()" data-i18n="trRefresh">刷新</button>
-        <button type="button" class="btn-outline" id="lockOutBtn" style="display:none;min-height:34px;padding:0 12px;" onclick="lockWorkbench()" data-i18n="lockOut">锁定退出</button>
+        <button type="button" class="btn-outline" id="refreshSharesBtn" style="display:none;min-height:32px;padding:0 12px;font-size:0.78rem;" onclick="loadRemoteShares()" data-i18n="trRefresh">刷新</button>
+        <button type="button" class="btn-outline" id="lockOutBtn" style="display:none;min-height:32px;padding:0 12px;font-size:0.78rem;" onclick="lockWorkbench()" data-i18n="lockOut">锁定</button>
       </div>
     </div>
 
     <div id="transferNotice" class="transfer-notice" role="status" aria-live="polite"></div>
 
     <div id="transferLocked" class="lock-box">
-      <h4 style="font-family:var(--font-serif);font-size:1.125rem;margin-bottom:6px;" data-i18n="lockH">主人身份验证</h4>
-      <p class="drawer-sub" data-i18n="lockP">仅限大七Seven7cx本人上传母片与管理审片权限</p>
+      <h4 style="font-family:var(--font-serif);font-size:1.125rem;margin-bottom:14px;" data-i18n="lockH">身份验证</h4>
       <form id="ownerAuthForm" onsubmit="unlockOwner(event)" autocomplete="off">
-        <input type="password" id="ownerPassInput" class="text-input" placeholder="请输入主人通行密钥" aria-label="通行密钥" autocomplete="current-password" required>
+        <input type="password" id="ownerPassInput" class="text-input" placeholder="输入密钥" aria-label="密钥" autocomplete="current-password" required>
         <div id="lockErr" class="lock-err"></div>
-        <button type="submit" id="ownerAuthBtn" class="btn-celadon" style="width:100%;" data-i18n="lockBtn">验证并进入工作台</button>
+        <button type="submit" id="ownerAuthBtn" class="btn-celadon" style="width:100%;" data-i18n="lockBtn">解锁进入</button>
       </form>
     </div>
 
     <div id="transferUnlocked" style="display:none;">
-      <div class="dropzone" id="dropzone" onclick="document.getElementById('filePicker').click()">
+      <div class="dropzone" id="dropzone" style="padding:24px 18px;" onclick="document.getElementById('filePicker').click()">
         <input type="file" id="filePicker" multiple style="display:none;" onchange="handlePickedFile(this.files)">
-        <div class="dropzone-title" data-i18n="dzTitle">拖入多个视频、图片、音频或资料，或点击连续选取</div>
-        <div class="dropzone-sub" id="pickedFileText" data-i18n="dzSub">支持原片无损多文件打包（单文件上限 2 GB）· 支持图片画廊与视频快播</div>
-        <button type="button" class="btn-outline" onclick="event.stopPropagation(); document.getElementById('filePicker').click();" data-i18n="dzPick">选取或追加多个文件</button>
+        <div class="dropzone-plus">+</div>
+        <div class="dropzone-title" style="margin-bottom:4px;" data-i18n="dzTitle">选择文件</div>
+        <div class="dropzone-sub" id="pickedFileText" style="margin-bottom:0;" data-i18n="dzSub">视频 · 图片 · 音频 · 资料</div>
       </div>
 
       <div id="fileQueue" class="file-queue" style="display:none;"></div>
-
-      <div class="form-row">
-        <div>
-          <label class="field-label" for="bundleTitleInput" data-i18n="bTitleLabel">交付包标题（留空取首文件名）</label>
-          <input id="bundleTitleInput" class="text-input" maxlength="120" placeholder="例如：《一城方圆》终版交付">
-        </div>
-        <div>
-          <label class="field-label" for="bundleSlugInput" data-i18n="bSlugLabel">自定义短链后缀（可选，留空自动生成）</label>
-          <input id="bundleSlugInput" class="text-input" maxlength="32" placeholder="如 ycfy → /Seven7cx/ycfy">
-        </div>
-      </div>
-
-      <div style="margin-bottom:14px;">
-        <label class="field-label" for="bundleNoteInput" data-i18n="bNoteLabel">交付文字说明（可选，支持多行，收件方一键复制）</label>
-        <textarea id="bundleNoteInput" class="textarea-input" maxlength="8000" placeholder="可附版本说明、交付清单、审片重点或宣发配文…"></textarea>
-      </div>
 
       <div class="upload-meter" id="uploadMeter">
         <div class="meter-head">
@@ -1847,38 +1871,41 @@
         <div class="meter-track"><div class="meter-fill" id="uploadFill"></div></div>
       </div>
 
-      <div class="form-row">
-        <div>
-          <span class="field-label" data-i18n="expLabel">访问有效期</span>
-          <div class="segmented" role="group" aria-label="有效期">
-            <button type="button" class="seg-btn expiry-btn" data-val="24h" aria-pressed="false" onclick="pickExpiry(this)">24小时</button>
-            <button type="button" class="seg-btn expiry-btn" data-val="7d" aria-pressed="true" onclick="pickExpiry(this)">7天</button>
-            <button type="button" class="seg-btn expiry-btn" data-val="30d" aria-pressed="false" onclick="pickExpiry(this)">30天</button>
-            <button type="button" class="seg-btn expiry-btn" data-val="never" aria-pressed="false" onclick="pickExpiry(this)">永久</button>
-          </div>
-        </div>
-        <div>
-          <label class="field-label" for="extractCodeInput" data-i18n="codeLabel">提取码（4–8位，留空免密）</label>
-          <div class="code-flex">
-            <input id="extractCodeInput" class="text-input" value="" maxlength="8" placeholder="留空免密直开">
-            <button type="button" class="btn-outline" onclick="regenCode()" data-i18n="codeRand">随机</button>
-          </div>
+      <div style="margin:12px 0;">
+        <div class="segmented" role="group" aria-label="有效期">
+          <button type="button" class="seg-btn expiry-btn" data-val="24h" aria-pressed="false" onclick="pickExpiry(this)">24小时</button>
+          <button type="button" class="seg-btn expiry-btn" data-val="7d" aria-pressed="true" onclick="pickExpiry(this)">7天</button>
+          <button type="button" class="seg-btn expiry-btn" data-val="30d" aria-pressed="false" onclick="pickExpiry(this)">30天</button>
+          <button type="button" class="seg-btn expiry-btn" data-val="never" aria-pressed="false" onclick="pickExpiry(this)">永久</button>
         </div>
       </div>
 
-      <button type="button" id="uploadSubmitBtn" class="btn-celadon" style="width:100%;" onclick="startRealUpload()" data-i18n="genBtn">上传并签发品牌短链</button>
+      <details class="opt-fold" id="moreOptionsFold">
+        <summary data-i18n="optSummary">更多设置（标题 · 文字 · 短链名 · 提取码）</summary>
+        <div class="opt-fold-body">
+          <input id="bundleTitleInput" class="text-input" maxlength="120" placeholder="标题（选填）">
+          <div class="code-flex">
+            <input id="bundleSlugInput" class="text-input" maxlength="32" placeholder="短链后缀，如 ycfy">
+            <input id="extractCodeInput" class="text-input" style="max-width:116px;" value="" maxlength="8" placeholder="提取码">
+            <button type="button" class="btn-outline" style="min-height:42px;padding:0 12px;" onclick="regenCode()" data-i18n="codeRand">随机</button>
+          </div>
+          <textarea id="bundleNoteInput" class="textarea-input" style="min-height:84px;" maxlength="12000" placeholder="文字说明（选填，超 500 字自动折叠）"></textarea>
+        </div>
+      </details>
+
+      <button type="button" id="uploadSubmitBtn" class="btn-celadon" style="width:100%;" onclick="startRealUpload()" data-i18n="genBtn">上传并生成短链</button>
 
       <div id="issuedBanner" class="issued-banner">
-        <div style="font-size:0.78rem;color:var(--ok);font-weight:600;">交付包已签发，品牌短链已复制</div>
+        <div style="font-size:0.78rem;color:var(--ok);font-weight:600;">已生成并复制短链</div>
         <div id="issuedUrlText" class="issued-url"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="btn-outline" style="min-height:34px;padding:0 14px;" id="issuedCopyBtn">再次复制短链</button>
-          <a class="btn-outline" style="min-height:34px;padding:0 14px;display:inline-flex;align-items:center;" id="issuedPreviewBtn" href="#" target="_blank" rel="noopener noreferrer">打开分享页预览 ↗</a>
+          <button type="button" class="btn-outline" style="min-height:34px;padding:0 14px;" id="issuedCopyBtn">复制</button>
+          <a class="btn-outline" style="min-height:34px;padding:0 14px;display:inline-flex;align-items:center;" id="issuedPreviewBtn" href="#" target="_blank" rel="noopener noreferrer">打开预览 ↗</a>
         </div>
       </div>
 
       <div class="shares-block">
-        <div class="shares-title" data-i18n="sharesH">已签发交付包</div>
+        <div class="shares-title" data-i18n="sharesH">已发短链</div>
         <div id="shareList"></div>
       </div>
     </div>
@@ -2157,14 +2184,12 @@ const I18N = {
     ch06Left: '陆 · 联络', contactH2: '下一帧光影，<br><span>随时同行。</span>', contactPill: '一键加微信',
     chWxMp: '微信公众号', chMailCn: '中国大陆常用邮箱', chMailIntl: '国际常用邮箱', copyBtn: '复制', replayBtn: '重看开场',
     closeBtn: '关闭 ✕', noteHeading: '导演阐述与分集编目',
-    trTitle: '私人放映室 · 加密交付台', trSub: '多文件与文字打包上传 · 品牌短链与访问时效管理（点击头像联系本人）',
-    trStatus: '私人片库通道 · 凭主人密钥解锁', trRefresh: '刷新', lockOut: '锁定退出',
-    lockH: '主人身份验证', lockP: '仅限大七Seven7cx本人上传母片与管理审片权限', lockBtn: '验证并进入工作台',
-    dzTitle: '拖入多个视频、图片、音频或资料，或点击连续选取', dzSub: '支持原片无损多文件打包（单文件上限 2 GB）· 支持图片画廊与视频快播',
-    dzPick: '选取或追加多个文件', bTitleLabel: '交付包标题（留空取首文件名）', bSlugLabel: '自定义短链后缀（可选，留空自动生成）',
-    bNoteLabel: '交付文字说明（可选，支持多行，收件方一键复制）',
-    expLabel: '访问有效期', codeLabel: '提取码（4–8位，留空免密）', codeRand: '随机',
-    genBtn: '上传并签发品牌短链', sharesH: '已签发交付包',
+    trTitle: '私人放映室',
+    trStatus: '输入密钥解锁', trRefresh: '刷新', lockOut: '锁定',
+    lockH: '身份验证', lockBtn: '解锁进入',
+    dzTitle: '选择文件', dzSub: '视频 · 图片 · 音频 · 资料',
+    optSummary: '更多设置（标题 · 文字 · 短链名 · 提取码）', codeRand: '随机',
+    genBtn: '上传并生成短链', sharesH: '已发短链',
     vTitle: '审片专席与开源器物', vSub: '重点项目编目、企划预约观摩与公开开源仓库直达',
     cmTitle: '联系大七Seven7cx', cmHint: '微信扫一扫或长按识别，备注来意即可',
     reqScreener: '联系获取高清样片 / 预约观摩 ↗'
@@ -2228,14 +2253,12 @@ const I18N = {
     ch06Left: 'VI · CONTACT', contactH2: 'Next frame,<br><span>one message away.</span>', contactPill: 'Connect on WeChat',
     chWxMp: 'WeChat Official Account', chMailCn: 'Mainland China Email', chMailIntl: 'International Email', copyBtn: 'Copy', replayBtn: 'Replay Opening',
     closeBtn: 'Close ✕', noteHeading: "Director's Note & Catalog",
-    trTitle: 'Private Screening Room', trSub: 'Multi-file bundles, delivery notes, branded short links (tap avatar to contact)',
-    trStatus: 'Private Vault · Owner Passcode Required', trRefresh: 'Refresh', lockOut: 'Lock & Sign Out',
-    lockH: 'Owner Verification', lockP: 'Restricted to Seven7cx for uploads and screening permissions', lockBtn: 'Verify & Unlock',
-    dzTitle: 'Drop multiple videos, images, audio, or files — or tap to add', dzSub: 'Lossless multi-file bundles (up to 2 GB/file) · Instant HD gallery & playback',
-    dzPick: 'Choose or Add Files', bTitleLabel: 'Bundle Title (defaults to first file)', bSlugLabel: 'Custom Short Slug (optional)',
-    bNoteLabel: 'Delivery Note (optional, multi-line with 1-tap copy)',
-    expLabel: 'Access Window', codeLabel: 'Passcode (4–8 chars, blank for open)', codeRand: 'Random',
-    genBtn: 'Upload & Issue Branded Link', sharesH: 'Active Delivery Bundles',
+    trTitle: 'Screening Room',
+    trStatus: 'Passcode Required', trRefresh: 'Refresh', lockOut: 'Lock',
+    lockH: 'Verification', lockBtn: 'Unlock',
+    dzTitle: 'Select Files', dzSub: 'Video · Photo · Audio · File',
+    optSummary: 'More Options (Title · Note · Slug · Code)', codeRand: 'Rand',
+    genBtn: 'Upload & Create Link', sharesH: 'Active Links',
     vTitle: 'Screening Desk & Open Tools', vSub: 'Selected catalogs, screener bookings, and public GitHub repositories',
     cmTitle: 'Connect with Seven7cx', cmHint: 'Scan or long-press the QR code in WeChat',
     reqScreener: 'Request Screener / Book Viewing ↗'
@@ -2468,12 +2491,12 @@ function showTransferNotice(msg, isWarn) {
 function updateQuotaStatus(used, max) {
   const el = document.getElementById('transferStatusText');
   if (!el) return;
-  if (typeof used === 'number' && typeof max === 'number' && max > 0) {
+  if (typeof used === 'number') {
     el.textContent = lang === 'zh'
-      ? `片库已连接 · 已用 ${formatMediaBytes(used)} / ${formatMediaBytes(max)}`
-      : `Vault Connected · ${formatMediaBytes(used)} / ${formatMediaBytes(max)}`;
+      ? `已用 ${formatMediaBytes(used)}`
+      : `Used ${formatMediaBytes(used)}`;
   } else if (getOwnerToken()) {
-    el.textContent = lang === 'zh' ? '片库已解锁 · 主人通道' : 'Vault Unlocked · Owner';
+    el.textContent = lang === 'zh' ? '已解锁' : 'Unlocked';
   } else {
     el.textContent = I18N[lang].trStatus;
   }
@@ -2624,16 +2647,11 @@ function removeQueuedFile(idx) {
 function handlePickedFile(files) {
   if (!files || !files.length) return;
   showTransferNotice('', false);
-  let skipped = 0;
   for (const f of Array.from(files)) {
-    if (f.size > 2 * 1024 * 1024 * 1024) { skipped++; continue; }
     selectedUploadFiles.push(f);
   }
   const fp = document.getElementById('filePicker');
   if (fp) fp.value = '';
-  if (skipped > 0) {
-    showTransferNotice(lang === 'zh' ? `有 ${skipped} 个文件超出 2 GB 单文件上限，已自动跳过。` : `${skipped} file(s) exceeded the 2 GB per-file limit.`, true);
-  }
   renderFileQueue();
 }
 async function loadRemoteShares() {
