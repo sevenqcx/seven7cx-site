@@ -3313,9 +3313,10 @@ function formatShareCopy(item, mode) {
     return item.code ? `${item.shareUrl}#${item.code}` : item.shareUrl;
   }
   const title = item.title || item.filename || '作品交付';
+  const wrappedTitle = /^[《「【]/.test(title) ? title : `《${title}》`;
   return item.code
-    ? `《${title}》\n链接：${item.shareUrl}\n提取码：${item.code}`
-    : `《${title}》\n链接：${item.shareUrl}`;
+    ? `${wrappedTitle}\n链接：${item.shareUrl}\n提取码：${item.code}`
+    : `${wrappedTitle}\n链接：${item.shareUrl}`;
 }
 function copyShareById(id, mode) {
   const item = remoteShares.find(it => it.id === id);
