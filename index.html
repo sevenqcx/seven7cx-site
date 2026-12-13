@@ -1211,6 +1211,139 @@
     border-color: rgba(136, 190, 154, 0.45);
     color: var(--ok);
   }
+  .share-card-wrap {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .share-card-wrap:last-child { border-bottom: none; }
+  .share-card-wrap .share-row { padding: 0; border-bottom: none; }
+  .manage-btn.is-open {
+    background: var(--celadon);
+    color: #0e1312;
+    border-color: var(--celadon);
+    font-weight: 600;
+  }
+  .manage-panel {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid var(--rule-glaze);
+    background: rgba(16, 23, 21, 0.88);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .manage-sec-lbl {
+    font-size: 0.74rem;
+    color: var(--ru);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .manage-files {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .manage-file-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 11px;
+    border: 1px solid var(--rule);
+    background: rgba(10, 14, 13, 0.65);
+    font-size: 0.8rem;
+  }
+  .manage-file-meta {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .manage-file-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--xuan);
+  }
+  .manage-file-size {
+    font-size: 0.72rem;
+    color: var(--dim);
+    flex-shrink: 0;
+  }
+  .manage-mini-acts {
+    display: inline-flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .mini-pill {
+    min-height: 26px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border: 1px solid var(--rule-glaze);
+    font-size: 0.74rem;
+    color: var(--celadon);
+  }
+  .mini-pill:hover { background: rgba(207, 224, 215, 0.14); }
+  .mini-pill.danger {
+    border-color: rgba(217, 115, 103, 0.36);
+    color: var(--danger);
+  }
+  .mini-pill.danger:hover { background: rgba(217, 115, 103, 0.14); }
+  .manage-upload-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .manage-edit-row {
+    display: grid;
+    grid-template-columns: 1fr 122px;
+    gap: 8px;
+  }
+  .manage-input {
+    width: 100%;
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid var(--rule-glaze);
+    background: #0f1513;
+    color: var(--xuan);
+    font-size: 0.84rem;
+  }
+  .manage-textarea {
+    width: 100%;
+    min-height: 70px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--rule-glaze);
+    background: #0f1513;
+    color: var(--xuan);
+    font: inherit;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .manage-save-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .manage-meter {
+    display: none;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+    background: #0f1513;
+    font-size: 0.76rem;
+  }
+  .manage-meter.show { display: block; }
   .upload-meter { display: none; padding: 14px 16px; border-radius: var(--r-sm); border: 1px solid var(--rule); background: #141b19; margin-bottom: 16px; }
   .upload-meter.show { display: block; }
   .meter-head { display: flex; justify-content: space-between; font-size: 0.8125rem; margin-bottom: 8px; }
@@ -1996,6 +2129,7 @@
 
       <div class="shares-block">
         <div class="shares-title" data-i18n="sharesH">已发短链</div>
+        <input type="file" id="manageFilePicker" style="display:none;" onchange="handleManageFilesPicked(this.files)">
         <div id="shareList"></div>
       </div>
     </div>
@@ -2365,6 +2499,8 @@ let selectedUploadFiles = [];
 let uploadInFlight = false;
 let remoteShares = [];
 let lastIssuedBundle = null;
+let expandedManageId = null;
+let manageUploadCtx = null;
 const MEDIA_API_BASE = 'https://60.205.160.193:18443';
 const SESS_TOKEN_KEY = 's7_media_token';
 const SESS_EXP_KEY = 's7_media_exp';
@@ -2804,9 +2940,9 @@ async function loadRemoteShares() {
     );
   }
 }
-function uploadSingleFileXhr(bundleId, file, tok, onProgress) {
+function uploadSingleFileXhr(bundleId, file, tok, onProgress, extraParams) {
   return new Promise((resolve, reject) => {
-    const qs = new URLSearchParams({ filename: file.name });
+    const qs = new URLSearchParams({ filename: file.name, ...(extraParams || {}) });
     const xhr = new XMLHttpRequest();
     xhr.open('POST', MEDIA_API_BASE + '/api/bundles/' + encodeURIComponent(bundleId) + '/files?' + qs.toString(), true);
     xhr.setRequestHeader('Authorization', 'Bearer ' + tok);
@@ -2912,7 +3048,7 @@ async function startRealUpload() {
         const ratio = Math.min(1, loaded / Math.max(1, total));
         fill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
         pctEl.textContent = Math.round(ratio * 100) + '% · ' + formatMediaBytes(loaded) + ' / ' + formatMediaBytes(total);
-      });
+      }, { replaceMode: 'append' });
       if (upRes.status === 401) {
         setOwnerToken('', 0);
         syncTransferDrawerView();
@@ -3015,6 +3151,8 @@ async function extendBundleTtl(id, ttl, selectEl) {
 async function revokeRemoteShare(id, btn) {
   const tok = getOwnerToken();
   if (!tok) return;
+  const confirmMsg = lang === 'zh' ? '删除此链接并清理云端文件？' : 'Delete this link and remove all cloud files?';
+  if (!window.confirm(confirmMsg)) return;
   if (btn) btn.disabled = true;
   try {
     const resp = await fetchWithTimeout(MEDIA_API_BASE + '/api/bundles/' + encodeURIComponent(id), {
@@ -3029,17 +3167,145 @@ async function revokeRemoteShare(id, btn) {
     }
     const data = await resp.json().catch(() => ({}));
     if (!resp.ok || !data.ok) {
-      showToast(data.error || (lang === 'zh' ? '撤销失败' : 'Revoke failed'));
+      showToast(data.error || (lang === 'zh' ? '删除失败' : 'Delete failed'));
       if (btn) btn.disabled = false;
       return;
     }
+    if (expandedManageId === id) expandedManageId = null;
     remoteShares = remoteShares.filter(it => it.id !== id);
     updateQuotaStatus(data.diskUsedBytes, data.maxQuotaBytes);
     renderShares();
-    showToast(lang === 'zh' ? '已撤销交付包并彻底清理全部原文件' : 'Bundle revoked & files deleted');
+    showToast(lang === 'zh' ? '已删除短链并清理云端原文件' : 'Link deleted & files removed');
   } catch {
-    showToast(lang === 'zh' ? '网络异常，暂未完成撤销' : 'Network error');
+    showToast(lang === 'zh' ? '网络异常，暂未完成删除' : 'Network error');
     if (btn) btn.disabled = false;
+  }
+}
+function toggleManageBundle(id) {
+  expandedManageId = expandedManageId === id ? null : id;
+  renderShares();
+}
+function triggerManageUpload(bundleId, mode, replaceFileId) {
+  if (uploadInFlight) { showToast(lang === 'zh' ? '有文件正在上传，请稍候' : 'Upload in progress'); return; }
+  const picker = document.getElementById('manageFilePicker');
+  if (!picker) return;
+  manageUploadCtx = { bundleId, mode: mode || 'replace', replaceFileId: replaceFileId || '' };
+  picker.multiple = !replaceFileId;
+  picker.value = '';
+  picker.click();
+}
+async function handleManageFilesPicked(files) {
+  if (!files || !files.length || !manageUploadCtx) return;
+  const tok = getOwnerToken();
+  if (!tok) { syncTransferDrawerView(); return; }
+  const { bundleId, mode, replaceFileId } = manageUploadCtx;
+  const list = Array.from(files);
+  uploadInFlight = true;
+  const meter = document.getElementById('mgMeter-' + bundleId);
+  const meterTxt = document.getElementById('mgMeterTxt-' + bundleId);
+  const meterFill = document.getElementById('mgMeterFill-' + bundleId);
+  if (meter) meter.classList.add('show');
+  let replacedTotal = 0;
+  try {
+    for (let i = 0; i < list.length; i++) {
+      const f = list[i];
+      if (meterTxt) meterTxt.textContent = (lang === 'zh' ? `上传中 (${i + 1}/${list.length}) ` : `Uploading (${i + 1}/${list.length}) `) + f.name;
+      if (meterFill) meterFill.style.transform = 'scaleX(0)';
+      const extra = { replaceMode: mode };
+      if (replaceFileId && i === 0) extra.replaceFileId = replaceFileId;
+      const upRes = await uploadSingleFileXhr(bundleId, f, tok, (loaded, total) => {
+        const ratio = Math.min(1, loaded / Math.max(1, total));
+        if (meterFill) meterFill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        if (meterTxt) meterTxt.textContent = `${f.name} · ${Math.round(ratio * 100)}%`;
+      }, extra);
+      if (upRes.status === 401) {
+        setOwnerToken('', 0);
+        syncTransferDrawerView();
+        return;
+      }
+      if (upRes.status < 200 || upRes.status >= 300 || !upRes.data?.ok) {
+        showToast(upRes.data?.error || (lang === 'zh' ? '上传失败' : 'Upload failed'));
+        return;
+      }
+      replacedTotal += Number(upRes.data.replacedCount || 0);
+      remoteShares = remoteShares.map(it => it.id === bundleId ? upRes.data.bundle : it);
+      updateQuotaStatus(upRes.data.diskUsedBytes, upRes.data.maxQuotaBytes);
+    }
+    renderShares();
+    const tip = replacedTotal > 0
+      ? (lang === 'zh' ? `已原地替换 ${replacedTotal} 个旧文件，短链不变` : `Replaced ${replacedTotal} file(s) in place`)
+      : (lang === 'zh' ? `已更新 ${list.length} 个文件，短链不变` : `Updated ${list.length} file(s)`);
+    showToast(tip);
+  } catch {
+    showToast(lang === 'zh' ? '网络异常，上传中断' : 'Upload interrupted');
+  } finally {
+    uploadInFlight = false;
+    manageUploadCtx = null;
+    if (meter) meter.classList.remove('show');
+  }
+}
+async function deleteSingleBundleFile(bundleId, fileId, filename, btn) {
+  const tok = getOwnerToken();
+  if (!tok) return;
+  const msg = lang === 'zh' ? `确定从该短链删除「${filename}」并清理云端文件？` : `Delete "${filename}" from this link?`;
+  if (!window.confirm(msg)) return;
+  if (btn) btn.disabled = true;
+  try {
+    const resp = await fetchWithTimeout(
+      MEDIA_API_BASE + '/api/bundles/' + encodeURIComponent(bundleId) + '/files/' + encodeURIComponent(fileId),
+      { method: 'DELETE', mode: 'cors', headers: { Authorization: 'Bearer ' + tok } },
+      8000
+    );
+    if (resp.status === 401) { setOwnerToken('', 0); syncTransferDrawerView(); return; }
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || !data.ok) {
+      showToast(data.error || (lang === 'zh' ? '删除文件失败' : 'Failed to delete file'));
+      if (btn) btn.disabled = false;
+      return;
+    }
+    remoteShares = remoteShares.map(it => it.id === bundleId ? data.bundle : it);
+    updateQuotaStatus(data.diskUsedBytes, data.maxQuotaBytes);
+    renderShares();
+    showToast(lang === 'zh' ? '已删除该文件并释放云端空间' : 'File deleted');
+  } catch {
+    showToast(lang === 'zh' ? '网络异常，删除失败' : 'Network error');
+    if (btn) btn.disabled = false;
+  }
+}
+async function saveBundleEdits(bundleId, btn) {
+  const tok = getOwnerToken();
+  if (!tok) return;
+  const titleEl = document.getElementById('mgTitle-' + bundleId);
+  const codeEl = document.getElementById('mgCode-' + bundleId);
+  const noteEl = document.getElementById('mgNote-' + bundleId);
+  const title = (titleEl?.value || '').trim();
+  const rawCode = (codeEl?.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const note = (noteEl?.value || '').trim();
+  if (rawCode && (rawCode.length < 4 || rawCode.length > 8)) {
+    showToast(lang === 'zh' ? '提取码需为 4–8 位字母或数字（留空免密）' : 'Code must be 4–8 chars or blank');
+    return;
+  }
+  if (btn) { btn.disabled = true; btn.textContent = lang === 'zh' ? '保存中…' : 'Saving…'; }
+  try {
+    const resp = await fetchWithTimeout(MEDIA_API_BASE + '/api/bundles/' + encodeURIComponent(bundleId), {
+      method: 'PATCH',
+      mode: 'cors',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
+      body: JSON.stringify({ title, note, code: rawCode })
+    }, 8000);
+    if (resp.status === 401) { setOwnerToken('', 0); syncTransferDrawerView(); return; }
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || !data.ok) {
+      showToast(data.error || (lang === 'zh' ? '保存失败' : 'Save failed'));
+      return;
+    }
+    remoteShares = remoteShares.map(it => it.id === bundleId ? data.bundle : it);
+    renderShares();
+    showToast(lang === 'zh' ? '已原地保存修改，短链不变' : 'Changes saved');
+  } catch {
+    showToast(lang === 'zh' ? '网络异常，保存未完成' : 'Network error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = lang === 'zh' ? '保存修改' : 'Save'; }
   }
 }
 function formatShareCopy(item, mode) {
@@ -3111,26 +3377,74 @@ function renderShares() {
     const cnt = Number(s.fileCount ?? (s.files ? s.files.length : 1));
     const bytes = Number(s.totalBytes ?? s.sizeBytes ?? 0);
     const previewHref = s.code ? `${s.shareUrl}#${s.code}` : s.shareUrl;
+    const isOpen = expandedManageId === s.id;
+    const filesHtml = (s.files || []).length
+      ? (s.files || []).map(f => `
+          <div class="manage-file-row">
+            <div class="manage-file-meta">
+              <span class="manage-file-name" title="${escHtml(f.filename)}">${escHtml(f.filename)}</span>
+              <span class="manage-file-size">${escHtml(formatMediaBytes(f.sizeBytes))}</span>
+            </div>
+            <div class="manage-mini-acts">
+              <button type="button" class="mini-pill" onclick="triggerManageUpload('${escHtml(s.id)}','replace','${escHtml(f.fileId)}')">${lang === 'zh' ? '换' : 'Swap'}</button>
+              <button type="button" class="mini-pill danger" onclick="deleteSingleBundleFile('${escHtml(s.id)}','${escHtml(f.fileId)}','${escHtml(f.filename).replace(/'/g, '')}', this)">${lang === 'zh' ? '删' : 'Del'}</button>
+            </div>
+          </div>`).join('')
+      : `<div style="font-size:0.78rem;color:var(--dim);padding:4px 2px;">${lang === 'zh' ? '当前暂无文件，可点下方上传' : 'No files yet'}</div>`;
+    const manageHtml = isOpen ? `
+      <div class="manage-panel">
+        <div>
+          <div class="manage-sec-lbl">
+            <span>${lang === 'zh' ? '包内文件（同名/同内容自动去重替换）' : 'Files (auto-dedup replace)'}</span>
+            <span>${cnt} 项</span>
+          </div>
+          <div class="manage-files">${filesHtml}</div>
+        </div>
+        <div class="manage-upload-bar">
+          <button type="button" class="btn-outline" style="min-height:32px;padding:0 12px;border-color:var(--celadon);color:var(--celadon);" onclick="triggerManageUpload('${escHtml(s.id)}','replace','')">${lang === 'zh' ? '替换上传' : 'Replace File'}</button>
+          <button type="button" class="btn-outline" style="min-height:32px;padding:0 12px;" onclick="triggerManageUpload('${escHtml(s.id)}','append','')">${lang === 'zh' ? '追加文件' : 'Append File'}</button>
+        </div>
+        <div class="manage-meter" id="mgMeter-${escHtml(s.id)}">
+          <div id="mgMeterTxt-${escHtml(s.id)}" style="margin-bottom:5px;color:var(--celadon);">上传中…</div>
+          <div class="meter-track"><div class="meter-fill" id="mgMeterFill-${escHtml(s.id)}"></div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="manage-sec-lbl" style="margin-bottom:0;"><span>${lang === 'zh' ? '原地编辑文字与提取码（短链不变）' : 'Edit Title, Note & Code'}</span></div>
+          <div class="manage-edit-row">
+            <input id="mgTitle-${escHtml(s.id)}" class="manage-input" maxlength="120" value="${escHtml(s.title || '')}" placeholder="标题">
+            <input id="mgCode-${escHtml(s.id)}" class="manage-input" inputmode="numeric" maxlength="8" value="${escHtml(s.code || '')}" placeholder="提取码(留空免密)" style="text-align:center;letter-spacing:0.1em;">
+          </div>
+          <textarea id="mgNote-${escHtml(s.id)}" class="manage-textarea" maxlength="12000" placeholder="文字说明（选填，超 500 字自动折叠）">${escHtml(s.note || '')}</textarea>
+          <div class="manage-save-row">
+            <span style="font-size:0.74rem;color:var(--dim);">/Seven7cx/${escHtml(s.id)}</span>
+            <button type="button" class="btn-celadon" style="min-height:34px;padding:0 18px;font-size:0.82rem;" onclick="saveBundleEdits('${escHtml(s.id)}', this)">${lang === 'zh' ? '保存修改' : 'Save'}</button>
+          </div>
+        </div>
+      </div>` : '';
     return `
-      <div class="share-row">
-        <div class="share-info">
-          <div class="share-name" title="${escHtml(s.title || s.filename)}"><span class="kind-pill">${kindLabel}</span>${escHtml(s.title || s.filename)}</div>
-          <div class="share-meta">${cnt} 项 · ${escHtml(formatMediaBytes(bytes))} · ${escHtml(formatMediaRemain(s.expiresAt))} · 码 ${codeText} · ${canDl ? '可下载' : '禁下载'}</div>
+      <div class="share-card-wrap">
+        <div class="share-row">
+          <div class="share-info">
+            <div class="share-name" title="${escHtml(s.title || s.filename)}"><span class="kind-pill">${kindLabel}</span>${escHtml(s.title || s.filename)}</div>
+            <div class="share-meta">${cnt} 项 · ${escHtml(formatMediaBytes(bytes))} · ${escHtml(formatMediaRemain(s.expiresAt))} · 码 ${codeText} · ${canDl ? '可下载' : '禁下载'}</div>
+          </div>
+          <div class="share-actions">
+            <button type="button" class="btn-outline manage-btn ${isOpen ? 'is-open' : ''}" style="min-height:32px;padding:0 11px;" onclick="toggleManageBundle('${escHtml(s.id)}')">${isOpen ? (lang === 'zh' ? '收起' : 'Done') : (lang === 'zh' ? '管理' : 'Edit')}</button>
+            <button type="button" class="btn-outline" style="min-height:32px;padding:0 11px;" onclick="copyShareById('${escHtml(s.id)}','pass')">${lang === 'zh' ? '复制口令' : 'Copy'}</button>
+            ${s.code ? `<button type="button" class="btn-outline" style="min-height:32px;padding:0 11px;" onclick="copyShareById('${escHtml(s.id)}','direct')">${lang === 'zh' ? '免密链' : 'Direct'}</button>` : ''}
+            <a class="btn-outline" style="min-height:32px;padding:0 11px;display:inline-flex;align-items:center;" href="${escHtml(previewHref)}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '预览 ↗' : 'Open ↗'}</a>
+            <button type="button" class="dl-state-btn ${canDl ? 'is-allowed' : ''}" onclick="toggleBundleDownload('${escHtml(s.id)}', ${canDl ? 'false' : 'true'}, this)">${canDl ? (lang === 'zh' ? '可下载' : 'DL On') : (lang === 'zh' ? '禁下载' : 'No DL')}</button>
+            <select class="ttl-select" aria-label="续期" onchange="extendBundleTtl('${escHtml(s.id)}', this.value, this)">
+              <option value="">${lang === 'zh' ? '续期…' : 'Extend…'}</option>
+              <option value="24h">24小时</option>
+              <option value="7d">7天</option>
+              <option value="30d">30天</option>
+              <option value="never">永久</option>
+            </select>
+            <button type="button" class="btn-revoke" style="min-height:32px;" onclick="revokeRemoteShare('${escHtml(s.id)}', this)">${lang === 'zh' ? '删除' : 'Delete'}</button>
+          </div>
         </div>
-        <div class="share-actions">
-          <button type="button" class="btn-outline" style="min-height:32px;padding:0 11px;" onclick="copyShareById('${escHtml(s.id)}','pass')">${lang === 'zh' ? '复制口令' : 'Copy'}</button>
-          ${s.code ? `<button type="button" class="btn-outline" style="min-height:32px;padding:0 11px;" onclick="copyShareById('${escHtml(s.id)}','direct')">${lang === 'zh' ? '免密链' : 'Direct'}</button>` : ''}
-          <a class="btn-outline" style="min-height:32px;padding:0 11px;display:inline-flex;align-items:center;" href="${escHtml(previewHref)}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '预览 ↗' : 'Open ↗'}</a>
-          <button type="button" class="dl-state-btn ${canDl ? 'is-allowed' : ''}" onclick="toggleBundleDownload('${escHtml(s.id)}', ${canDl ? 'false' : 'true'}, this)">${canDl ? (lang === 'zh' ? '可下载' : 'DL On') : (lang === 'zh' ? '禁下载' : 'No DL')}</button>
-          <select class="ttl-select" aria-label="续期" onchange="extendBundleTtl('${escHtml(s.id)}', this.value, this)">
-            <option value="">${lang === 'zh' ? '续期…' : 'Extend…'}</option>
-            <option value="24h">24小时</option>
-            <option value="7d">7天</option>
-            <option value="30d">30天</option>
-            <option value="never">永久</option>
-          </select>
-          <button type="button" class="btn-revoke" style="min-height:32px;" onclick="revokeRemoteShare('${escHtml(s.id)}', this)">${lang === 'zh' ? '撤销' : 'Revoke'}</button>
-        </div>
+        ${manageHtml}
       </div>`;
   }).join('');
 }
