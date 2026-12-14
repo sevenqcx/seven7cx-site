@@ -320,6 +320,21 @@
     border-color: var(--ink);
     background: rgba(255, 255, 255, 0.92);
   }
+  .btn-screening {
+    border-color: rgba(184, 51, 39, 0.34);
+    background: rgba(255, 252, 246, 0.72);
+  }
+  .btn-screening:hover {
+    border-color: var(--vermilion);
+    color: var(--vermilion);
+  }
+  .screening-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--vermilion);
+    flex-shrink: 0;
+  }
 
   /* Act 2: Architectural Editorial Scan Title (Laser-Synced Vertical Rail) */
   .scan-copy {
@@ -1215,8 +1230,8 @@
       text-wrap: balance;
       max-width: 100%;
     }
-    .hero-cta-row { margin-top: 20px; gap: 10px; }
-    .btn-primary, .btn-ghost { height: 42px; padding: 0 22px; }
+    .hero-cta-row { margin-top: 20px; gap: 8px; }
+    .btn-primary, .btn-ghost { height: 40px; padding: 0 16px; font-size: 0.84rem; }
     .scan-copy { top: 13%; transform: none; gap: 14px; }
     .scan-words { gap: 16px; }
     .scan-cn { font-size: clamp(1.95rem, 8.2vw, 2.3rem); }
@@ -1818,6 +1833,7 @@
         <p class="hero-desc" data-i18n="hero_desc">导演 · 文化史诗与生成式影像，十五亿全域播放。</p>
         <div class="hero-cta-row">
           <a href="#craft" class="btn-primary" data-i18n="hero_btn_works">代表作</a>
+          <button type="button" class="btn-ghost btn-screening" id="heroTransferBtn"><span class="screening-dot" aria-hidden="true"></span><span data-i18n="hero_btn_screening">专属放映厅</span></button>
           <button type="button" class="btn-ghost" id="heroContactBtn" data-i18n="hero_btn_contact">一键联络</button>
         </div>
       </div>
@@ -2293,7 +2309,7 @@
       nav_craft: '影像工艺', nav_impact: '盛誉实绩', nav_relay: '专属放映厅', nav_honors: '荣誉与问答', nav_contact: '联络', nav_cta: '一键联络',
       hero_sub: '光影重叙东方万象',
       hero_desc: '导演 · 文化史诗与生成式影像，十五亿全域播放。',
-      hero_btn_works: '代表作', hero_btn_contact: '一键联络',
+      hero_btn_works: '代表作', hero_btn_screening: '专属放映厅', hero_btn_contact: '一键联络',
       sw_1: '观象', sw_2: '造境', sw_3: '成片',
       ctrl_explore: '探索', ctrl_3d: '白模扫描', ctrl_sound_off: '声音已关', ctrl_sound_on: '原声已开',
       craft_h2: '从构想到成片。',
@@ -2325,7 +2341,7 @@
       nav_craft: 'Craft', nav_impact: 'Impact', nav_relay: 'Screening', nav_honors: 'Honors & FAQ', nav_contact: 'Contact', nav_cta: 'Contact',
       hero_sub: 'Reimagining Oriental Epics in Cinema',
       hero_desc: 'Director · Cultural epics & generative cinema, 1.5B+ views.',
-      hero_btn_works: 'Works', hero_btn_contact: 'Contact',
+      hero_btn_works: 'Works', hero_btn_screening: 'Screening Room', hero_btn_contact: 'Contact',
       sw_1: 'Vision', sw_2: 'Craft', sw_3: 'Cinema',
       ctrl_explore: 'Explore', ctrl_3d: 'Clay scan', ctrl_sound_off: 'Sound off', ctrl_sound_on: 'Sound on',
       craft_h2: 'From concept to 4K master.',
@@ -4050,6 +4066,8 @@ if (dz) {
 
 
   document.getElementById('relayTransferBtn').addEventListener('click', openTransferDrawer);
+  const heroTransferBtn = document.getElementById('heroTransferBtn');
+  if (heroTransferBtn) heroTransferBtn.addEventListener('click', openTransferDrawer);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeDrawer('transferDrawer');
   });
