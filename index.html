@@ -75,7 +75,7 @@
     display: flex;
     align-items: center;
     padding: 0 var(--gutter);
-    transition: background-color 240ms var(--ease), border-color 240ms var(--ease), color 240ms var(--ease);
+    transition: background-color 520ms var(--ease), border-color 520ms var(--ease), color 520ms var(--ease);
     border-bottom: 1px solid transparent;
   }
   .site-header.theme-light { color: var(--ink); }
@@ -170,7 +170,7 @@
     align-items: center;
     background: var(--ink);
     color: var(--white);
-    transition: transform 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease);
+    transition: transform 180ms var(--ease), background-color 480ms var(--ease), color 480ms var(--ease);
   }
   .site-header.theme-dark .nav-cta,
   .site-header.theme-red .nav-cta {
@@ -2930,8 +2930,16 @@
   }
   function handleAutoplayUnlock(e) {
     if (!soundOn) { unbindAudioUnlock(); return; }
-    if (e && e.target && e.target.closest && e.target.closest('#soundBtn')) return;
+    const dr = document.getElementById('transferDrawer');
+    if (dr && dr.classList.contains('open')) { silenceForScreeningRoom(); return; }
+    if (e && e.target && e.target.closest && e.target.closest('#soundBtn, #heroTransferBtn, #relayTransferBtn, #transferDrawer')) return;
     startPlayback();
+  }
+  function silenceForScreeningRoom() {
+    soundOn = false;
+    unbindAudioUnlock();
+    fadeAudio(0.0, true);
+    syncSoundUI();
   }
   function toggleSound() {
     if (!soundOn) {
@@ -2987,11 +2995,11 @@
   const drawHeroDust = initDustCanvas('heroDustCanvas');
   const drawFooterDust = initDustCanvas('footerDustCanvas');
 
-  /* ── Act 3 Cinematic Atmospheric Planet Horizon ── */
+  /* ── Act 3 → Act 4 Seamless Curved Song-Paper Planetary Horizon (Zero Flat Seam) ── */
   const planetCvs = document.getElementById('planetCanvas');
   const planetCtx = planetCvs.getContext('2d');
   const pStars = Array.from({ length: 100 }, () => ({
-    x: Math.random(), y: Math.random() * 0.84, r: 0.5 + Math.random() * 1.25, a: 0.14 + Math.random() * 0.54
+    x: Math.random(), y: Math.random() * 0.78, r: 0.5 + Math.random() * 1.25, a: 0.14 + Math.random() * 0.54
   }));
   function resizePlanet() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -3004,24 +3012,48 @@
     const W = planetCvs.clientWidth, H = planetCvs.clientHeight;
     if (!W || !H) return;
     planetCtx.clearRect(0, 0, W, H);
+
+    // Subtle twinkling deep-space stars above the horizon
     for (const s of pStars) {
       const tw = s.a * (0.65 + 0.35 * Math.sin(t * 0.0012 + s.x * 22));
       planetCtx.fillStyle = `rgba(255,255,255,${tw.toFixed(3)})`;
       planetCtx.fillRect(s.x * W, s.y * H, s.r, s.r);
     }
-    const cx = W * 0.5, cy = H + W * 0.94;
-    const rad = W * 0.98;
-    const glow = planetCtx.createRadialGradient(cx, cy, rad * 0.935, cx, cy, rad * 1.075);
-    glow.addColorStop(0.0, 'rgba(7,8,10,1)');
-    glow.addColorStop(0.38, 'rgba(182,42,26,0.48)');
-    glow.addColorStop(0.50, 'rgba(255,158,92,0.92)');
-    glow.addColorStop(0.55, 'rgba(255,222,182,0.58)');
-    glow.addColorStop(0.66, 'rgba(217,56,41,0.16)');
-    glow.addColorStop(1.0, 'rgba(7,8,10,0)');
+
+    // Exact circle passing through (0, H), (W/2, H - sag), (W, H) so dome merges seamlessly into Act 4 #F3EFE6
+    const halfW = W * 0.5;
+    const sag = Math.min(98, Math.max(36, W * 0.082));
+    const R = (halfW * halfW + sag * sag) / (2 * sag);
+    const cx = halfW;
+    const cy = H - sag + R;
+
+    // 1. Luminous atmospheric twilight corona glowing into deep space along the exact dome arc
+    const coronaPad = Math.min(168, H * 0.44);
+    const glow = planetCtx.createRadialGradient(cx, cy, Math.max(1, R - 18), cx, cy, R + coronaPad);
+    glow.addColorStop(0.00, 'rgba(243, 239, 230, 1)');
+    glow.addColorStop(0.10, 'rgba(255, 224, 186, 0.94)');
+    glow.addColorStop(0.22, 'rgba(235, 118, 60, 0.66)');
+    glow.addColorStop(0.42, 'rgba(184, 51, 39, 0.24)');
+    glow.addColorStop(0.68, 'rgba(151, 176, 172, 0.07)');
+    glow.addColorStop(1.00, 'rgba(7, 8, 10, 0)');
     planetCtx.fillStyle = glow;
+    planetCtx.fillRect(0, 0, W, H);
+
+    // 2. Solid Song Xuan-paper planetary dome body flowing directly into Act 4 (#F3EFE6) with zero hard edge
+    planetCtx.save();
     planetCtx.beginPath();
-    planetCtx.arc(cx, cy, rad * 1.075, Math.PI * 1.14, Math.PI * 1.86);
+    planetCtx.arc(cx, cy, R, Math.PI, Math.PI * 2);
+    planetCtx.lineTo(W, H + 4);
+    planetCtx.lineTo(0, H + 4);
+    planetCtx.closePath();
+    const domeGrad = planetCtx.createRadialGradient(cx, cy, Math.max(1, R - 42), cx, cy, R + 2);
+    domeGrad.addColorStop(0.0, '#F3EFE6');
+    domeGrad.addColorStop(0.72, '#F3EFE6');
+    domeGrad.addColorStop(0.95, '#FBF3E6');
+    domeGrad.addColorStop(1.0, '#FFE4C2');
+    planetCtx.fillStyle = domeGrad;
     planetCtx.fill();
+    planetCtx.restore();
   }
 
   /* ── Blackhole Radial Expansion + Precision Orbital Reticles ── */
@@ -3080,6 +3112,11 @@
     ctx.restore();
   }
 
+  function smoothstep(e0, e1, x) {
+    const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+    return t * t * (3 - 2 * t);
+  }
+
   function drawBlackhole(progress, t) {
     const W = bhCvs.clientWidth, H = bhCvs.clientHeight;
     bhCtx.clearRect(0, 0, W, H);
@@ -3089,21 +3126,26 @@
 
     drawOrbitsAndReticles(bhCtx, cx, cy, mobile, false, t);
 
-    const bhPhase = Math.max(0, Math.min(1, (progress - 0.05) / 0.36));
-    if (bhPhase <= 0.001) return;
+    const bhPhase = Math.max(0, Math.min(1, (progress - 0.03) / 0.44));
+    if (bhPhase <= 0.0005) return;
 
-    const maxR = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.18;
-    const eased = 1 - Math.pow(1 - bhPhase, 2.6);
+    const maxR = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.24;
+    // Silky cubic ease-in-out expansion (zero abrupt acceleration or sudden stop)
+    const eased = bhPhase < 0.5
+      ? 4 * bhPhase * bhPhase * bhPhase
+      : 1 - Math.pow(-2 * bhPhase + 2, 3) / 2;
     const R = eased * maxR;
 
-    const rimOuter = R + Math.max(28, R * 0.13);
-    const rimInner = Math.max(0, R - 18);
-    if (bhPhase < 0.995) {
+    // Silky rim dissipation: blooms softly mid-expansion and dissolves to 0 well before corners
+    const rimAlpha = Math.sin(bhPhase * Math.PI) * Math.pow(1 - bhPhase, 0.35);
+    const rimOuter = R + Math.max(36, R * 0.16);
+    const rimInner = Math.max(0, R - 26);
+    if (rimAlpha > 0.008) {
       const grad = bhCtx.createRadialGradient(cx, cy, rimInner, cx, cy, rimOuter);
-      grad.addColorStop(0.0, 'rgba(7, 8, 10, 1)');
-      grad.addColorStop(0.45, 'rgba(156, 48, 22, 0.92)');
-      grad.addColorStop(0.68, 'rgba(244, 124, 58, 0.64)');
-      grad.addColorStop(1.0, 'rgba(245, 244, 240, 0)');
+      grad.addColorStop(0.0, `rgba(7, 8, 10, ${Math.min(1, rimAlpha * 1.6).toFixed(3)})`);
+      grad.addColorStop(0.42, `rgba(184, 51, 39, ${(0.82 * rimAlpha).toFixed(3)})`);
+      grad.addColorStop(0.68, `rgba(244, 134, 72, ${(0.52 * rimAlpha).toFixed(3)})`);
+      grad.addColorStop(1.0, 'rgba(243, 239, 230, 0)');
       bhCtx.fillStyle = grad;
       bhCtx.beginPath();
       bhCtx.arc(cx, cy, rimOuter, 0, Math.PI * 2);
@@ -3118,14 +3160,22 @@
     bhCtx.fillStyle = '#07080A';
     bhCtx.fillRect(0, 0, W, H);
 
+    const starAlpha = smoothstep(0.08, 0.62, bhPhase);
     for (const s of bhStars) {
       const tw = s.a * (0.6 + 0.4 * Math.sin(t * 0.0015 + s.x * 31));
-      bhCtx.fillStyle = `rgba(255,255,255,${(tw * Math.min(1, bhPhase * 1.4)).toFixed(3)})`;
+      bhCtx.fillStyle = `rgba(255,255,255,${(tw * starAlpha).toFixed(3)})`;
       bhCtx.fillRect(s.x * W, s.y * H, s.r, s.r);
     }
 
     drawOrbitsAndReticles(bhCtx, cx, cy, mobile, true, t);
     bhCtx.restore();
+
+    // Silky final crossfade veil into #07080A deep space so completion has zero hard pop
+    const finalVeil = smoothstep(0.76, 0.98, bhPhase);
+    if (finalVeil > 0.004 && bhPhase < 1) {
+      bhCtx.fillStyle = `rgba(7, 8, 10, ${(finalVeil * 0.35).toFixed(3)})`;
+      bhCtx.fillRect(0, 0, W, H);
+    }
   }
 
   /* ── 2K Cinema Astronaut (Hero-First Lossless Priority Queue: Paint Color Immediately, Queue Secondary Assets After) ── */
@@ -3255,6 +3305,7 @@
 
       if (scanActive > 0.01 && imgClay.complete && imgClay.naturalWidth > 0) {
         const localScanY = scanY - top;
+        const beamAlpha = manualScan ? 1 : (smoothstep(0.0, 0.07, scanPhase) * (1 - smoothstep(0.91, 1.0, scanPhase)));
         if (localScanY > 0) {
           octx.save();
           octx.beginPath();
@@ -3264,8 +3315,9 @@
           octx.drawImage(imgClay, 0, 0, drawW, drawH);
           octx.restore();
         }
-        if (localScanY > -28 && localScanY < drawH + 28) {
+        if (beamAlpha > 0.01 && localScanY > -28 && localScanY < drawH + 28) {
           octx.save();
+          octx.globalAlpha = beamAlpha;
           octx.globalCompositeOperation = 'source-atop';
           const lg = octx.createLinearGradient(0, localScanY - 32, 0, localScanY + 32);
           lg.addColorStop(0.0,  'rgba(240, 75, 55, 0)');
@@ -3290,8 +3342,10 @@
       ctx.drawImage(off, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
       ctx.restore();
 
-      if (scanActive > 0.01 && scanY > top + 8 && scanY < top + drawH - 8) {
+      const outerBeamAlpha = manualScan ? 1 : (smoothstep(0.0, 0.07, scanPhase) * (1 - smoothstep(0.91, 1.0, scanPhase)));
+      if (scanActive > 0.01 && outerBeamAlpha > 0.01 && scanY > top + 8 && scanY < top + drawH - 8) {
         ctx.save();
+        ctx.globalAlpha = outerBeamAlpha;
         const fl = ctx.createLinearGradient(left - 22, scanY, left + drawW + 22, scanY);
         fl.addColorStop(0.0, 'rgba(240, 75, 55, 0)');
         fl.addColorStop(0.28, 'rgba(255, 124, 68, 0.48)');
@@ -3398,32 +3452,36 @@
   const secRelay = document.getElementById('relay');
   const secHonors = document.getElementById('honors');
 
-  let heroProgress = 0;
+  let heroProgress = 0, smoothProgress = 0;
   function updateScrollState() {
     const scrollY = window.scrollY;
     const maxScroll = Math.max(1, heroWrap.offsetHeight - window.innerHeight);
     heroProgress = Math.max(0, Math.min(1, scrollY / maxScroll));
-
-    const heroFade = Math.max(0, 1 - heroProgress * 4.6);
+  }
+  function applySmoothScrollUI(p) {
+    const scrollY = window.scrollY;
+    const heroFade = Math.max(0, 1 - smoothstep(0.0, 0.24, p));
     heroCopy.style.opacity = heroFade.toFixed(3);
-    heroCopy.style.transform = `translateY(${(-heroProgress * 58).toFixed(1)}px)`;
+    heroCopy.style.transform = `translateY(${(-p * 56).toFixed(1)}px)`;
     heroCopy.style.pointerEvents = heroFade > 0.2 ? 'auto' : 'none';
 
-    const scanIn = Math.max(0, Math.min(1, (heroProgress - 0.28) / 0.14));
+    const scanIn = smoothstep(0.30, 0.46, p);
     scanCopy.style.opacity = scanIn.toFixed(3);
-    const railPct = Math.max(0, Math.min(100, ((heroProgress - 0.32) / 0.48) * 100));
+    const railPct = smoothstep(0.34, 0.84, p) * 100;
     if (scanRailFill) scanRailFill.style.height = railPct.toFixed(1) + '%';
-    sw1.classList.toggle('active', heroProgress >= 0.34);
-    sw2.classList.toggle('active', heroProgress >= 0.54);
-    sw3.classList.toggle('active', heroProgress >= 0.72);
+    sw1.classList.toggle('active', p >= 0.36);
+    sw2.classList.toggle('active', p >= 0.56);
+    sw3.classList.toggle('active', p >= 0.74);
 
     const midY = scrollY + 34;
     header.classList.toggle('scrolled', scrollY > 18);
     let theme = 'theme-light';
-    if (heroProgress >= 0.28 && midY < secImpact.offsetTop) theme = 'theme-dark';
-    else if (midY >= secRelay.offsetTop && midY < secHonors.offsetTop) theme = 'theme-red';
-    header.classList.remove('theme-light', 'theme-dark', 'theme-red');
-    header.classList.add(theme);
+    if (p >= 0.35 && midY < secImpact.offsetTop - 40) theme = 'theme-dark';
+    else if (midY >= secRelay.offsetTop - 24 && midY < secHonors.offsetTop - 24) theme = 'theme-red';
+    if (!header.classList.contains(theme)) {
+      header.classList.remove('theme-light', 'theme-dark', 'theme-red');
+      header.classList.add(theme);
+    }
   }
 
   window.addEventListener('scroll', updateScrollState, { passive: true });
@@ -3483,6 +3541,7 @@
     document.body.classList.remove('locked');
   }
   function openTransferDrawer() {
+    silenceForScreeningRoom();
     openDrawer('transferDrawer');
     syncTransferDrawerView();
   }
@@ -4351,10 +4410,13 @@ if (dz) {
   })();
 
   function tick(t) {
+    smoothProgress += (heroProgress - smoothProgress) * 0.11;
+    if (Math.abs(heroProgress - smoothProgress) < 0.00025) smoothProgress = heroProgress;
+    applySmoothScrollUI(smoothProgress);
     drawHeroDust(t);
     drawFooterDust(t);
-    drawBlackhole(heroProgress, t);
-    renderHero(heroProgress, t);
+    drawBlackhole(smoothProgress, t);
+    renderHero(smoothProgress, t);
     drawPlanet(t);
     renderStone(t);
     requestAnimationFrame(tick);
