@@ -59,7 +59,6 @@
   body {
     background: var(--paper);
     color: var(--ink);
-    overflow-x: clip;
     font-variant-numeric: tabular-nums;
   }
   img { display: block; max-width: 100%; }
@@ -75,6 +74,7 @@
     display: flex;
     align-items: center;
     padding: 0 var(--gutter);
+    transform: translate3d(0, 0, 0);
     transition: background-color 520ms var(--ease), border-color 520ms var(--ease), color 520ms var(--ease);
     border-bottom: 1px solid transparent;
   }
