@@ -1768,22 +1768,210 @@
   .relay-link.secondary { opacity: 0.76; border-bottom-color: rgba(23, 24, 27, 0.24); }
   .relay-link.secondary:hover { opacity: 1; border-bottom-color: rgba(23, 24, 27, 0.56); }
 
+  /* ── 2-Column Visual Media Library Cards inside Screening Lounge ── */
+  #shareList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #shareList .shares-empty {
+    grid-column: 1 / -1;
+  }
+  .share-card-wrap {
+    padding: 0;
+    border-bottom: none;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    background: rgba(20, 27, 25, 0.72);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: border-color 180ms var(--ease);
+  }
+  .share-card-wrap.is-expanded {
+    grid-column: 1 / -1;
+    border-color: var(--rule-glaze);
+    background: rgba(16, 23, 21, 0.94);
+  }
+  .share-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    background: radial-gradient(circle at 50% 42%, #1b2421 0%, #0b100e 100%);
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+  }
+  .share-thumb img, .share-thumb video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .share-thumb-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: var(--ru);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .share-thumb-fallback .thumb-glyph {
+    font-size: 1.4rem;
+    color: var(--celadon);
+    opacity: 0.85;
+  }
+  .thumb-badge {
+    position: absolute;
+    top: 7px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    background: rgba(7, 10, 9, 0.76);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--xuan);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+  }
+  .thumb-badge.left { left: 7px; }
+  .thumb-badge.right { right: 7px; color: var(--celadon); }
+  .thumb-play {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(7, 10, 9, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    padding-left: 2px;
+    pointer-events: none;
+  }
+  .share-card-body {
+    padding: 10px 10px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+  }
+  .share-card-wrap .share-name {
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: normal;
+  }
+  .share-card-wrap .share-meta {
+    font-size: 0.72rem;
+    color: var(--dim);
+    margin-top: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .share-card-acts {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+  .share-card-acts .btn-outline {
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: 0.74rem;
+  }
+  .share-card-wrap .manage-panel {
+    margin: 0 10px 10px;
+    padding: 12px;
+  }
+  .manage-files {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .manage-file-card {
+    border-radius: 12px;
+    border: 1px solid var(--rule);
+    background: rgba(10, 14, 13, 0.72);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .manage-file-thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: #0b100e;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+  }
+  .manage-file-thumb img, .manage-file-thumb video {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .manage-file-info {
+    padding: 7px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+  .manage-file-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+  }
+  .manage-ctrl-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding-top: 2px;
+  }
+
   @media (max-width: 680px) {
     .drawer-sheet {
-      top: auto;
+      top: 0;
       left: 0;
       right: 0;
       bottom: 0;
       width: 100vw;
-      max-height: 88dvh;
-      border-radius: 24px 24px 0 0;
-      border-left: none;
-      border-top: 1px solid var(--rule-glaze);
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      border: none;
+      padding: max(16px, env(safe-area-inset-top)) 14px max(26px, env(safe-area-inset-bottom));
       animation-name: sheet-up;
     }
-    @keyframes sheet-up { from { transform: translate3d(0, 102%, 0); } to { transform: translate3d(0, 0, 0); } }
-    .share-row { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .share-info { width: 100%; }
+    .drawer-head {
+      position: sticky;
+      top: calc(-1 * max(16px, env(safe-area-inset-top)));
+      z-index: 6;
+      background: var(--sheet);
+      padding-top: 4px;
+      margin-bottom: 14px;
+    }
+    @keyframes sheet-up { from { transform: translate3d(0, 100%, 0); } to { transform: translate3d(0, 0, 0); } }
+    #shareList { gap: 10px; }
     .manage-edit-row { grid-template-columns: 1fr; }
   }
 </style>
@@ -3967,6 +4155,24 @@ async function toggleBundleDownload(id, nextAllow, btn) {
     if (btn) btn.disabled = false;
   }
 }
+function renderMediaThumbInner(f) {
+  if (!f) {
+    return `<div class="share-thumb-fallback"><span class="thumb-glyph">✦</span><span>NOTE</span></div>`;
+  }
+  const src = f.signedDirectUrl || f.directUrl || '';
+  const k = f.kind || '';
+  if (k === 'image' && src) {
+    return `<img src="${escHtml(src)}" loading="lazy" alt="${escHtml(f.filename || '')}">`;
+  }
+  if (k === 'video' && src) {
+    return `<video src="${escHtml(src)}#t=0.5" muted playsinline preload="metadata"></video><span class="thumb-play" aria-hidden="true">▶</span>`;
+  }
+  if (k === 'audio') {
+    return `<div class="share-thumb-fallback"><span class="thumb-glyph">♫</span><span>AUDIO</span></div>`;
+  }
+  const extLbl = (f.ext || '').replace(/^\./, '').toUpperCase() || 'FILE';
+  return `<div class="share-thumb-fallback"><span class="thumb-glyph">◻</span><span>${escHtml(extLbl)}</span></div>`;
+}
 function renderShares() {
   const el = document.getElementById('shareList');
   if (!el) return;
@@ -3975,35 +4181,50 @@ function renderShares() {
     return;
   }
   el.innerHTML = remoteShares.map(s => {
-    const codeText = s.code
-      ? `<span class="share-code">${escHtml(s.code)}</span>`
-      : (lang === 'zh' ? '免密' : 'Open');
+    const codeBadge = s.code ? `码 ${escHtml(s.code)}` : (lang === 'zh' ? '免密' : 'Open');
     const kindLabel = s.kind === 'temp'
       ? (lang === 'zh' ? '临时' : 'Temp')
       : (lang === 'zh' ? '分享' : 'Share');
     const canDl = Boolean(s.allowDownload);
-    const cnt = Number(s.fileCount ?? (s.files ? s.files.length : 1));
+    const flist = Array.isArray(s.files) ? s.files : [];
+    const cnt = Number(s.fileCount ?? flist.length);
     const bytes = Number(s.totalBytes ?? s.sizeBytes ?? 0);
     const previewHref = s.code ? `${s.shareUrl}#${s.code}` : s.shareUrl;
     const isOpen = expandedManageId === s.id;
-    const filesHtml = (s.files || []).length
-      ? (s.files || []).map(f => `
-          <div class="manage-file-row">
-            <div class="manage-file-meta">
-              <span class="manage-file-name" title="${escHtml(f.filename)}">${escHtml(f.filename)}</span>
-              <span class="manage-file-size">${escHtml(formatMediaBytes(f.sizeBytes))}</span>
-            </div>
-            <div class="manage-mini-acts">
-              <button type="button" class="mini-pill" onclick="triggerManageUpload('${escHtml(s.id)}','replace','${escHtml(f.fileId)}')">${lang === 'zh' ? '换' : 'Swap'}</button>
-              <button type="button" class="mini-pill danger" onclick="deleteSingleBundleFile('${escHtml(s.id)}','${escHtml(f.fileId)}','${escHtml(f.filename).replace(/'/g, '')}', this)">${lang === 'zh' ? '删' : 'Del'}</button>
+    const coverFile = flist.find(f => f.kind === 'image') || flist.find(f => f.kind === 'video') || flist[0] || null;
+    const filesHtml = flist.length
+      ? flist.map(f => `
+          <div class="manage-file-card">
+            <div class="manage-file-thumb">${renderMediaThumbInner(f)}</div>
+            <div class="manage-file-info">
+              <div class="manage-file-top">
+                <span class="manage-file-name" title="${escHtml(f.filename)}">${escHtml(f.filename)}</span>
+                <span class="manage-file-size">${escHtml(formatMediaBytes(f.sizeBytes))}</span>
+              </div>
+              <div class="manage-mini-acts">
+                <button type="button" class="mini-pill" onclick="triggerManageUpload('${escHtml(s.id)}','replace','${escHtml(f.fileId)}')">${lang === 'zh' ? '换' : 'Swap'}</button>
+                <button type="button" class="mini-pill danger" onclick="deleteSingleBundleFile('${escHtml(s.id)}','${escHtml(f.fileId)}','${escHtml(f.filename).replace(/'/g, '')}', this)">${lang === 'zh' ? '删' : 'Del'}</button>
+              </div>
             </div>
           </div>`).join('')
-      : `<div style="font-size:0.78rem;color:var(--dim);padding:4px 2px;">${lang === 'zh' ? '当前暂无文件，可点下方上传' : 'No files yet'}</div>`;
+      : `<div style="grid-column:1/-1;font-size:0.78rem;color:var(--dim);padding:4px 2px;">${lang === 'zh' ? '当前暂无文件，可点下方上传' : 'No files yet'}</div>`;
     const manageHtml = isOpen ? `
       <div class="manage-panel">
+        <div class="manage-ctrl-strip">
+          ${s.code ? `<button type="button" class="btn-outline" style="min-height:32px;padding:0 11px;" onclick="copyShareById('${escHtml(s.id)}','direct')">${lang === 'zh' ? '免密链' : 'Direct'}</button>` : ''}
+          <button type="button" class="dl-state-btn ${canDl ? 'is-allowed' : ''}" onclick="toggleBundleDownload('${escHtml(s.id)}', ${canDl ? 'false' : 'true'}, this)">${canDl ? (lang === 'zh' ? '可下载' : 'DL On') : (lang === 'zh' ? '禁下载' : 'No DL')}</button>
+          <select class="ttl-select" aria-label="续期" onchange="extendBundleTtl('${escHtml(s.id)}', this.value, this)">
+            <option value="">${lang === 'zh' ? '续期…' : 'Extend…'}</option>
+            <option value="24h">24小时</option>
+            <option value="7d">7天</option>
+            <option value="30d">30天</option>
+            <option value="never">永久</option>
+          </select>
+          <button type="button" class="btn-revoke" style="min-height:32px;" onclick="revokeRemoteShare('${escHtml(s.id)}', this)">${lang === 'zh' ? '删除短链' : 'Delete'}</button>
+        </div>
         <div>
           <div class="manage-sec-lbl">
-            <span>${lang === 'zh' ? '包内文件（同名/同内容自动去重替换）' : 'Files (auto-dedup replace)'}</span>
+            <span>${lang === 'zh' ? '包内文件（两列预览 · 同名自动替换）' : 'Files (2-col preview)'}</span>
             <span>${cnt} 项</span>
           </div>
           <div class="manage-files">${filesHtml}</div>
@@ -4030,26 +4251,19 @@ function renderShares() {
         </div>
       </div>` : '';
     return `
-      <div class="share-card-wrap">
-        <div class="share-row">
-          <div class="share-info">
-            <div class="share-name" title="${escHtml(s.title || s.filename)}"><span class="kind-pill">${kindLabel}</span>${escHtml(s.title || s.filename)}</div>
-            <div class="share-meta">${cnt} 项 · ${escHtml(formatMediaBytes(bytes))} · ${escHtml(formatMediaRemain(s.expiresAt))} · 码 ${codeText} · ${canDl ? '可下载' : '禁下载'}</div>
-          </div>
-          <div class="share-actions">
-            <button type="button" class="btn-outline manage-btn ${isOpen ? 'is-open' : ''}" style="min-height:32px;padding:0 11px;" onclick="toggleManageBundle('${escHtml(s.id)}')">${isOpen ? (lang === 'zh' ? '收起' : 'Done') : (lang === 'zh' ? '管理' : 'Edit')}</button>
-            <button type="button" class="btn-outline" style="min-height:32px;padding:0 11px;" onclick="copyShareById('${escHtml(s.id)}','pass')">${lang === 'zh' ? '复制口令' : 'Copy'}</button>
-            ${s.code ? `<button type="button" class="btn-outline" style="min-height:32px;padding:0 11px;" onclick="copyShareById('${escHtml(s.id)}','direct')">${lang === 'zh' ? '免密链' : 'Direct'}</button>` : ''}
-            <a class="btn-outline" style="min-height:32px;padding:0 11px;display:inline-flex;align-items:center;" href="${escHtml(previewHref)}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '预览 ↗' : 'Open ↗'}</a>
-            <button type="button" class="dl-state-btn ${canDl ? 'is-allowed' : ''}" onclick="toggleBundleDownload('${escHtml(s.id)}', ${canDl ? 'false' : 'true'}, this)">${canDl ? (lang === 'zh' ? '可下载' : 'DL On') : (lang === 'zh' ? '禁下载' : 'No DL')}</button>
-            <select class="ttl-select" aria-label="续期" onchange="extendBundleTtl('${escHtml(s.id)}', this.value, this)">
-              <option value="">${lang === 'zh' ? '续期…' : 'Extend…'}</option>
-              <option value="24h">24小时</option>
-              <option value="7d">7天</option>
-              <option value="30d">30天</option>
-              <option value="never">永久</option>
-            </select>
-            <button type="button" class="btn-revoke" style="min-height:32px;" onclick="revokeRemoteShare('${escHtml(s.id)}', this)">${lang === 'zh' ? '删除' : 'Delete'}</button>
+      <div class="share-card-wrap ${isOpen ? 'is-expanded' : ''}">
+        <a class="share-thumb" href="${escHtml(previewHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escHtml(s.title || s.filename)}">
+          ${renderMediaThumbInner(coverFile)}
+          <span class="thumb-badge left">${kindLabel} · ${cnt} 项</span>
+          <span class="thumb-badge right">${codeBadge}</span>
+        </a>
+        <div class="share-card-body">
+          <div class="share-name" title="${escHtml(s.title || s.filename)}">${escHtml(s.title || s.filename)}</div>
+          <div class="share-meta">${escHtml(formatMediaBytes(bytes))} · ${escHtml(formatMediaRemain(s.expiresAt))}</div>
+          <div class="share-card-acts">
+            <button type="button" class="btn-outline manage-btn ${isOpen ? 'is-open' : ''}" onclick="toggleManageBundle('${escHtml(s.id)}')">${isOpen ? (lang === 'zh' ? '收起' : 'Done') : (lang === 'zh' ? '管理' : 'Edit')}</button>
+            <button type="button" class="btn-outline" onclick="copyShareById('${escHtml(s.id)}','pass')">${lang === 'zh' ? '口令' : 'Copy'}</button>
+            <a class="btn-outline" style="display:inline-flex;align-items:center;" href="${escHtml(previewHref)}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '预览 ↗' : 'Open'}</a>
           </div>
         </div>
         ${manageHtml}
