@@ -1071,8 +1071,9 @@
     position: absolute;
     left: 0; right: 0; bottom: 0;
     z-index: 5;
-    padding: 24px var(--gutter) 30px;
-    color: rgba(255, 255, 255, 0.86);
+    padding: 52px var(--gutter) max(28px, env(safe-area-inset-bottom));
+    color: rgba(255, 255, 255, 0.92);
+    background: linear-gradient(to top, rgba(7, 8, 10, 0.88) 0%, rgba(7, 8, 10, 0.52) 60%, transparent 100%);
   }
   .closing-footer-inner {
     max-width: var(--maxw);
@@ -1084,7 +1085,7 @@
     font-size: var(--text-sm);
   }
   .footer-links { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
-  .footer-links a, .footer-links button { opacity: 0.74; transition: opacity 180ms var(--ease); }
+  .footer-links a, .footer-links button { opacity: 0.86; transition: opacity 180ms var(--ease); }
   .footer-links a:hover, .footer-links button:hover { opacity: 1; }
   .top-circle-btn {
     width: 38px; height: 38px;
@@ -1194,20 +1195,128 @@
   }
 
   @media (max-width: 900px) {
+    .site-header { height: 58px; }
+    .brand { font-size: 0.96rem; gap: 8px; }
+    .brand img { width: 24px; height: 24px; }
     .nav-links { display: none; }
-    .hero-stage-content { align-items: flex-start; padding-top: 94px; }
+    .header-actions { gap: 6px; }
+    .nav-cta { height: 32px; padding: 0 14px; font-size: 0.8125rem; }
+
+    /* Act 1 & 2 Mobile Hero + Scan */
+    .hero-sticky { min-height: 100svh; }
+    .hero-stage-content { align-items: flex-start; padding-top: 82px; }
     .hero-copy { margin-top: 0; max-width: 100%; }
-    .hero-desc { font-size: 0.92rem; white-space: nowrap; }
-    .scan-copy { top: 15%; transform: none; gap: 16px; }
-    .scan-words { gap: 18px; }
-    .scan-cn { font-size: 2.15rem; }
-    .craft-inner, .impact-inner, .relay-inner, .honors-inner { grid-template-columns: 1fr; }
-    .relay-stage { height: 350px; }
-    .relay-bubble { max-width: 236px; padding: 11px 13px; }
-    .stone-wrap { width: 188px; height: 170px; margin-top: 20px; }
-    .contact-grid { grid-template-columns: 1fr; }
-    .qr-box { width: 180px; }
-    .closing-footer-inner { flex-direction: column; align-items: flex-start; }
+    .hero-title { font-size: clamp(2.25rem, 9.6vw, 2.9rem); }
+    .hero-sub { margin-top: 12px; font-size: clamp(1.18rem, 5.2vw, 1.45rem); }
+    .hero-desc {
+      margin-top: 8px;
+      font-size: clamp(0.84rem, 3.6vw, 0.93rem);
+      white-space: normal;
+      text-wrap: balance;
+      max-width: 100%;
+    }
+    .hero-cta-row { margin-top: 20px; gap: 10px; }
+    .btn-primary, .btn-ghost { height: 42px; padding: 0 22px; }
+    .scan-copy { top: 13%; transform: none; gap: 14px; }
+    .scan-words { gap: 16px; }
+    .scan-cn { font-size: clamp(1.95rem, 8.2vw, 2.3rem); }
+    .stage-bar { bottom: max(16px, calc(10px + env(safe-area-inset-bottom))); }
+    .stage-bar-inner { font-size: 0.78rem; }
+    .stage-ctrl { padding: 5px 9px; gap: 6px; }
+
+    /* Act 3 Mobile Craft Workbench */
+    .act-craft { padding: 72px var(--gutter) 92px; }
+    .craft-inner, .impact-inner, .relay-inner, .honors-inner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .craft-inner > *, .impact-inner > *, .relay-inner > *, .honors-inner > * { min-width: 0; }
+    .craft-desc { font-size: 0.92rem; text-wrap: balance; }
+    .step-note { font-size: 0.875rem; min-height: 0; text-wrap: pretty; }
+    .work-selector {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-top: 18px;
+      padding-bottom: 4px;
+    }
+    .work-selector::-webkit-scrollbar { display: none; }
+    .work-chip { flex-shrink: 0; padding: 7px 14px; }
+    .compare-footer { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 16px; }
+    .win-work-meta { font-size: 0.8rem; text-wrap: pretty; }
+
+    /* Act 4 Mobile Impact Monitor (Clean unobstructed 2K poster) */
+    .act-impact { padding: 72px var(--gutter); }
+    .monitor-rig { transform: none !important; }
+    .monitor-lid { padding: 7px 7px 10px; border-radius: 12px 12px 3px 3px; }
+    .monitor-hud { padding: 18px 12px 9px; background: linear-gradient(to top, rgba(7,8,10,0.92) 0%, rgba(7,8,10,0.42) 65%, transparent 100%); }
+    .monitor-hud > div { min-width: 0; flex: 1; }
+    .monitor-hud-title { font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .monitor-hud-stat { display: none; }
+    .monitor-base { height: 11px; }
+    .impact-tabs { margin-top: 22px; gap: 20px; }
+    .impact-item { padding: 14px 0; }
+    .impact-item-sub { font-size: 0.82rem; }
+
+    /* Act 5 Mobile Song Cinnabar Relay */
+    .act-relay { padding: 72px var(--gutter) 56px; }
+    .relay-desc { font-size: 0.92rem; text-wrap: balance; }
+    .relay-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .relay-pill { text-align: center; padding: 10px 12px; }
+    .relay-note { margin-top: 18px; font-size: 0.9rem; text-wrap: pretty; }
+    .relay-actions { margin-top: 20px; gap: 18px; }
+    .relay-stage { height: 276px; }
+    .sat-img-rig { width: min(306px, 84%); }
+
+    /* Act 6 Mobile Honors & FAQ (Inline basalt stone + swipeable single-row filter) */
+    .act-honors { padding: 72px var(--gutter); }
+    .honors-inner > div:first-child {
+      display: grid;
+      grid-template-columns: 1fr 104px;
+      grid-template-rows: auto auto;
+      align-items: center;
+      column-gap: 12px;
+    }
+    .honors-inner > div:first-child .section-h2 { grid-column: 1; grid-row: 1; }
+    .honors-inner > div:first-child .mode-switch { grid-column: 1; grid-row: 2; justify-self: start; margin-top: 14px; }
+    .stone-wrap { grid-column: 2; grid-row: 1 / span 2; width: 104px; height: 96px; margin-top: 0; justify-self: end; }
+    .honor-filter-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 16px;
+    }
+    .honor-filter-row::-webkit-scrollbar { display: none; }
+    .honor-filter { white-space: nowrap; flex-shrink: 0; }
+    .acc-trigger { padding: 16px 0; gap: 12px; }
+    .acc-left { gap: 12px; }
+    .acc-q { font-size: 0.95rem; line-height: 1.5; }
+    .acc-body-inner { padding: 0 0 18px 34px; font-size: 0.9rem; line-height: 1.7; }
+
+    /* Act 7 Mobile Closing & High-Contrast Footer */
+    .act-closing { min-height: 76vh; padding-top: 76px; }
+    .closing-h2 { font-size: clamp(1.95rem, 7.6vw, 2.5rem); text-wrap: balance; line-height: 1.24; }
+    .closing-cta { margin-top: 22px; }
+    .closing-footer { padding: 56px var(--gutter) max(24px, env(safe-area-inset-bottom)); }
+    .closing-footer-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 14px 12px;
+    }
+    .closing-footer-inner .brand { grid-column: 1; grid-row: 1; }
+    .closing-footer-inner .top-circle-btn { grid-column: 2; grid-row: 1; }
+    .closing-footer-inner .footer-links { grid-column: 1 / span 2; grid-row: 2; gap: 14px 20px; font-size: 0.84rem; }
+
+    /* Mobile Bottom-Sheet Modals & Live Screening Drawer */
+    .modal-backdrop { padding: 12px; align-items: flex-end; }
+    .modal-card { border-radius: 22px 22px 16px 16px; padding: 22px 18px; max-height: 86dvh; }
+    .contact-grid { grid-template-columns: 1fr; gap: 18px; }
+    .qr-box { width: 172px; margin: 0 auto; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -1644,6 +1753,24 @@
   .relay-link.secondary { opacity: 0.76; border-bottom-color: rgba(23, 24, 27, 0.24); }
   .relay-link.secondary:hover { opacity: 1; border-bottom-color: rgba(23, 24, 27, 0.56); }
 
+  @media (max-width: 680px) {
+    .drawer-sheet {
+      top: auto;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      max-height: 88dvh;
+      border-radius: 24px 24px 0 0;
+      border-left: none;
+      border-top: 1px solid var(--rule-glaze);
+      animation-name: sheet-up;
+    }
+    @keyframes sheet-up { from { transform: translate3d(0, 102%, 0); } to { transform: translate3d(0, 0, 0); } }
+    .share-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .share-info { width: 100%; }
+    .manage-edit-row { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -2852,10 +2979,10 @@
       const aspect = imgColor.width / imgColor.height;
       let drawW, drawH, left, cy;
       if (mobile) {
-        drawW = Math.min(W * 1.08, 500);
+        drawW = Math.min(W * 1.02, 460);
         drawH = drawW / aspect;
-        left = (W + 20 - drawW) + smoothMX * 6;
-        cy = H * 0.69 + floatY + smoothMY * 5;
+        left = (W + 16 - drawW) + smoothMX * 5;
+        cy = H * 0.685 + floatY + smoothMY * 4;
       } else {
         drawH = Math.min(H * 0.82, W * 0.56, 760);
         drawW = drawH * aspect;
