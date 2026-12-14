@@ -17,8 +17,8 @@
 <meta name="twitter:description" content="以光影重叙东方万象 · 导演作品集、二十四项殿堂殊荣与专属放映厅。">
 <meta name="twitter:image" content="https://200977665.xyz/og-cover.jpg">
 <link rel="icon" type="image/png" href="assets/logo.png">
-<link rel="preload" as="image" href="assets/astro-color.webp">
-<link rel="preload" as="image" href="assets/horizon.webp">
+<link rel="preload" as="image" href="assets/astro-color.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/horizon.webp" fetchpriority="high">
 <style>
   :root {
     --paper: #F3EFE6;
@@ -1990,7 +1990,7 @@
 </head>
 <body>
 
-<audio id="ambientAudio" loop preload="auto" autoplay src="assets/bgm-song-epic.mp3"></audio>
+<audio id="ambientAudio" loop preload="none" data-src="assets/bgm-song-epic.mp3"></audio>
 
 <header class="site-header theme-light" id="siteHeader">
   <div class="header-inner">
@@ -2019,7 +2019,7 @@
 <section class="hero-scroll-wrap" id="top">
   <div class="hero-sticky" id="heroSticky">
     <div class="horizon-layer">
-      <img class="horizon-img" src="assets/horizon.webp" alt="">
+      <img class="horizon-img" src="assets/horizon.webp" alt="" fetchpriority="high" decoding="async">
       <canvas class="dust-canvas" id="heroDustCanvas"></canvas>
     </div>
 
@@ -2095,9 +2095,9 @@
         <span>4K</span>
       </div>
       <div class="compare-stage" id="compareStage">
-        <img class="compare-img" id="compareAfterImg" alt="4K">
+        <img class="compare-img" id="compareAfterImg" alt="4K" loading="lazy" decoding="async">
         <div class="compare-before-wrap" id="compareBeforeWrap">
-          <img class="compare-before-img" id="compareBeforeImg" alt="Log">
+          <img class="compare-before-img" id="compareBeforeImg" alt="Log" loading="lazy" decoding="async">
           <div class="compare-grid-overlay"></div>
         </div>
         <span class="compare-label left">Log</span>
@@ -2124,7 +2124,7 @@
       <div class="monitor-rig" id="monitorRig">
         <div class="monitor-lid">
           <div class="monitor-screen" id="monitorScreen">
-            <img id="monitorImg" alt="大七代表作">
+            <img id="monitorImg" alt="大七代表作" loading="lazy" decoding="async">
             <div class="monitor-hud">
               <div>
                 <div class="monitor-hud-title" id="monitorTitle"></div>
@@ -2174,7 +2174,7 @@
       <div class="sat-parallax-wrap" id="satParallaxWrap">
         <div class="sat-img-rig" id="satImgRig">
           <span class="sat-pulse-ring"></span>
-          <img src="assets/sat-2k.webp" alt="精密云端中继卫星">
+          <img src="assets/sat-2k.webp" alt="精密云端中继卫星" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -2218,7 +2218,7 @@
   </div>
 
   <div class="closing-horizon">
-    <img src="assets/horizon.webp" alt="">
+    <img src="assets/horizon.webp" alt="" loading="lazy" decoding="async">
     <canvas class="dust-canvas" id="footerDustCanvas"></canvas>
     <footer class="closing-footer">
       <div class="closing-footer-inner">
@@ -2247,7 +2247,7 @@
     </div>
     <div class="contact-grid">
       <div class="qr-box">
-        <img src="assets/wechat-qr.webp" alt="大七微信二维码">
+        <img src="assets/wechat-qr.webp" alt="大七微信二维码" loading="lazy" decoding="async">
       </div>
       <div class="contact-rows">
         <div class="contact-row">
@@ -2869,9 +2869,18 @@
   });
   document.getElementById('backTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  /* ── RunningHub Generated Cinematic Film Score (Default ON + Graceful Autoplay Unlock) ── */
+  /* ── Studio Film Score (Default ON + Deferred Post-Hero Load + Graceful Autoplay Unlock) ── */
   const bgmAudio = document.getElementById('ambientAudio');
-  let soundOn = true, fadeTimer = null, unlockBound = false;
+  let soundOn = true, fadeTimer = null, unlockBound = false, audioSrcLoaded = false;
+  function ensureAudioSrc() {
+    if (audioSrcLoaded) return;
+    audioSrcLoaded = true;
+    const ds = bgmAudio.getAttribute('data-src');
+    if (ds && !bgmAudio.getAttribute('src')) {
+      bgmAudio.src = ds;
+      bgmAudio.preload = 'auto';
+    }
+  }
   function fadeAudio(targetVol, pauseAfter) {
     if (fadeTimer) clearInterval(fadeTimer);
     fadeTimer = setInterval(() => {
@@ -2890,6 +2899,13 @@
     btn.classList.toggle('on', soundOn);
     document.getElementById('soundLabel').textContent = soundOn ? I18N[lang].ctrl_sound_on : I18N[lang].ctrl_sound_off;
   }
+  function bindAudioUnlock() {
+    if (!soundOn || unlockBound) return;
+    unlockBound = true;
+    ['pointerdown', 'click', 'wheel', 'touchstart', 'keydown'].forEach(ev => {
+      window.addEventListener(ev, handleAutoplayUnlock, { capture: true, passive: true });
+    });
+  }
   function unbindAudioUnlock() {
     if (!unlockBound) return;
     unlockBound = false;
@@ -2898,6 +2914,7 @@
     });
   }
   function startPlayback() {
+    ensureAudioSrc();
     bgmAudio.volume = 0.02;
     const p = bgmAudio.play();
     if (p && typeof p.then === 'function') {
@@ -2905,12 +2922,7 @@
         if (soundOn) fadeAudio(0.64, false);
         unbindAudioUnlock();
       }).catch(() => {
-        if (soundOn && !unlockBound) {
-          unlockBound = true;
-          ['pointerdown', 'click', 'wheel', 'touchstart', 'keydown'].forEach(ev => {
-            window.addEventListener(ev, handleAutoplayUnlock, { capture: true, passive: true });
-          });
-        }
+        bindAudioUnlock();
       });
     } else if (soundOn) {
       fadeAudio(0.64, false);
@@ -2935,7 +2947,7 @@
   }
   document.getElementById('soundBtn').addEventListener('click', toggleSound);
   syncSoundUI();
-  startPlayback();
+  bindAudioUnlock();
 
   /* ── Drifting Fine Mountain Dust ── */
   function initDustCanvas(canvasId) {
@@ -3116,18 +3128,28 @@
     bhCtx.restore();
   }
 
-  /* ── 2K Cinema Astronaut + Photorealistic Basalt Rocks + Sculpted Braided Tethers + Laser Scan ── */
+  /* ── 2K Cinema Astronaut (Hero-First Lossless Priority Queue: Paint Color Immediately, Queue Secondary Assets After) ── */
   function initHero2K() {
     const cvs = document.getElementById('hero3dCanvas');
     const ctx = cvs.getContext('2d');
     const imgColor = new Image(), imgClay = new Image(), imgRockDark = new Image(), imgRockClay = new Image();
-    let loaded = 0;
-    function onLoad() { if (++loaded === 4) window.__ASTRO_READY = true; }
-    [imgColor, imgClay, imgRockDark, imgRockClay].forEach(im => { im.onload = onLoad; });
+    imgColor.decoding = 'async';
+    try { imgColor.fetchPriority = 'high'; } catch(_) {}
+    let colorReady = false, secondaryQueued = false;
+    function queueSecondaryAssets() {
+      if (secondaryQueued) return;
+      secondaryQueued = true;
+      imgRockDark.src = ASSETS.rockDark;
+      imgClay.src = ASSETS.astroClay;
+      imgRockClay.src = ASSETS.rockClay;
+      setTimeout(() => { if (soundOn) startPlayback(); }, 180);
+    }
+    imgColor.onload = () => {
+      colorReady = true;
+      window.__ASTRO_READY = true;
+      requestAnimationFrame(queueSecondaryAssets);
+    };
     imgColor.src = ASSETS.astroColor;
-    imgClay.src = ASSETS.astroClay;
-    imgRockDark.src = ASSETS.rockDark;
-    imgRockClay.src = ASSETS.rockClay;
 
     const off = document.createElement('canvas');
     const octx = off.getContext('2d');
@@ -3142,7 +3164,8 @@
     ];
 
     function drawRealRock(c, cx, cy, sz, angle, isClay) {
-      const im = isClay ? imgRockClay : imgRockDark;
+      const im = (isClay && imgRockClay.complete && imgRockClay.naturalWidth > 0) ? imgRockClay : imgRockDark;
+      if (!im.complete || !im.naturalWidth) return;
       c.save();
       c.translate(cx, cy);
       c.rotate(angle);
@@ -3184,7 +3207,7 @@
     cvs.addEventListener('pointerup', () => { draggingScan = false; });
 
     return function renderHero(progress, t) {
-      if (!W || !H || loaded < 4) return;
+      if (!W || !H || !colorReady) return;
       smoothMX += (mouseNX - smoothMX) * 0.065;
       smoothMY += (mouseNY - smoothMY) * 0.065;
       ctx.clearRect(0, 0, W, H);
@@ -3230,7 +3253,7 @@
       octx.clearRect(0, 0, drawW, drawH);
       octx.drawImage(imgColor, 0, 0, drawW, drawH);
 
-      if (scanActive > 0.01) {
+      if (scanActive > 0.01 && imgClay.complete && imgClay.naturalWidth > 0) {
         const localScanY = scanY - top;
         if (localScanY > 0) {
           octx.save();
