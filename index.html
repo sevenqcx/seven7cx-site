@@ -2936,7 +2936,7 @@
     if (!soundOn) { unbindAudioUnlock(); return; }
     const dr = document.getElementById('transferDrawer');
     if (dr && dr.classList.contains('open')) { silenceForScreeningRoom(); return; }
-    if (e && e.target && e.target.closest && e.target.closest('#soundBtn, #heroTransferBtn, #relayTransferBtn, #transferDrawer')) return;
+    if (e && e.target && e.target.closest && e.target.closest('#winterMail, #mailAgain, #soundBtn, #heroTransferBtn, #relayTransferBtn, #transferDrawer')) return;
     startPlayback();
   }
   function silenceForScreeningRoom() {
@@ -4422,6 +4422,13 @@ if (dz) {
 
   let lastTick = performance.now();
   function tick(t) {
+    // Freeze the full original stage, including the off-screen laser composite.
+    if (window.__ASTRO_READY && document.documentElement.classList.contains('winterStill')) {
+      const resume = () => { lastTick=performance.now(); requestAnimationFrame(tick) }
+      window.addEventListener('winterWake',resume,{once:true})
+      return
+    }
+
     const dt = Math.min(0.05, Math.max(0.001, (t - lastTick) / 1000));
     lastTick = t;
     const damp = 1 - Math.exp(-8.5 * dt);
@@ -4438,6 +4445,148 @@ if (dz) {
   }
   requestAnimationFrame(tick);
 })();
+</script>
+<style>#mailAgain{display:inline-flex;align-items:center;gap:9px;min-height:46px;color:#972a22;font-size:.94rem;font-family:var(--font-serif);font-weight:600;letter-spacing:.08em;margin-top:6px}
+#mailAgain:before{content:"";width:17px;height:12px;border:1px solid currentColor;border-radius:2px;background:linear-gradient(35deg,transparent 47%,currentColor 48% 54%,transparent 55%) left top/51% 70% no-repeat,linear-gradient(-35deg,transparent 47%,currentColor 48% 54%,transparent 55%) right top/51% 70% no-repeat}
+#mailAgain:hover{text-decoration:underline;text-underline-offset:5px}
+html:has(#winterMail[open]){overflow:hidden}
+#winterMail{--w:min(41vw,560px,73dvh);width:var(--w);max-width:none;max-height:none;color:#27231b;padding:0;border:none;position:fixed;inset:65% auto auto 68%;margin:0;transform:translate(-50%,-50%);overflow:visible;background:transparent;font-family:var(--font-serif)}
+#winterMail::backdrop{background:linear-gradient(118deg,#1e24272e,#13191c69)}
+#winterMail .mailWrap{position:relative;text-align:center;isolation:isolate}
+#winterMail[open] .mailWrap{animation:mailArrive .6s cubic-bezier(.22,.7,.2,1) both}
+#winterMail[open]::backdrop{animation:veil .45s both}
+@keyframes mailArrive{from{opacity:0;transform:translateY(18px) rotate(-2deg) scale(.97)}}
+@keyframes veil{from{opacity:0}}
+#unseal{display:block;position:relative;width:100%;aspect-ratio:1.84;transform:rotate(-2deg);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#laterMail,#closeMail{position:absolute;color:#fff;text-shadow:0 1px 4px #1119;display:flex;align-items:center;justify-content:center;min-height:46px;touch-action:manipulation}
+#closeMail{right:-5%;bottom:calc(100% + 15px);font:300 29px/1 system-ui;width:46px;isolation:isolate}
+#closeMail:after{content:"";position:absolute;inset:6px;z-index:-1;border:1px solid #fffc;background:#191e206e;border-radius:50%}
+#laterMail{top:calc(100% + 13px);left:50%;transform:translateX(-50%);min-width:112px;letter-spacing:.13em;font:500 1rem var(--font-sans)}
+#laterMail:hover{text-decoration:underline;text-underline-offset:6px}
+#closeMail:hover:after{background:#191e20aa}
+#mailAgain:focus-visible{outline:2px solid #577974;outline-offset:3px}
+#winterMail :focus-visible{outline:2px solid #fff9;outline-offset:6px}
+#winterMail #unseal:focus-visible{outline:none}
+#winterMail[data-key] #unseal:focus-visible{outline:2px solid #fff;outline-offset:7px}
+html.winterStill .eq-bars i,html.winterStill .sat-img,html.winterStill .sat-ring{animation-play-state:paused!important}
+@media(max-width:900px){
+ #winterMail{--w:min(86vw,416px,43dvh);top:74%;left:50%}
+ #closeMail{right:-3.5%;bottom:calc(100% + 8px)}
+ #laterMail{top:calc(100% + 7px)}
+}
+@media(max-width:520px) and (max-height:740px){#winterMail{top:72%;--w:min(87vw,46dvh)}}
+@media(max-height:520px) and (orientation:landscape){#winterMail{left:66%;top:57%;--w:min(48vw,82dvh)}#laterMail{top:100%}#closeMail{bottom:calc(100% + 4px);right:-7%}}
+@media(prefers-reduced-motion:reduce){#winterMail[open] .mailWrap,#winterMail[open]::backdrop{animation:none}}
+@media(max-width:365px) and (max-height:625px){#mailAgain{font-size:.82rem;letter-spacing:0;gap:.35em}}
+#winterMail.frozenMail{display:block;pointer-events:none;z-index:2147483645}
+html.winterBlend body:after{content:"";position:fixed;inset:0;background:linear-gradient(118deg,#1e24272e,#13191c69);z-index:2147483644;pointer-events:none}
+html.winterStill .sat-img-rig,html.winterStill .sat-pulse-ring{animation-play-state:paused!important}
+.parcel{--cotton:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNzAiIGhlaWdodD0iMTcwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc5IiBudW1PY3RhdmVzPSI0IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PHJlY3Qgb3BhY2l0eT0iLjEyNSIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2YpIi8+PC9zdmc+");position:relative;display:block;isolation:isolate;container-type:inline-size;width:100%;height:100%;border-radius:2px;background:var(--cotton),linear-gradient(100deg,#d6c8ad,#f4ead6 25%,#e7ddc7 92%,#c9b897);box-shadow:inset 0 0 1px #49351860,0 2px 2px #241c1459,0 12px 20px -6px #23180d59,0 28px 48px -15px #140c0254;text-align:center;perspective:1200px;color:#342e25;font-family:var(--serif,var(--font-serif))}
+.parcel .bottomFold,.parcel .upperFold,.parcel .lightWash{display:block;position:absolute;inset:0;pointer-events:none}
+.parcel .bottomFold:before,.parcel .upperFold:before{content:"";position:absolute;inset:0;border-radius:2px}
+.parcel .bottomFold{filter:drop-shadow(0 -1px .7px #69441f54)}
+.parcel .bottomFold:before{background:var(--cotton),linear-gradient(161deg,#d7c9af,#fcf6e8 66%,#efe3cd 90%);clip-path:polygon(0 100%,45% 39%,55% 39%,100% 100%);box-shadow:inset 0 -2px 2px #b891602d}
+.parcel .upperFold{transform-origin:50% 0;filter:drop-shadow(0 1px .55px #47301587) drop-shadow(0 4px 5px #36240933)}
+.parcel .upperFold:before{clip-path:polygon(0 0,100% 0,100% 1.2%,55% 57%,51% 61%,50% 61.5%,49% 61%,45% 57%,0 1.2%);background:var(--cotton),linear-gradient(166deg,#e5d9c3 4%,#fbf6e9 41%,#eadfc7 69%);box-shadow:inset 0 1px 1px #fffcee}
+.parcel .lightWash{overflow:hidden;background:linear-gradient(143deg,#50432a24 0%,transparent 29%,#fff6d628 61%,transparent 76%,#8e704022)}
+.parcel .lightWash:before{content:"";position:absolute;inset:-3% -5% 0 0;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJiYW1ib28iIHZpZXdCb3g9IjAgMCA0MjAgMjM2Ij48cGF0aCBmaWxsPSIjM2MzOTJhIiBkPSJNNDM3LTE0UTM3MSA3MiAyNTcgMTAyUTM2MCA2OCA0MzctMjJNMzU2IDU2UTMzMCAxMDQgMzM3IDE0N1EzNDIgMTAyIDM1NiA1Nk0zNTggNTVRMzYzIDEwMiAzOTEgMTI4UTM4NCA4OCAzNTggNTVNMzI0IDc0UTI5MSA3MCAyNDMgNDNRMjg3IDQ4IDMyNCA3NE0zMjYgNzJRMjcyIDc4IDIyNyAxMThRMjcyIDk5IDMyNiA3Mk0zOTYgMjFRMzgzIDU1IDQxMiA5MFE0MDcgNTQgMzk2IDIxTTM5NCAyMlEzNjEgMSAyOTQgNlEzNTMgMjIgMzk0IDIyTTI4NyA5MVEyNjIgMTE3IDI1MSAxNjNRMjc4IDEzMyAyODcgOTEiLz48L3N2Zz4=") top right/68% auto no-repeat;filter:blur(3px);opacity:.18}
+.parcel .winterLabel{position:absolute;display:block;top:10.5%;width:100%;font-size:5.22cqw;line-height:1.2;font-weight:600;letter-spacing:.18em;text-indent:.18em;text-shadow:0 1px #fff9ec}
+.parcel small{display:block;color:#725938;font-size:clamp(.72rem,2.5cqw,1.15rem);letter-spacing:.25em;line-height:1.2;font-weight:500;margin-bottom:2.25cqw}
+.parcel .wax{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%) rotate(-10deg);width:13.3%;aspect-ratio:1;border-radius:48% 54% 50% 54%/53% 55% 49% 47%;box-shadow:0 1px 1px #3b1209,1px 4px 5px #47190561,inset 1px 1px 2px #e67353,inset -2px -3px 2px #6f140c;background:radial-gradient(ellipse at 35% 18%,#da5335,#a32215 58%,#761c11 79%,#c9532b)}
+.parcel .wax:before{content:"";position:absolute;inset:10%;border-radius:50%;background:linear-gradient(125deg,#921b0e,#bd341f 44%,#942214);box-shadow:0 1px 1px #f68256,0 -1px 1px #811508,inset 1px 2px 3px #641004c4,inset -1px -1px 1px #eb603c}
+.parcel .wax span{position:absolute;inset:19%;border-radius:50%;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJiYW1ib28iIHZpZXdCb3g9IjAgMCA0MjAgMjM2Ij48cGF0aCBmaWxsPSIjM2MzOTJhIiBkPSJNNDM3LTE0UTM3MSA3MiAyNTcgMTAyUTM2MCA2OCA0MzctMjJNMzU2IDU2UTMzMCAxMDQgMzM3IDE0N1EzNDIgMTAyIDM1NiA1Nk0zNTggNTVRMzYzIDEwMiAzOTEgMTI4UTM4NCA4OCAzNTggNTVNMzI0IDc0UTI5MSA3MCAyNDMgNDNRMjg3IDQ4IDMyNCA3NE0zMjYgNzJRMjcyIDc4IDIyNyAxMThRMjcyIDk5IDMyNiA3Mk0zOTYgMjFRMzgzIDU1IDQxMiA5MFE0MDcgNTQgMzk2IDIxTTM5NCAyMlEzNjEgMSAyOTQgNlEzNTMgMjIgMzk0IDIyTTI4NyA5MVEyNjIgMTE3IDI1MSAxNjNRMjc4IDEzMyAyODcgOTEiLz48L3N2Zz4=") right top/233% auto no-repeat;filter:drop-shadow(0 1px 0 #ff925d);opacity:.78}
+.parcel .unfoldText{position:absolute;top:83%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.66em;font-size:clamp(.98rem,3.65cqw,1.45rem);font-weight:600;letter-spacing:.22em;color:#842f21;line-height:1.35;white-space:nowrap}
+.parcel .unfoldText i{font:normal 1.12em Georgia,serif;transition:transform .24s}
+#unseal:hover .unfoldText i{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.parcel .unfoldText i{transition:none}}
+.parcel small{font-weight:600;color:#65492f;text-shadow:none}
+@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:.19s;animation-timing-function:ease-out}
+@media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}::view-transition-old(root){display:none}}
+</style><dialog id="winterMail" aria-label="一封年末来信">
+  <div class="mailWrap">
+    <a id="unseal" href="/letter-2026.html" autofocus aria-label="拆信，阅读年末来信"><span class="parcel">
+  <span class="bottomFold"></span>
+  <span class="upperFold"><span class="winterLabel"><small>二〇二六 · 冬</small>一封年末来信</span></span>
+  <span class="lightWash"></span>
+  <span class="wax"><span></span></span>
+  <span class="unfoldText">拆信 <i aria-hidden="true">⟶</i></span>
+</span>
+</a>
+    <button id="closeMail" type="button" aria-label="关闭来信">×</button>
+    <button id="laterMail" type="button">暂不读</button>
+  </div>
+</dialog>
+<script>(()=>{
+ const mail=document.getElementById('winterMail'),again=document.createElement('button')
+ const root=location.pathname==='/',reader='/letter-2026.html',page=document.documentElement
+ const local=reader.startsWith('#'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let opening=false,warmed=false
+ again.id='mailAgain';again.type='button';again.textContent=location.hash==='#top'?'重读来信':'年末来信';again.setAttribute('aria-haspopup','dialog')
+ document.querySelector('#heroCopy').append(again)
+ function freeze(){page.classList.add('winterStill')}
+ function wake(){
+   if(!page.classList.contains('winterStill'))return
+   page.classList.remove('winterStill');dispatchEvent(new Event('winterWake'))
+ }
+ function dismiss(focus=true){
+   opening=false
+   try{history.replaceState({...history.state,mailHandled:true},'')}catch{}
+   if(mail.open)mail.close()
+   wake()
+   if(focus)again.focus({preventScroll:true})
+ }
+ function warm(){
+   if(warmed||!mail.open)return
+   warmed=true
+   if(!local&&!navigator.connection?.saveData){
+     const link=document.createElement('link');link.rel='prefetch';link.href=reader;link.as='document';document.head.append(link)
+   }
+ }
+ function show(){
+   if(!mail.showModal||mail.open)return
+   mail.removeAttribute('data-key');mail.showModal()
+   freeze()
+   setTimeout(warm,480)
+ }
+ again.onclick=()=>{if(mail.showModal)show();else location.assign(reader)}
+ mail.addEventListener('keydown',e=>{if(e.key==='Tab')mail.setAttribute('data-key','')})
+ document.getElementById('laterMail').onclick=()=>dismiss()
+ document.getElementById('closeMail').onclick=()=>dismiss()
+ mail.addEventListener('cancel',e=>{e.preventDefault();dismiss()})
+ mail.onclick=e=>{if(e.target===mail)dismiss()}
+ let origin=null
+ document.getElementById('unseal').addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+   if(opening){e.preventDefault();return}
+   opening=true
+   const rect=e.currentTarget.getBoundingClientRect()
+   origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2,w:e.currentTarget.offsetWidth,t:Date.now()}
+   if(!local)try{sessionStorage.setItem('winterOrigin',JSON.stringify(origin))}catch{}
+   again.textContent='重读来信'
+   try{history.replaceState({...history.state,mailHandled:true},'',location.search||location.hash?location.href:'#top')}catch{}
+   if(local){e.preventDefault();location.hash=reader;syncReader()}
+ })
+ addEventListener('pagehide',()=>{if(mail.open)mail.close()})
+ addEventListener('pageshow',e=>{if(e.persisted&&location.hash!==reader)dismiss(false)})
+ addEventListener('hashchange',()=>{if(mail.open&&location.hash!==reader)dismiss(false)})
+ addEventListener('resize',()=>{
+   if(!page.classList.contains('winterStill')||opening)return
+   wake();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(mail.open)freeze()}))
+ })
+ const entry=performance.getEntriesByType('navigation')[0]
+ if(root&&!location.search&&!location.hash&&(!history.state?.mailHandled||entry?.type==='reload')&&entry?.type!=='back_forward'){
+   const controller=new AbortController()
+   const cancel=()=>controller.abort()
+   for(const event of ['pointerdown','keydown','wheel','touchstart','pagehide','hashchange'])window.addEventListener(event,cancel,{once:true,passive:true,signal:controller.signal})
+   requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{
+     if(controller.signal.aborted)return
+     cancel()
+     if(!location.hash&&!location.search&&scrollY<8&&!document.querySelector('.modal-backdrop.open,.drawer-backdrop.open'))show()
+   },520)))
+ }
+ /*PREVIEW*/
+})()
 </script>
 </body>
 </html>
