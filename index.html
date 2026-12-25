@@ -4631,9 +4631,12 @@ function formatShareCopy(item, mode) {
   }
   const title = item.title || item.filename || '作品交付';
   const wrappedTitle = /^[《「【]/.test(title) ? title : `《${title}》`;
+  const tip = lang === 'zh'
+    ? '提示：如微信内无法打开，请复制链接到浏览器打开'
+    : 'Tip: If blocked in WeChat, please copy and open the link in your browser.';
   return item.code
-    ? `${wrappedTitle}\n链接：${item.shareUrl}\n提取码：${item.code}`
-    : `${wrappedTitle}\n链接：${item.shareUrl}`;
+    ? `${wrappedTitle}\n链接：${item.shareUrl}\n提取码：${item.code}\n${tip}`
+    : `${wrappedTitle}\n链接：${item.shareUrl}\n${tip}`;
 }
 function copyShareById(id, mode) {
   const item = remoteShares.find(it => it.id === id);
