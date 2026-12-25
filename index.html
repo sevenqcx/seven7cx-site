@@ -1237,21 +1237,22 @@
   .qr-tabs {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
     padding: 3px;
     border-radius: 999px;
     background: var(--paper-soft);
     border: 1px solid var(--light-line);
   }
   .qr-tab {
-    padding: 4px 8px;
+    padding: 4px 4px;
     border-radius: 999px;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 600;
     color: var(--ink-muted);
     background: transparent;
     cursor: pointer;
+    white-space: nowrap;
     transition: background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease);
   }
   .qr-tab.active {
@@ -1557,8 +1558,8 @@
     .closing-footer-inner .footer-links {
       grid-column: 1 / span 2;
       grid-row: 2;
-      gap: 10px 13px;
-      font-size: 0.79rem;
+      gap: 8px 10px;
+      font-size: 0.76rem;
     }
     .closing-footer-inner .footer-links a,
     .closing-footer-inner .footer-links button { white-space: nowrap; }
@@ -1597,7 +1598,7 @@
       border-radius: 10px;
     }
     .qr-tabs { grid-column: 2; grid-row: 1; }
-    #qrPanelWx, #qrPanelOa { grid-column: 2; grid-row: 2; gap: 6px !important; }
+    #qrPanelWx, #qrPanelOa, #qrPanelCh { grid-column: 2; grid-row: 2; gap: 6px !important; }
     .wx-id-chip { padding: 6px 8px; font-size: 0.75rem; }
     .wx-open-btn, .oa-open-btn { padding: 6px 8px; font-size: 0.74rem; }
     .wx-hint { text-align: left; font-size: 0.7rem; }
@@ -2508,6 +2509,7 @@
           <a href="#craft" data-i18n="nav_craft">影像工艺</a>
           <a href="#relay" data-i18n="nav_relay">专属放映厅</a>
           <button type="button" id="footerContactLink" data-i18n="footer_oa">公众号</button>
+          <button type="button" id="footerChannelsLink" data-i18n="footer_ch">视频号</button>
           <a href="https://www.douyin.com/user/MS4wLjABAAAAnpGKgL1-LSTCmwRI5j9UfohD-MqhttB4sfdPjTC1uC8" target="_blank" rel="noopener" data-i18n="footer_dy">抖音</a>
           <a href="https://space.bilibili.com/225327540" target="_blank" rel="noopener" data-i18n="footer_bili">B站</a>
           <a href="https://x.com/seven_7cx" target="_blank" rel="noopener">X</a>
@@ -2540,8 +2542,9 @@
     <div class="contact-grid">
       <div class="qr-col">
         <div class="qr-tabs" role="tablist" aria-label="微信二维码切换">
-          <button class="qr-tab active" type="button" role="tab" aria-selected="true" data-qr-tab="wx" data-i18n="cm_tab_wx">个人微信</button>
+          <button class="qr-tab active" type="button" role="tab" aria-selected="true" data-qr-tab="wx" data-i18n="cm_tab_wx">微信</button>
           <button class="qr-tab" type="button" role="tab" aria-selected="false" data-qr-tab="oa" data-i18n="cm_tab_oa">公众号</button>
+          <button class="qr-tab" type="button" role="tab" aria-selected="false" data-qr-tab="ch" data-i18n="cm_tab_ch">视频号</button>
         </div>
         <div class="qr-box">
           <img id="contactQrImg" src="assets/wechat-qr.webp" alt="大七微信二维码" loading="lazy" decoding="async">
@@ -2560,6 +2563,13 @@
             <span>seven7_cx</span>
           </button>
           <a class="oa-open-btn" href="https://mp.weixin.qq.com/s/BMN9EhEs0X99k3IOhdBTwg" target="_blank" rel="noopener" data-i18n="cm_oa_read">阅读最新代表作 ↗</a>
+        </div>
+        <div id="qrPanelCh" style="width:100%;display:none;flex-direction:column;gap:7px;">
+          <button class="wx-id-chip" type="button" data-copy="传习集" title="点击复制视频号名称">
+            <span class="wx-k" data-i18n="cm_ch_label">视频号</span>
+            <span>传习集</span>
+          </button>
+          <div class="wx-hint" data-i18n="cm_ch_hint">微信扫码或长按进入视频号</div>
         </div>
       </div>
       <div class="contact-rows">
@@ -2887,8 +2897,8 @@
       genBtn: '上传并生成短链', sharesH: '已发短链',
       honors_h2: '荣誉与问答。', hm_faq: '合作问答', hm_awards: '24 项荣誉',
       hf_all: '全部 (24)', hf_nat: '国家级与国际', hf_pro: '省部级桂冠', hf_med: '央媒与盛典', hf_aca: '学术与先驱',
-      closing_h2: '下一段光影，随时开拍。', closing_btn: '一键联络', footer_wechat: '传习集Seven7cx', footer_oa: '公众号', footer_dy: '抖音', footer_bili: 'B站',
-      cm_title: '大七Seven7cx', cm_tab_wx: '个人微信', cm_tab_oa: '公众号', cm_oa: '微信公众号', cm_oa_id_label: '公众号ID', cm_oa_read: '阅读最新代表作 ↗', cm_brand_mail: '专属邮箱', cm_cn_mail: '国内邮箱', cm_intl_mail: '国际邮箱', cm_wx_label: '微信号', cm_wx_open: '复制并打开微信', cm_wx_hint: '微信内长按二维码联络', m_dy: '抖音', m_bili: 'B站', m_ch: '视频号', cm_save_vcard: '一键存入通讯录', btn_copy: '复制', btn_copied: '已复制'
+      closing_h2: '下一段光影，随时开拍。', closing_btn: '一键联络', footer_wechat: '传习集Seven7cx', footer_oa: '公众号', footer_ch: '视频号', footer_dy: '抖音', footer_bili: 'B站',
+      cm_title: '大七Seven7cx', cm_tab_wx: '微信', cm_tab_oa: '公众号', cm_tab_ch: '视频号', cm_oa: '微信公众号', cm_oa_id_label: '公众号ID', cm_oa_read: '阅读最新代表作 ↗', cm_ch_label: '视频号', cm_ch_hint: '微信扫码或长按进入视频号', cm_brand_mail: '专属邮箱', cm_cn_mail: '国内邮箱', cm_intl_mail: '国际邮箱', cm_wx_label: '微信号', cm_wx_open: '复制并打开微信', cm_wx_hint: '微信内长按二维码联络', m_dy: '抖音', m_bili: 'B站', m_ch: '视频号', cm_save_vcard: '一键存入通讯录', btn_copy: '复制', btn_copied: '已复制'
     },
     en: {
       nav_craft: 'Craft', nav_impact: 'Impact', nav_relay: 'Screening', nav_honors: 'Honors & FAQ', nav_contact: 'Contact', nav_cta: 'Contact',
@@ -2919,8 +2929,8 @@
       genBtn: 'Upload & Create Link', sharesH: 'Active Links',
       honors_h2: 'Honors & FAQ.', hm_faq: 'Questions', hm_awards: '24 Honors',
       hf_all: 'All (24)', hf_nat: 'National & Intl', hf_pro: 'Provincial', hf_med: 'Broadcast', hf_aca: 'Academic',
-      closing_h2: 'Start your next film.', closing_btn: 'Contact', footer_wechat: 'WeChat OA', footer_oa: 'WeChat OA', footer_dy: 'Douyin', footer_bili: 'Bilibili',
-      cm_title: '大七Seven7cx', cm_tab_wx: 'WeChat', cm_tab_oa: 'Official', cm_oa: 'WeChat OA', cm_oa_id_label: 'OA ID', cm_oa_read: 'Read Latest Essay ↗', cm_brand_mail: 'Direct Email', cm_cn_mail: 'China Email', cm_intl_mail: 'Global Email', cm_wx_label: 'WeChat', cm_wx_open: 'Copy ID & Open WeChat', cm_wx_hint: 'Long-press QR in WeChat', m_dy: 'Douyin', m_bili: 'Bilibili', m_ch: 'Channels', cm_save_vcard: 'Save to Contacts (.vcf)', btn_copy: 'Copy', btn_copied: 'Copied'
+      closing_h2: 'Start your next film.', closing_btn: 'Contact', footer_wechat: 'WeChat OA', footer_oa: 'WeChat OA', footer_ch: 'Channels', footer_dy: 'Douyin', footer_bili: 'Bilibili',
+      cm_title: '大七Seven7cx', cm_tab_wx: 'WeChat', cm_tab_oa: 'OA', cm_tab_ch: 'Video', cm_oa: 'WeChat OA', cm_oa_id_label: 'OA ID', cm_oa_read: 'Read Latest Essay ↗', cm_ch_label: 'Channels', cm_ch_hint: 'Scan or long-press in WeChat', cm_brand_mail: 'Direct Email', cm_cn_mail: 'China Email', cm_intl_mail: 'Global Email', cm_wx_label: 'WeChat', cm_wx_open: 'Copy ID & Open WeChat', cm_wx_hint: 'Long-press QR in WeChat', m_dy: 'Douyin', m_bili: 'Bilibili', m_ch: 'Channels', cm_save_vcard: 'Save to Contacts (.vcf)', btn_copy: 'Copy', btn_copied: 'Copied'
     }
   };
 
@@ -3183,18 +3193,22 @@
     el.classList.remove('open'); el.setAttribute('aria-hidden', 'true');
   }
   function setContactQrTab(mode) {
-    const isOa = mode === 'oa';
+    const m = (mode === 'oa' || mode === 'ch') ? mode : 'wx';
+    const qrMap = {
+      wx: { src: 'assets/wechat-qr.webp', alt: '大七微信二维码' },
+      oa: { src: 'assets/oa-qr.webp', alt: '传习集Seven7cx 公众号二维码' },
+      ch: { src: 'assets/channels-qr.webp', alt: '传习集 视频号二维码' }
+    };
     const img = document.getElementById('contactQrImg');
     const pWx = document.getElementById('qrPanelWx');
     const pOa = document.getElementById('qrPanelOa');
-    if (img) {
-      img.src = isOa ? 'assets/oa-qr.webp' : 'assets/wechat-qr.webp';
-      img.alt = isOa ? '传习集Seven7cx 公众号二维码' : '大七微信二维码';
-    }
-    if (pWx) pWx.style.display = isOa ? 'none' : 'flex';
-    if (pOa) pOa.style.display = isOa ? 'flex' : 'none';
+    const pCh = document.getElementById('qrPanelCh');
+    if (img) { img.src = qrMap[m].src; img.alt = qrMap[m].alt; }
+    if (pWx) pWx.style.display = m === 'wx' ? 'flex' : 'none';
+    if (pOa) pOa.style.display = m === 'oa' ? 'flex' : 'none';
+    if (pCh) pCh.style.display = m === 'ch' ? 'flex' : 'none';
     document.querySelectorAll('[data-qr-tab]').forEach(t => {
-      const on = t.dataset.qrTab === (isOa ? 'oa' : 'wx');
+      const on = t.dataset.qrTab === m;
       t.classList.toggle('active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
@@ -3206,14 +3220,10 @@
     document.getElementById(id).addEventListener('click', () => { setContactQrTab('wx'); openModal('contactModal'); });
   });
   document.getElementById('footerContactLink').addEventListener('click', () => { setContactQrTab('oa'); openModal('contactModal'); });
+  document.getElementById('footerChannelsLink')?.addEventListener('click', () => { setContactQrTab('ch'); openModal('contactModal'); });
   const chChip = document.getElementById('channelsChipBtn');
   if (chChip) {
-    chChip.addEventListener('click', async () => {
-      await copyFallback('传习集');
-      const prev = chChip.innerHTML;
-      chChip.textContent = lang === 'zh' ? '已复制「传习集」微信搜一搜' : 'Copied 传习集 · Search in WeChat';
-      setTimeout(() => { chChip.innerHTML = prev; }, 2200);
-    });
+    chChip.addEventListener('click', () => setContactQrTab('ch'));
   }
   document.getElementById('openWorkModalBtn').addEventListener('click', () => {
     const w = WORKS[activeWorkIdx];
