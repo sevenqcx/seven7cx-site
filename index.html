@@ -1232,7 +1232,32 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
+  }
+  .qr-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--paper-soft);
+    border: 1px solid var(--light-line);
+  }
+  .qr-tab {
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease);
+  }
+  .qr-tab.active {
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
   }
   .qr-box {
     background: var(--white);
@@ -1317,13 +1342,58 @@
     flex-shrink: 0;
   }
   .contact-actions-bar {
-    margin-top: 18px;
-    padding-top: 16px;
+    margin-top: 16px;
+    padding-top: 14px;
     border-top: 1px solid var(--light-line);
     display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .contact-matrix {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
+    gap: 8px;
   }
+  .matrix-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--paper-soft);
+    border: 1px solid var(--light-line);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease);
+  }
+  .matrix-chip:hover {
+    background: var(--white);
+    border-color: rgba(23, 24, 27, 0.24);
+    color: var(--vermilion, #a82820);
+    transform: translateY(-1px);
+  }
+  .matrix-chip span.m-arr { opacity: 0.48; font-size: 0.72rem; }
+  .oa-open-btn {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: rgba(168, 40, 32, 0.09);
+    color: #94231c;
+    border: 1px solid rgba(168, 40, 32, 0.22);
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .oa-open-btn:hover { background: #a82820; color: #fff; }
   .vcard-btn {
     width: 100%;
     display: inline-flex;
@@ -1488,13 +1558,15 @@
 
     /* Mobile Bottom-Sheet Modals & Live Screening Drawer */
     .modal-backdrop { padding: 10px; align-items: flex-end; }
-    .modal-card { border-radius: 22px 22px 16px 16px; padding: 16px 18px 18px; max-height: 92dvh; }
-    .modal-head { padding-bottom: 11px; }
-    .contact-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
-    .qr-col { width: 176px; margin: 0 auto; gap: 7px; }
-    .qr-box { width: 142px; padding: 8px; margin: 0 auto; }
-    .contact-row { padding: 9px 0; }
-    .contact-actions-bar { margin-top: 10px; padding-top: 12px; }
+    .modal-card { border-radius: 22px 22px 16px 16px; padding: 15px 16px 16px; max-height: 92dvh; }
+    .modal-head { padding-bottom: 10px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    .qr-col { width: 174px; margin: 0 auto; gap: 6px; }
+    .qr-box { width: 132px; padding: 7px; margin: 0 auto; }
+    .contact-rows { gap: 8px; }
+    .contact-row { padding: 0 0 8px; }
+    .contact-actions-bar { margin-top: 10px; padding-top: 10px; gap: 9px; }
+    .matrix-chip { padding: 4px 10px; font-size: 0.74rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -2392,8 +2464,11 @@
         <div class="footer-links">
           <a href="#craft" data-i18n="nav_craft">影像工艺</a>
           <a href="#relay" data-i18n="nav_relay">专属放映厅</a>
+          <button type="button" id="footerContactLink" data-i18n="footer_oa">公众号</button>
+          <a href="https://www.douyin.com/user/MS4wLjABAAAAnpGKgL1-LSTCmwRI5j9UfohD-MqhttB4sfdPjTC1uC8" target="_blank" rel="noopener" data-i18n="footer_dy">抖音</a>
+          <a href="https://space.bilibili.com/225327540" target="_blank" rel="noopener" data-i18n="footer_bili">B站</a>
+          <a href="https://x.com/seven_7cx" target="_blank" rel="noopener">X</a>
           <a href="https://github.com/sevenqcx?tab=repositories" target="_blank" rel="noopener">GitHub</a>
-          <button type="button" id="footerContactLink" data-i18n="footer_wechat">传习集Seven7cx</button>
         </div>
         <button class="top-circle-btn" id="backTopBtn" type="button" aria-label="回到顶部">↑</button>
       </div>
@@ -2421,21 +2496,39 @@
     </div>
     <div class="contact-grid">
       <div class="qr-col">
-        <div class="qr-box">
-          <img src="assets/wechat-qr.webp" alt="大七微信二维码" loading="lazy" decoding="async">
+        <div class="qr-tabs" role="tablist" aria-label="微信二维码切换">
+          <button class="qr-tab active" type="button" role="tab" aria-selected="true" data-qr-tab="wx" data-i18n="cm_tab_wx">个人微信</button>
+          <button class="qr-tab" type="button" role="tab" aria-selected="false" data-qr-tab="oa" data-i18n="cm_tab_oa">公众号</button>
         </div>
-        <button class="wx-id-chip" type="button" data-copy="Q200977665" title="点击复制微信号">
-          <span class="wx-k" data-i18n="cm_wx_label">微信号</span>
-          <span>Q200977665</span>
-        </button>
-        <button class="wx-open-btn" id="openWechatBtn" type="button" style="display:none;" data-i18n="cm_wx_open">复制微信号并打开微信</button>
-        <div class="wx-hint" id="wxHintText" data-i18n="cm_wx_hint">微信内长按二维码联络 · 点击上方复制微信号</div>
+        <div class="qr-box">
+          <img id="contactQrImg" src="assets/wechat-qr.webp" alt="大七微信二维码" loading="lazy" decoding="async">
+        </div>
+        <div id="qrPanelWx" style="width:100%;display:flex;flex-direction:column;gap:7px;">
+          <button class="wx-id-chip" type="button" data-copy="Q200977665" title="点击复制微信号">
+            <span class="wx-k" data-i18n="cm_wx_label">微信号</span>
+            <span>Q200977665</span>
+          </button>
+          <button class="wx-open-btn" id="openWechatBtn" type="button" style="display:none;" data-i18n="cm_wx_open">复制并打开微信</button>
+          <div class="wx-hint" id="wxHintText" data-i18n="cm_wx_hint">微信内长按二维码联络</div>
+        </div>
+        <div id="qrPanelOa" style="width:100%;display:none;flex-direction:column;gap:7px;">
+          <button class="wx-id-chip" type="button" data-copy="seven7_cx" title="点击复制公众号ID">
+            <span class="wx-k" data-i18n="cm_oa_id_label">公众号ID</span>
+            <span>seven7_cx</span>
+          </button>
+          <a class="oa-open-btn" href="https://mp.weixin.qq.com/s/BMN9EhEs0X99k3IOhdBTwg" target="_blank" rel="noopener" data-i18n="cm_oa_read">阅读最新代表作 ↗</a>
+        </div>
       </div>
       <div class="contact-rows">
         <div class="contact-row">
           <div>
             <div class="contact-k" data-i18n="cm_oa">微信公众号</div>
-            <div class="contact-v">传习集Seven7cx</div>
+            <div class="contact-v">
+              <a class="contact-mail-link" href="https://mp.weixin.qq.com/s/BMN9EhEs0X99k3IOhdBTwg" target="_blank" rel="noopener" title="阅读传习集Seven7cx最新文章">
+                <span>传习集Seven7cx</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5h7v7M12.25 3.75L4 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
           </div>
           <button class="copy-btn" type="button" data-copy="传习集Seven7cx" data-i18n="btn_copy">复制</button>
         </div>
@@ -2478,6 +2571,13 @@
       </div>
     </div>
     <div class="contact-actions-bar">
+      <div class="contact-matrix" aria-label="媒体矩阵">
+        <a class="matrix-chip" href="https://www.douyin.com/user/MS4wLjABAAAAnpGKgL1-LSTCmwRI5j9UfohD-MqhttB4sfdPjTC1uC8" target="_blank" rel="noopener"><span data-i18n="m_dy">抖音</span><span class="m-arr">↗</span></a>
+        <a class="matrix-chip" href="https://space.bilibili.com/225327540" target="_blank" rel="noopener"><span data-i18n="m_bili">B站</span><span class="m-arr">↗</span></a>
+        <button class="matrix-chip" type="button" id="channelsChipBtn" data-copy-channels="传习集"><span data-i18n="m_ch">视频号 · 传习集</span></button>
+        <a class="matrix-chip" href="https://x.com/seven_7cx" target="_blank" rel="noopener"><span>X</span><span class="m-arr">↗</span></a>
+        <a class="matrix-chip" href="https://github.com/sevenqcx?tab=repositories" target="_blank" rel="noopener"><span>GitHub</span><span class="m-arr">↗</span></a>
+      </div>
       <a class="vcard-btn" href="assets/seven7cx.vcf" download="大七Seven7cx.vcf">
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2.75h10A1.25 1.25 0 0 1 14.25 4v8A1.25 1.25 0 0 1 13 13.25H3A1.25 1.25 0 0 1 1.75 12V4A1.25 1.25 0 0 1 3 2.75z" stroke="currentColor" stroke-width="1.25"/><circle cx="5.75" cy="7" r="1.45" stroke="currentColor" stroke-width="1.2"/><path d="M3.75 10.6c.45-.95 1.2-1.35 2-1.35s1.55.4 2 1.35M9.5 6.4h2.75M9.5 9h2.25" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
         <span data-i18n="cm_save_vcard">一键存入通讯录</span>
@@ -2744,8 +2844,8 @@
       genBtn: '上传并生成短链', sharesH: '已发短链',
       honors_h2: '荣誉与问答。', hm_faq: '合作问答', hm_awards: '24 项荣誉',
       hf_all: '全部 (24)', hf_nat: '国家级与国际', hf_pro: '省部级桂冠', hf_med: '央媒与盛典', hf_aca: '学术与先驱',
-      closing_h2: '下一段光影，随时开拍。', closing_btn: '一键联络', footer_wechat: '传习集Seven7cx',
-      cm_title: '大七Seven7cx', cm_oa: '微信公众号', cm_brand_mail: '专属邮箱', cm_cn_mail: '国内邮箱', cm_intl_mail: '国际邮箱', cm_wx_label: '微信号', cm_wx_open: '复制并打开微信', cm_wx_hint: '微信内长按二维码联络', cm_save_vcard: '一键存入通讯录', btn_copy: '复制', btn_copied: '已复制'
+      closing_h2: '下一段光影，随时开拍。', closing_btn: '一键联络', footer_wechat: '传习集Seven7cx', footer_oa: '公众号', footer_dy: '抖音', footer_bili: 'B站',
+      cm_title: '大七Seven7cx', cm_tab_wx: '个人微信', cm_tab_oa: '公众号', cm_oa: '微信公众号', cm_oa_id_label: '公众号ID', cm_oa_read: '阅读最新代表作 ↗', cm_brand_mail: '专属邮箱', cm_cn_mail: '国内邮箱', cm_intl_mail: '国际邮箱', cm_wx_label: '微信号', cm_wx_open: '复制并打开微信', cm_wx_hint: '微信内长按二维码联络', m_dy: '抖音', m_bili: 'B站', m_ch: '视频号 · 传习集', cm_save_vcard: '一键存入通讯录', btn_copy: '复制', btn_copied: '已复制'
     },
     en: {
       nav_craft: 'Craft', nav_impact: 'Impact', nav_relay: 'Screening', nav_honors: 'Honors & FAQ', nav_contact: 'Contact', nav_cta: 'Contact',
@@ -2776,8 +2876,8 @@
       genBtn: 'Upload & Create Link', sharesH: 'Active Links',
       honors_h2: 'Honors & FAQ.', hm_faq: 'Questions', hm_awards: '24 Honors',
       hf_all: 'All (24)', hf_nat: 'National & Intl', hf_pro: 'Provincial', hf_med: 'Broadcast', hf_aca: 'Academic',
-      closing_h2: 'Start your next film.', closing_btn: 'Contact', footer_wechat: 'WeChat OA',
-      cm_title: '大七Seven7cx', cm_oa: 'WeChat OA', cm_brand_mail: 'Direct Email', cm_cn_mail: 'China Email', cm_intl_mail: 'Global Email', cm_wx_label: 'WeChat', cm_wx_open: 'Copy ID & Open WeChat', cm_wx_hint: 'Long-press QR in WeChat', cm_save_vcard: 'Save to Contacts (.vcf)', btn_copy: 'Copy', btn_copied: 'Copied'
+      closing_h2: 'Start your next film.', closing_btn: 'Contact', footer_wechat: 'WeChat OA', footer_oa: 'WeChat OA', footer_dy: 'Douyin', footer_bili: 'Bilibili',
+      cm_title: '大七Seven7cx', cm_tab_wx: 'WeChat', cm_tab_oa: 'Official', cm_oa: 'WeChat OA', cm_oa_id_label: 'OA ID', cm_oa_read: 'Read Latest Essay ↗', cm_brand_mail: 'Direct Email', cm_cn_mail: 'China Email', cm_intl_mail: 'Global Email', cm_wx_label: 'WeChat', cm_wx_open: 'Copy ID & Open WeChat', cm_wx_hint: 'Long-press QR in WeChat', m_dy: 'Douyin', m_bili: 'Bilibili', m_ch: 'Channels · 传习集', cm_save_vcard: 'Save to Contacts (.vcf)', btn_copy: 'Copy', btn_copied: 'Copied'
     }
   };
 
@@ -3039,9 +3139,39 @@
     const el = document.getElementById(id);
     el.classList.remove('open'); el.setAttribute('aria-hidden', 'true');
   }
-  ['headerContactBtn', 'heroContactBtn', 'relayContactBtn', 'closingContactBtn', 'footerContactLink'].forEach(id => {
-    document.getElementById(id).addEventListener('click', () => openModal('contactModal'));
+  function setContactQrTab(mode) {
+    const isOa = mode === 'oa';
+    const img = document.getElementById('contactQrImg');
+    const pWx = document.getElementById('qrPanelWx');
+    const pOa = document.getElementById('qrPanelOa');
+    if (img) {
+      img.src = isOa ? 'assets/oa-qr.webp' : 'assets/wechat-qr.webp';
+      img.alt = isOa ? '传习集Seven7cx 公众号二维码' : '大七微信二维码';
+    }
+    if (pWx) pWx.style.display = isOa ? 'none' : 'flex';
+    if (pOa) pOa.style.display = isOa ? 'flex' : 'none';
+    document.querySelectorAll('[data-qr-tab]').forEach(t => {
+      const on = t.dataset.qrTab === (isOa ? 'oa' : 'wx');
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('[data-qr-tab]').forEach(btn => {
+    btn.addEventListener('click', () => setContactQrTab(btn.dataset.qrTab));
   });
+  ['headerContactBtn', 'heroContactBtn', 'relayContactBtn', 'closingContactBtn'].forEach(id => {
+    document.getElementById(id).addEventListener('click', () => { setContactQrTab('wx'); openModal('contactModal'); });
+  });
+  document.getElementById('footerContactLink').addEventListener('click', () => { setContactQrTab('oa'); openModal('contactModal'); });
+  const chChip = document.getElementById('channelsChipBtn');
+  if (chChip) {
+    chChip.addEventListener('click', async () => {
+      await copyFallback('传习集');
+      const prev = chChip.innerHTML;
+      chChip.textContent = lang === 'zh' ? '已复制「传习集」微信搜一搜' : 'Copied 传习集 · Search in WeChat';
+      setTimeout(() => { chChip.innerHTML = prev; }, 2200);
+    });
+  }
   document.getElementById('openWorkModalBtn').addEventListener('click', () => {
     const w = WORKS[activeWorkIdx];
     document.getElementById('workModalTitle').textContent = w[lang].title;
