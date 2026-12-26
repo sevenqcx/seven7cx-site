@@ -2563,6 +2563,7 @@
             <span class="wx-k" data-i18n="cm_wx_label">微信号</span>
             <span>Seven_7cx</span>
           </button>
+          <button class="wx-open-btn" id="openWechatBtn" type="button" style="display:none;" data-i18n="cm_wx_open">复制并打开微信</button>
           <div class="wx-hint" id="wxHintText" data-i18n="cm_wx_hint">微信内长按二维码联络</div>
         </div>
         <div id="qrPanelOa" style="width:100%;display:none;flex-direction:column;gap:7px;">
@@ -2577,6 +2578,7 @@
             <span class="wx-k" data-i18n="cm_ch_label">视频号</span>
             <span>传习集</span>
           </button>
+          <button class="ch-open-btn" id="openChannelsBtn" type="button" style="display:none;" data-i18n="cm_ch_open">复制并打开微信</button>
           <div class="wx-hint" id="chHintText" data-i18n="cm_ch_hint">微信内长按二维码进入</div>
         </div>
       </div>
@@ -3282,6 +3284,35 @@
       setTimeout(() => { btn.textContent = orig; }, 1500);
     });
   });
+  (() => {
+    const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+    const openWxBtn = document.getElementById('openWechatBtn');
+    const wxHint = document.getElementById('wxHintText');
+    const openChBtn = document.getElementById('openChannelsBtn');
+    const chHint = document.getElementById('chHintText');
+    if (openWxBtn && !isWeChat) {
+      openWxBtn.style.display = 'inline-flex';
+      if (wxHint) wxHint.style.display = 'none';
+      openWxBtn.addEventListener('click', async () => {
+        await copyFallback('Seven_7cx');
+        const orig = openWxBtn.textContent;
+        openWxBtn.textContent = lang === 'zh' ? '已复制，正在打开微信…' : 'Copied, opening WeChat…';
+        setTimeout(() => { openWxBtn.textContent = orig; }, 2200);
+        location.href = 'weixin://';
+      });
+    }
+    if (openChBtn && !isWeChat) {
+      openChBtn.style.display = 'inline-flex';
+      if (chHint) chHint.style.display = 'none';
+      openChBtn.addEventListener('click', async () => {
+        await copyFallback('传习集');
+        const orig = openChBtn.textContent;
+        openChBtn.textContent = lang === 'zh' ? '已复制，去微信搜一搜…' : 'Copied, opening WeChat…';
+        setTimeout(() => { openChBtn.textContent = orig; }, 2200);
+        location.href = 'weixin://';
+      });
+    }
+  })();
 
   document.getElementById('langToggle').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; applyI18n(); });
   document.getElementById('exploreBtn').addEventListener('click', () => {
