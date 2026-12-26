@@ -136,6 +136,7 @@
     white-space: nowrap;
   }
   .nav-links a:hover { opacity: 1; }
+  .play-nav-link{position:relative}.play-nav-dot{display:inline-block;width:6px;height:6px;background:var(--vermilion);border-radius:50%;margin:0 5px 2px 0}
   .header-actions {
     display: flex;
     align-items: center;
@@ -253,7 +254,7 @@
     pointer-events: none;
   }
   .hero-copy {
-    max-width: 580px;
+    max-width: 640px;
     pointer-events: auto;
     will-change: transform, opacity;
     margin-top: -5vh;
@@ -282,6 +283,7 @@
   }
   .hero-cta-row {
     margin-top: 30px;
+    gap: 10px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -316,6 +318,7 @@
     gap: 8px;
     transition: transform 180ms var(--ease), border-color 180ms var(--ease), background-color 180ms var(--ease);
   }
+  .play-hero-link{border-color:rgba(184,51,39,.34);background:rgba(255,252,246,.82);white-space:nowrap}.play-hero-link:hover{border-color:var(--vermilion);color:var(--vermilion)}
   .btn-ghost:hover {
     transform: translateY(-1px);
     border-color: var(--ink);
@@ -2278,6 +2281,10 @@
     }
     .manage-edit-row { grid-template-columns: 1fr; }
   }
+
+  /* Interactive Playground: warm paper gallery */
+  .play-feature{position:relative;overflow:hidden;background:#F3EFE6;color:#17181B;padding:clamp(82px,10vw,132px) var(--gutter);border-top:1px solid rgba(23,24,27,.10);border-bottom:1px solid rgba(23,24,27,.10)}
+  .play-feature:after{content:"";position:absolute;inset:auto 0 0;height:58%;background:url("assets/horizon.webp") center bottom/cover no-repeat;opacity:.28;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.62) 35%,#000 70%);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.62) 35%,#000 70%);pointer-events:none}.play-feature-inner{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:minmax(240px,.82fr) minmax(0,1.18fr);gap:clamp(36px,6vw,84px);align-items:center}.play-feature-copy h2{font-family:var(--font-serif);font-size:clamp(2.15rem,3.65vw,3.35rem);line-height:1.12;letter-spacing:-.035em;margin:16px 0;color:#17181B;max-width:520px}.play-feature-copy p{color:#5C5951;line-height:1.75;max-width:43ch}.play-feature .eyebrow{color:#5C5951;letter-spacing:.08em;font-size:.72rem}.play-feature-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.play-feature .btn-primary{background:#17181B;color:#fff}.play-feature .btn-primary:hover{background:#303137}.play-feature .btn-ghost{color:#17181B;border-color:rgba(23,24,27,.2);background:transparent}.play-feature .btn-ghost:hover{border-color:#17181B;background:rgba(23,24,27,.05)}.play-feature-art{position:relative;display:flex;align-items:center;justify-content:center;width:min(100%,500px);justify-self:center;max-width:390px;width:100%;aspect-ratio:3/4;overflow:hidden;background:#E9E4D8;border-radius:18px;margin-left:auto;box-shadow:0 12px 30px rgba(23,24,27,.09)}.play-feature-art img{width:100%;height:100%;object-fit:cover;display:block}.play-feature-mark{position:absolute;z-index:2;left:18px;top:18px;color:#17181B;font-size:11px;letter-spacing:.06em;background:rgba(250,248,243,.86);padding:5px 10px;border-radius:999px}@media(max-width:900px){.play-feature-inner{grid-template-columns:1fr}.play-feature-art{order:-1;width:min(100%,500px)}}
 </style>
 </head>
 <body>
@@ -2294,6 +2301,7 @@
       <a href="#craft" data-i18n="nav_craft">影像工艺</a>
       <a href="#impact" data-i18n="nav_impact">盛誉实绩</a>
       <a href="#relay" data-i18n="nav_relay">专属放映厅</a>
+      <a href="/play/" class="play-nav-link"><span data-i18n="nav_play">互动游乐场</span></a>
       <a href="#honors" data-i18n="nav_honors">荣誉与问答</a>
       <a href="#closing" data-i18n="nav_contact">联络</a>
     </nav>
@@ -2326,6 +2334,7 @@
         <div class="hero-cta-row">
           <a href="#craft" class="btn-primary" data-i18n="hero_btn_works">代表作</a>
           <button type="button" class="btn-ghost btn-screening" id="heroTransferBtn"><span class="screening-dot" aria-hidden="true"></span><span data-i18n="hero_btn_screening">专属放映厅</span></button>
+          <a href="/play/" class="btn-ghost play-hero-link"><span aria-hidden="true">✦</span><span>互动小游戏</span></a>
           <button type="button" class="btn-ghost" id="heroContactBtn" data-i18n="hero_btn_contact">一键联络</button>
         </div>
       </div>
@@ -2474,6 +2483,9 @@
   </div>
 </section>
 
+<!-- INTERACTIVE PLAYGROUND: Original playable experiments -->
+<section class="play-feature" id="play-feature"><div class="play-feature-inner"><div class="play-feature-copy"><div class="eyebrow" data-i18n="play_eyebrow">INTERACTIVE PLAYGROUND</div><h2 data-i18n="play_h2">光影不止于看，<br>亲手玩进去。</h2><p data-i18n="play_desc">一场把 3D 毛绒小煤球、限定衣橱与 500 档挑战装进手机的互动实验。</p><div class="play-feature-links"><a class="btn-primary" href="/play/zhongkui.html" data-i18n="play_btn_game">立即开玩《钟馗叠煤球》 →</a><a class="btn-ghost" href="/play/" data-i18n="play_btn_all">进入游乐场</a></div></div><a class="play-feature-art" href="/play/zhongkui.html"><img src="play/assets/play-zhongkui-cover.jpg" alt="钟馗叠煤球完整电影海报" loading="lazy"></a></div></section>
+
 <!-- ACT 6: Minimal Accordion + Photorealistic Basalt Stone -->
 <section class="act-honors" id="honors">
   <div class="honors-inner">
@@ -2522,6 +2534,7 @@
         <div class="footer-links">
           <a href="#craft" data-i18n="nav_craft">影像工艺</a>
           <a href="#relay" data-i18n="nav_relay">专属放映厅</a>
+      <a href="/play/" class="play-nav-link"><span data-i18n="nav_play">互动游乐场</span></a>
           <a href="/letter-2026.html" data-i18n="footer_notes">创作手记</a>
           <button type="button" id="footerContactLink" data-i18n="footer_oa">公众号</button>
           <button type="button" id="footerChannelsLink" data-i18n="footer_ch">视频号</button>
@@ -2884,10 +2897,10 @@
 
   const I18N = {
     zh: {
-      nav_craft: '影像工艺', nav_impact: '盛誉实绩', nav_relay: '专属放映厅', nav_honors: '荣誉与问答', nav_contact: '联络', nav_cta: '一键联络',
+      nav_play: '互动游乐场', nav_craft: '影像工艺', nav_impact: '盛誉实绩', nav_relay: '专属放映厅', nav_honors: '荣誉与问答', nav_contact: '联络', nav_cta: '一键联络',
       hero_sub: '光影重叙东方万象',
       hero_desc: '导演 · 文化史诗与生成式影像，十五亿全域播放。',
-      hero_btn_works: '代表作', hero_btn_screening: '专属放映厅', hero_btn_contact: '一键联络',
+      hero_btn_play: '互动小游戏', hero_btn_works: '代表作', hero_btn_screening: '专属放映厅', hero_btn_contact: '一键联络',
       sw_1: '观象', sw_2: '造境', sw_3: '成片',
       ctrl_explore: '探索', ctrl_3d: '白模扫描', ctrl_sound_off: '声音已关', ctrl_sound_on: '原声已开',
       craft_h2: '从构想到成片。',
@@ -2912,14 +2925,14 @@
       genBtn: '上传并生成短链', sharesH: '已发短链',
       honors_h2: '荣誉与问答。', hm_faq: '合作问答', hm_awards: '24 项荣誉',
       hf_all: '全部 (24)', hf_nat: '国家级与国际', hf_pro: '省部级桂冠', hf_med: '央媒与盛典', hf_aca: '学术与先驱',
-      closing_h2: '下一段光影，随时开拍。', closing_btn: '一键联络', footer_wechat: '传习集Seven7cx', footer_notes: '创作手记', footer_oa: '公众号', footer_ch: '视频号', footer_dy: '抖音', footer_bili: 'B站',
+      closing_h2: '下一段光影，随时开拍。', closing_btn: '一键联络', play_eyebrow: '原创互动小游戏 · 首发开玩', play_h2_line1: '光影不止于看,', play_h2_line2: '亲手玩进去。', play_h2: '光影不止于看，亲手玩进去。', play_desc: '《钟馗叠煤球》把 3D 毛绒小煤球、限定衣橱与 500 档段位装进一场轻巧的互动实验。', play_btn_game: '直接玩《钟馗叠煤球》 →', play_btn_all: '全部互动专题', footer_wechat: '传习集Seven7cx', footer_notes: '创作手记', footer_oa: '公众号', footer_ch: '视频号', footer_dy: '抖音', footer_bili: 'B站',
       cm_title: '大七Seven7cx', cm_tab_wx: '微信', cm_tab_oa: '公众号', cm_tab_ch: '视频号', cm_oa: '微信公众号', cm_oa_id_label: '公众号ID', cm_oa_read: '阅读最新代表作 ↗', cm_ch_label: '视频号', cm_ch_open: '复制并打开微信', cm_ch_hint: '微信内长按二维码进入', cm_brand_mail: '专属邮箱', cm_cn_mail: '国内邮箱', cm_intl_mail: '国际邮箱', cm_wx_label: '微信号', cm_wx_open: '复制并打开微信', cm_wx_hint: '微信内长按二维码联络', m_dy: '抖音', m_bili: 'B站', cm_save_vcard: '一键存入通讯录', btn_copy: '复制', btn_copied: '已复制'
     },
     en: {
-      nav_craft: 'Craft', nav_impact: 'Impact', nav_relay: 'Screening', nav_honors: 'Honors & FAQ', nav_contact: 'Contact', nav_cta: 'Contact',
+      nav_play: 'Playground', nav_craft: 'Craft', nav_impact: 'Impact', nav_relay: 'Screening', nav_honors: 'Honors & FAQ', nav_contact: 'Contact', nav_cta: 'Contact',
       hero_sub: 'Reimagining Oriental Epics in Cinema',
       hero_desc: 'Director · Cultural epics & generative cinema, 1.5B+ views.',
-      hero_btn_works: 'Works', hero_btn_screening: 'Screening Room', hero_btn_contact: 'Contact',
+      hero_btn_play: 'Playground', hero_btn_works: 'Works', hero_btn_screening: 'Screening Room', hero_btn_contact: 'Contact',
       sw_1: 'Vision', sw_2: 'Craft', sw_3: 'Cinema',
       ctrl_explore: 'Explore', ctrl_3d: 'Clay scan', ctrl_sound_off: 'Sound off', ctrl_sound_on: 'Sound on',
       craft_h2: 'From concept to 4K master.',
@@ -2944,7 +2957,7 @@
       genBtn: 'Upload & Create Link', sharesH: 'Active Links',
       honors_h2: 'Honors & FAQ.', hm_faq: 'Questions', hm_awards: '24 Honors',
       hf_all: 'All (24)', hf_nat: 'National & Intl', hf_pro: 'Provincial', hf_med: 'Broadcast', hf_aca: 'Academic',
-      closing_h2: 'Start your next film.', closing_btn: 'Contact', footer_wechat: 'WeChat OA', footer_notes: 'Notes', footer_oa: 'WeChat OA', footer_ch: 'Channels', footer_dy: 'Douyin', footer_bili: 'Bilibili',
+      closing_h2: 'Start your next film.', closing_btn: 'Contact', play_eyebrow: 'Original Playable Experiments', play_h2_line1: 'Light can be played,', play_h2_line2: 'too.', play_h2: 'Light can be played, too.', play_desc: 'A tactile experiment with plush coal balls, limited outfits and 500 achievement tiers.', play_btn_game: 'Play Zhong Kui →', play_btn_all: 'All playgrounds', footer_wechat: 'WeChat OA', footer_notes: 'Notes', footer_oa: 'WeChat OA', footer_ch: 'Channels', footer_dy: 'Douyin', footer_bili: 'Bilibili',
       cm_title: '大七Seven7cx', cm_tab_wx: 'WeChat', cm_tab_oa: 'OA', cm_tab_ch: 'Video', cm_oa: 'WeChat OA', cm_oa_id_label: 'OA ID', cm_oa_read: 'Read Latest Essay ↗', cm_ch_label: 'Channels', cm_ch_open: 'Copy & Open WeChat', cm_ch_hint: 'Long-press QR in WeChat', cm_brand_mail: 'Direct Email', cm_cn_mail: 'China Email', cm_intl_mail: 'Global Email', cm_wx_label: 'WeChat', cm_wx_open: 'Copy ID & Open WeChat', cm_wx_hint: 'Long-press QR in WeChat', m_dy: 'Douyin', m_bili: 'Bilibili', cm_save_vcard: 'Save to Contacts (.vcf)', btn_copy: 'Copy', btn_copied: 'Copied'
     }
   };
