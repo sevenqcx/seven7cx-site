@@ -274,7 +274,10 @@ function createZhongKuiStackGame(assetSources, sfxSources, options) {
     battleReportOpen: false,
     snapshotReady: false,
     reportToast: '',
-    reportToastTimer: 0
+    reportToastTimer: 0,
+    firstDropHintAlpha: 1,
+    firstDropFading: false,
+    idleClock: 0
   };
 
   let lastStage = { x: 16, y: 146, w: 358, h: 560, spriteSize: 68, stepH: 46, tableY: 630, zkTopY: 420 };
@@ -311,8 +314,8 @@ function createZhongKuiStackGame(assetSources, sfxSources, options) {
     const baseSpeed = Math.min(318, 124 + Math.min(layerIdx, 5) * 6.4 + tierBoost);
     const startLeft = layerIdx % 2 === 0;
     state.swing = {
-      x: startLeft ? 0.14 : 0.56,
-      dir: startLeft ? 1 : -1,
+      x: layerIdx === 1 ? 0.27 : (startLeft ? 0.14 : 0.56),
+      dir: layerIdx === 1 ? 1 : (startLeft ? 1 : -1),
       speed: baseSpeed / Math.max(280, stageW || 350),
       spriteKey: pickSpriteForLayer(layerIdx),
       dropping: false,
@@ -392,10 +395,12 @@ function createZhongKuiStackGame(assetSources, sfxSources, options) {
     state.falling = null;
     state.coalQuip = '';
     state.coalQuipTimer = 0;
-    state.zkQuip = '';
-    state.zkQuipTimer = 0;
+    state.zkQuip = '瞄准了，点一下！';
+    state.zkQuipTimer = 999;
     state.zkShake = 0;
     state.zkHop = 0;
+    state.firstDropHintAlpha = 1;
+    state.firstDropFading = false;
     state.tower = [{
       nx: 0.35,
       spriteKey: 'coal_cute',
@@ -502,6 +507,10 @@ function createZhongKuiStackGame(assetSources, sfxSources, options) {
     sfx.unlock();
     startBgm();
     syncMute();
+    if (!state.firstDropFading) {
+      state.firstDropFading = true;
+      if (state.zkQuip === '瞄准了，点一下！') state.zkQuipTimer = 0.25;
+    }
     const swingBaseY = state.challengeScore > 0 ? (lastStage.y + 108) : (lastStage.y + 80);
     state.swing.dropping = true;
     state.swing.y = swingBaseY;
@@ -510,6 +519,10 @@ function createZhongKuiStackGame(assetSources, sfxSources, options) {
 
   function update(dt) {
     const safeDt = Math.min(0.05, Math.max(0.001, dt || 0.016));
+    state.idleClock += safeDt;
+    if (state.firstDropFading && state.firstDropHintAlpha > 0) {
+      state.firstDropHintAlpha = Math.max(0, state.firstDropHintAlpha - safeDt * 3.2);
+    }
     state.swayPhase += safeDt * (1.75 + Math.min(2.1, state.tower.length * 0.13));
     // Preserve v0.4.4 tiered sway progression
     const h = state.tower.length;
@@ -782,7 +795,11 @@ function createZhongKuiStackGame(assetSources, sfxSources, options) {
       const imgH = imgs.zk.naturalHeight || imgs.zk.height;
       const zkH = stH * 0.33;
       const zkW = zkH * (imgW / imgH);
-      const breath = Math.sin(state.swayPhase * 0.9) * 1.8;
+      const breathWave = Math.sin(state.idleClock * 2.5);
+      const breath = breathWave * 2.2;
+      const breathScaleX = 1 + breathWave * 0.012;
+      const breathScaleY = 1 - breathWave * 0.012;
+      const idleTilt = Math.sin(state.idleClock * 1.55) * 0.022;
       const hopY = state.zkHop > 0 ? -Math.sin(state.zkHop * Math.PI) * 14 : 0;
       const shakeX = state.zkShake > 0 ? Math.sin(state.zkShake * 28) * 5.5 * state.zkShake : 0;
       const zkX = stX + stW - zkW - 8 + shakeX;
@@ -806,7 +823,12 @@ function createZhongKuiStackGame(assetSources, sfxSources, options) {
         ctx.ellipse(zkX + zkW * 0.5, zkY + zkH + 9, zkW * 0.48, 13, 0, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.drawImage(imgs.zk, zkX, zkY, zkW, zkH);
+      ctx.save();
+      ctx.translate(zkX + zkW * 0.5, zkY + zkH);
+      ctx.rotate(idleTilt);
+      ctx.scale(breathScaleX, breathScaleY);
+      ctx.drawImage(imgs.zk, -zkW * 0.5, -zkH, zkW, zkH);
+      ctx.restore();
     }
 
     const hasChallenge = state.challengeScore > 0;
@@ -916,6 +938,102 @@ function createZhongKuiStackGame(assetSources, sfxSources, options) {
       ctx.drawImage(sp, -spriteSize / 2, -spriteSize * 0.86, spriteSize, spriteSize);
       ctx.restore();
     });
+
+    // 0.5s First-Drop Tap-Urge Visual Hook: warm-gold dashed aim line + breathing ripple target ring + floating prompt
+    if (!hideHud && state.phase === 'play' && state.score === 0 && state.firstDropHintAlpha > 0.01 && state.swing && state.tower.length > 0) {
+      const ha = state.firstDropHintAlpha;
+      const sw = state.swing;
+      const topItem = state.tower[state.tower.length - 1];
+      const targetX = stX + topItem.nx * stW;
+      const targetY = tableY + state.cameraY - stepH;
+      const swingIdleY = hasChallenge ? (stY + 108) : (stY + 80);
+      const swingX = stX + sw.x * stW;
+      const swingBottomY = (sw.dropping ? sw.y : swingIdleY) + spriteSize * 0.14;
+      const aligned = Math.abs(swingX - targetX) < spriteSize * 0.32;
+      const pulse = 0.5 + 0.5 * Math.sin(state.idleClock * 4.2);
+      const ripple = (state.idleClock * 0.85) % 1;
+
+      ctx.save();
+      ctx.globalAlpha = ha;
+
+      // 1. Soft warm-gold vertical dashed aim line following swinging coal
+      if (targetY > swingBottomY + 12) {
+        ctx.save();
+        const lineG = ctx.createLinearGradient(swingX, swingBottomY, swingX, targetY);
+        lineG.addColorStop(0, aligned ? 'rgba(255, 240, 168, 0.94)' : 'rgba(255, 224, 132, 0.80)');
+        lineG.addColorStop(0.75, aligned ? 'rgba(255, 218, 110, 0.70)' : 'rgba(255, 206, 102, 0.48)');
+        lineG.addColorStop(1, 'rgba(255, 214, 108, 0.24)');
+        ctx.strokeStyle = lineG;
+        ctx.lineWidth = aligned ? 2.6 : 2.1;
+        ctx.lineCap = 'round';
+        ctx.setLineDash([7, 7]);
+        ctx.lineDashOffset = -(state.idleClock * 26);
+        ctx.beginPath();
+        ctx.moveTo(swingX, swingBottomY);
+        ctx.lineTo(swingX, targetY - 6);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = aligned ? '#fff3b8' : 'rgba(255, 224, 130, 0.84)';
+        ctx.beginPath();
+        ctx.arc(swingX, targetY - 2, aligned ? 4.2 : 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 2. Breathing golden ripple target ring right on the landing spot
+      ctx.save();
+      const ringRx = spriteSize * 0.45;
+      const ringRy = spriteSize * 0.165;
+      const ringGlow = ctx.createRadialGradient(targetX, targetY, 2, targetX, targetY, ringRx * 1.25);
+      ringGlow.addColorStop(0, aligned ? 'rgba(255, 236, 150, 0.46)' : 'rgba(255, 220, 120, 0.30)');
+      ringGlow.addColorStop(1, 'rgba(255, 210, 96, 0)');
+      ctx.fillStyle = ringGlow;
+      ctx.beginPath();
+      ctx.ellipse(targetX, targetY, ringRx * 1.24, ringRy * 1.38, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const outScale = 1 + ripple * 0.56;
+      ctx.strokeStyle = 'rgba(255, 224, 128, ' + ((1 - ripple) * (aligned ? 0.84 : 0.60)).toFixed(3) + ')';
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.ellipse(targetX, targetY, ringRx * outScale, ringRy * outScale, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const inScale = 0.94 + pulse * 0.1;
+      ctx.strokeStyle = aligned ? 'rgba(255, 246, 190, 0.96)' : 'rgba(255, 224, 130, 0.88)';
+      ctx.lineWidth = aligned ? 2.6 : 2.1;
+      ctx.beginPath();
+      ctx.ellipse(targetX, targetY, ringRx * inScale, ringRy * inScale, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Compact warm floating prompt pill 「点一下，稳落第一球！」
+      ctx.save();
+      const promptText = '点一下，稳落第一球！';
+      const bobY = Math.sin(state.idleClock * 3.4) * 3.2;
+      ctx.font = 'bold 13.5px "PingFang SC", -apple-system, sans-serif';
+      const pw = Math.min(stW - 32, ctx.measureText(promptText).width + 30);
+      const ph = 34;
+      const px = Math.max(stX + 14, Math.min(stX + stW - pw - 14, targetX - pw * 0.40));
+      const py = Math.max(stY + 156, Math.min(targetY - 125, stY + stH * 0.43)) + bobY;
+      ctx.shadowColor = 'rgba(255, 196, 84, 0.38)';
+      ctx.shadowBlur = 12;
+      drawRoundedRect(ctx, px, py, pw, ph, 17);
+      ctx.fillStyle = 'rgba(32, 18, 10, 0.82)';
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = aligned ? '#fff0a8' : 'rgba(255, 218, 120, 0.88)';
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#fff6d6';
+      ctx.fillText(promptText, px + pw / 2, py + ph / 2 + 0.5);
+      ctx.restore();
+
+      ctx.restore();
+    }
 
     // Swinging / Dropping Coal
     if (state.phase === 'play' && state.swing) {
