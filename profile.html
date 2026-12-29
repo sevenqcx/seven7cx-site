@@ -417,72 +417,51 @@
 }
 </script>
 <style>
+  /* ── Scheme B · Cinema Darkroom (Film Charcoal + Warm Amber Gold) ── */
   :root {
-    --paper: #F3EFE6;
-    --paper-soft: #E9E4D8;
-    --card: rgba(255, 252, 246, 0.90);
-    --card-solid: #FAF7F0;
-    --ink: #17181B;
-    --ink-muted: #5C5951;
-    --ink-faint: #7E7A70;
-    --dark: #07080A;
-    --line: rgba(23, 24, 27, 0.10);
-    --line-strong: rgba(23, 24, 27, 0.20);
-    --vermilion: #B83327;
-    --vermilion-bright: #DC4B3A;
-    --vermilion-soft: rgba(184, 51, 39, 0.08);
-    --celadon: #3E605B;
-    --celadon-soft: rgba(151, 176, 172, 0.22);
+    --bg: #0E0E10;
+    --bg-elev: #151518;
+    --bg-panel: #1A1A1F;
+    --ivory: #F4EFE6;
+    --sand: #B5AEA1;
+    --ash: #847E73;
+    --gold: #D4A359;
+    --gold-soft: rgba(212, 163, 89, 0.14);
+    --line: rgba(244, 239, 230, 0.12);
+    --line-strong: rgba(244, 239, 230, 0.24);
     --white: #FFFFFF;
 
-    /* Unified Site-Wide Typography System */
     --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
     --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", serif;
-    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
 
-    /* Unified Type Scale & Rhythm */
-    --text-xs: 0.75rem;
-    --text-sm: 0.875rem;
-    --text-base: 0.96875rem;
-    --text-body: 1rem;
-    --text-h3: clamp(1.16rem, 1.55vw, 1.38rem);
-    --text-h2-editorial: clamp(1.56rem, 2.45vw, 2.08rem);
-    --leading-tight: 1.15;
-    --leading-snug: 1.36;
-    --leading-body: 1.76;
-    --tracking-nav: 0.03em;
-    --tracking-eyebrow: 0.14em;
-    --tracking-serif: 0.025em;
+    --text-heading: clamp(1.8rem, 3vw, 2.55rem);
+    --text-body: 0.98rem;
+    --text-sm: 0.855rem;
 
-    /* Unified Header & Layout Tokens */
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --header-h: 68px;
-    --header-maxw: 1240px;
+    --header-maxw: 1260px;
     --header-gutter: clamp(20px, 4.5vw, 64px);
-    --maxw: 1120px;
-    --gutter: clamp(20px, 4.5vw, 56px);
-    --radius: 16px;
+    --maxw: 1220px;
+    --gutter: clamp(24px, 5vw, 64px);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html {
-    background: var(--paper);
-    color: var(--ink);
+    background: var(--bg);
+    color: var(--ivory);
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: var(--leading-body);
+    line-height: 1.76;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
-    scroll-padding-top: 86px;
+    scroll-padding-top: 84px;
     overflow-x: clip;
   }
   body {
-    background:
-      radial-gradient(ellipse at 18% 0%, rgba(255, 252, 246, 0.92) 0%, transparent 52%),
-      radial-gradient(ellipse at 88% 8%, rgba(151, 176, 172, 0.16) 0%, transparent 40%),
-      var(--paper);
-    color: var(--ink);
+    background: var(--bg);
+    color: var(--ivory);
     font-variant-numeric: tabular-nums;
     min-height: 100vh;
     overflow-x: clip;
@@ -491,19 +470,25 @@
   button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
   img { display: block; max-width: 100%; }
 
-  /* ── Unified 5-Item Top Header + Dropdown System (Matches index.html 1:1) ── */
+  /* ── Frosted Darkroom 5-Item Header ── */
   .site-header {
-    position: sticky;
-    top: 0;
+    position: fixed;
+    top: 0; left: 0; right: 0;
     z-index: 60;
     height: var(--header-h);
-    background: rgba(243, 239, 230, 0.90);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--line);
     padding: 0 var(--header-gutter);
     display: flex;
     align-items: center;
+    background: linear-gradient(180deg, rgba(14, 14, 16, 0.72) 0%, rgba(14, 14, 16, 0) 100%);
+    border-bottom: 1px solid transparent;
+    transition: background-color 240ms var(--ease), border-color 240ms var(--ease);
+  }
+  .site-header.is-scrolled,
+  .site-header.is-mobile-open {
+    background: rgba(14, 14, 16, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom-color: var(--line);
   }
   .header-inner {
     width: 100%;
@@ -518,322 +503,121 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-family: var(--font-sans);
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 1.04rem;
     letter-spacing: -0.02em;
+    color: var(--ivory);
     flex-shrink: 0;
     white-space: nowrap;
-    transition: opacity 180ms var(--ease);
   }
-  .brand:hover { opacity: 0.84; }
-  .brand img {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
+  .brand img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
 
-  /* Primary 5-Item Nav & Desktop Dropdowns */
-  .primary-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-  }
-  .nav-list {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .nav-item {
-    position: relative;
-  }
+  .primary-nav { display: flex; align-items: center; justify-content: center; min-width: 0; }
+  .nav-list { list-style: none; display: flex; align-items: center; gap: 4px; }
+  .nav-item { position: relative; }
   .nav-pill {
     display: inline-flex;
     align-items: center;
     height: 36px;
     border-radius: 999px;
-    color: rgba(23, 24, 27, 0.76);
+    color: rgba(244, 239, 230, 0.72);
     transition: color 170ms var(--ease), background-color 170ms var(--ease);
   }
   .nav-pill:hover,
   .nav-item.is-open > .nav-pill {
-    color: var(--vermilion);
-    background: var(--vermilion-soft);
+    color: var(--ivory);
+    background: rgba(244, 239, 230, 0.08);
   }
   .nav-item.is-active > .nav-pill {
-    color: var(--vermilion);
-    background: rgba(184, 51, 39, 0.11);
-    box-shadow: inset 0 0 0 1px rgba(184, 51, 39, 0.20);
-  }
-  .nav-item.is-active > .nav-pill .nav-link {
+    color: var(--gold);
     font-weight: 600;
   }
   .nav-link {
-    display: inline-flex;
-    align-items: center;
-    height: 100%;
+    display: inline-flex; align-items: center; height: 100%;
     padding: 0 3px 0 13px;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    letter-spacing: var(--tracking-nav);
-    white-space: nowrap;
-    line-height: 1;
+    font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap;
   }
   .nav-caret-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    padding: 0 11px 0 3px;
-    color: inherit;
-    opacity: 0.68;
-    transition: opacity 160ms var(--ease);
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 100%; padding: 0 11px 0 3px; opacity: 0.65;
   }
-  .nav-pill:hover .nav-caret-btn,
-  .nav-item.is-open > .nav-pill .nav-caret-btn,
-  .nav-item.is-active > .nav-pill .nav-caret-btn {
-    opacity: 1;
-  }
-  .nav-caret {
-    flex-shrink: 0;
-    transition: transform 200ms var(--ease);
-  }
-  .nav-item.is-open > .nav-pill .nav-caret {
-    transform: rotate(180deg);
-  }
+  .nav-caret { transition: transform 200ms var(--ease); }
+  .nav-item.is-open > .nav-pill .nav-caret { transform: rotate(180deg); }
 
-  /* Transparent vertical bridge prevents flicker moving from trigger to menu */
   .dropdown-panel {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    padding-top: 12px;
-    min-width: 262px;
-    width: max-content;
-    max-width: 320px;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+    position: absolute; top: 100%; left: 50%; padding-top: 12px;
+    min-width: 262px; width: max-content; max-width: 320px;
+    opacity: 0; visibility: hidden; pointer-events: none;
     transform: translateX(-50%) translateY(6px);
-    transition:
-      opacity 180ms var(--ease),
-      transform 180ms var(--ease),
-      visibility 180ms;
+    transition: opacity 180ms var(--ease), transform 180ms var(--ease), visibility 180ms;
     z-index: 65;
   }
-  .dropdown-panel-end {
-    left: auto;
-    right: 0;
-    transform: translateY(6px);
-  }
+  .dropdown-panel-end { left: auto; right: 0; transform: translateY(6px); }
   .nav-item.is-open > .dropdown-panel {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+    opacity: 1; visibility: visible; pointer-events: auto;
     transform: translateX(-50%) translateY(0);
   }
-  .nav-item.is-open > .dropdown-panel-end {
-    transform: translateY(0);
-  }
-  .site-header:not(.js-nav-ready) .nav-item.has-dropdown:hover > .dropdown-panel,
-  .site-header:not(.js-nav-ready) .nav-item.has-dropdown:focus-within > .dropdown-panel {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
-  }
-  .site-header:not(.js-nav-ready) .nav-item.has-dropdown:hover > .dropdown-panel-end,
-  .site-header:not(.js-nav-ready) .nav-item.has-dropdown:focus-within > .dropdown-panel-end {
-    transform: translateY(0);
-  }
+  .nav-item.is-open > .dropdown-panel-end { transform: translateY(0); }
   .dropdown-card {
-    position: relative;
-    background: #FCF9F2;
-    border: 1px solid rgba(23, 24, 27, 0.12);
-    border-radius: 14px;
+    background: rgba(22, 22, 26, 0.96);
+    border: 1px solid rgba(244, 239, 230, 0.14);
+    border-radius: 10px;
     padding: 8px;
-    box-shadow:
-      0 22px 48px rgba(23, 24, 27, 0.13),
-      0 4px 12px rgba(23, 24, 27, 0.05);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .dropdown-card::before {
-    content: "";
-    position: absolute;
-    top: -6px;
-    left: 50%;
-    margin-left: -5px;
-    width: 10px;
-    height: 10px;
-    background: #FCF9F2;
-    border-top: 1px solid rgba(23, 24, 27, 0.12);
-    border-left: 1px solid rgba(23, 24, 27, 0.12);
-    transform: rotate(45deg);
-    pointer-events: none;
-  }
-  .dropdown-panel-end .dropdown-card::before {
-    left: auto;
-    margin-left: 0;
-    right: 28px;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(20px);
+    display: flex; flex-direction: column; gap: 2px;
   }
   .dropdown-link {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 9px 12px;
-    border-radius: 10px;
-    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 9px 12px; border-radius: 6px;
+    transition: background-color 150ms var(--ease);
   }
-  .dropdown-link:hover,
-  .dropdown-link:focus-visible {
-    background: rgba(184, 51, 39, 0.075);
-    outline: none;
-  }
+  .dropdown-link:hover { background: rgba(212, 163, 89, 0.12); }
   .dl-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    color: var(--ink);
-    line-height: 1.35;
-    transition: color 150ms var(--ease);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.875rem; font-weight: 600; color: var(--ivory);
   }
-  .dropdown-link:hover .dl-title,
-  .dropdown-link:focus-visible .dl-title {
-    color: var(--vermilion);
-  }
-  .dl-desc {
-    font-size: var(--text-xs);
-    font-weight: 400;
-    color: var(--ink-faint);
-    line-height: 1.44;
-  }
-  .dl-ext {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    opacity: 0.68;
-  }
+  .dropdown-link:hover .dl-title { color: var(--gold); }
+  .dl-desc { font-size: 0.78rem; color: var(--ash); line-height: 1.44; }
 
-  /* Right Action Cluster (Unified with index.html) */
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .icon-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
     opacity: 0.74;
     transition: opacity 180ms var(--ease), background-color 180ms var(--ease);
   }
-  .icon-btn:hover { opacity: 1; background: rgba(128,128,128,0.12); }
+  .icon-btn:hover { opacity: 1; background: rgba(244, 239, 230, 0.10); }
   .lang-btn {
-    height: 34px;
-    padding: 0 11px;
-    border-radius: 999px;
-    font-size: 0.83rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.78;
-    white-space: nowrap;
-    transition: opacity 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease);
+    height: 34px; padding: 0 11px; border-radius: 999px;
+    font-size: 0.855rem; font-weight: 500;
+    display: inline-flex; align-items: center; opacity: 0.78;
+    transition: opacity 180ms var(--ease), color 180ms var(--ease);
   }
-  .lang-btn:hover { opacity: 1; background: rgba(128,128,128,0.12); color: var(--ink); }
+  .lang-btn:hover { opacity: 1; color: var(--gold); }
   .nav-cta {
-    height: 36px;
-    padding: 0 18px;
-    border-radius: 999px;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    display: inline-flex;
-    align-items: center;
-    white-space: nowrap;
-    background: var(--ink);
-    color: var(--white);
-    transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+    height: 36px; padding: 0 18px; border-radius: 999px;
+    font-size: 0.855rem; font-weight: 600;
+    display: inline-flex; align-items: center;
+    background: var(--ivory); color: var(--bg);
+    transition: background-color 180ms var(--ease), transform 180ms var(--ease);
   }
-  .nav-cta:hover { transform: translateY(-1px); background: #23262C; }
+  .nav-cta:hover { background: var(--gold); transform: translateY(-1px); }
 
-  /* Mobile Toggle & Backdrop */
   .mobile-nav-toggle {
-    display: none;
-    align-items: center;
-    gap: 5px;
-    height: 34px;
-    padding: 0 13px;
-    border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: rgba(255, 252, 246, 0.84);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+    display: none; align-items: center; gap: 5px; height: 34px; padding: 0 13px;
+    border-radius: 999px; border: 1px solid var(--line-strong);
+    font-size: 0.855rem; font-weight: 600; color: var(--ivory);
   }
-  .mobile-nav-toggle:hover,
-  .site-header.is-mobile-open .mobile-nav-toggle {
-    border-color: var(--vermilion);
-    color: var(--vermilion);
-    background: #FFFFFF;
-  }
-  .toggle-chevron {
-    transition: transform 200ms var(--ease);
-  }
-  .site-header.is-mobile-open {
-    background: #FAF7F0;
-  }
-  .site-header.is-mobile-open .toggle-chevron {
-    transform: rotate(180deg);
-  }
-  .mobile-nav-foot {
-    display: none;
-  }
+  .mobile-nav-foot { display: none; }
   .nav-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 55;
-    background: rgba(11, 12, 15, 0.36);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 200ms ease, visibility 200ms ease;
+    position: fixed; inset: 0; z-index: 55;
+    background: rgba(0, 0, 0, 0.56);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 200ms var(--ease), visibility 200ms var(--ease);
   }
-  .nav-backdrop.is-visible {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  @media (max-width: 1120px) and (min-width: 901px) {
-    .header-inner { gap: 12px; }
-    .nav-list { gap: 2px; }
-    .nav-link { padding: 0 2px 0 10px; font-size: 0.84rem; }
-    .nav-caret-btn { padding: 0 8px 0 2px; }
-    .nav-cta { padding: 0 14px; font-size: 0.83rem; }
-  }
+  .nav-backdrop.is-visible { opacity: 1; visibility: visible; pointer-events: auto; }
 
-  /* Main Container */
   .container {
     width: 100%;
     max-width: var(--maxw);
@@ -841,1177 +625,590 @@
     padding: 0 var(--gutter);
   }
 
-  /* Hero */
-  .hero {
-    padding: clamp(40px, 5.8vw, 68px) 0 clamp(30px, 4.2vw, 48px);
-    display: grid;
-    grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
-    gap: clamp(26px, 4.2vw, 52px);
-    align-items: start;
+  /* ── Theatrical Opening Stage (Full-Bleed Darkroom Hero) ── */
+  .cinema-hero {
+    position: relative;
+    min-height: min(100dvh, 920px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(var(--header-h) + 32px) var(--gutter) 52px;
+    overflow: hidden;
   }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--vermilion);
+  /* Subtle warm amber cinema backdrop glow + distant dark atmospheric silhouette */
+  .cinema-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 55% at 68% 42%, rgba(212, 163, 89, 0.14) 0%, transparent 66%),
+      radial-gradient(ellipse 48% 50% at 22% 72%, rgba(120, 62, 34, 0.12) 0%, transparent 65%),
+      linear-gradient(180deg, #0A0A0C 0%, #0E0E10 68%, #0E0E10 100%);
   }
-  .eyebrow::before {
+  .cinema-hero-bg::after {
     content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--vermilion);
+    position: absolute;
+    inset: 0;
+    background: url('assets/profile/shangqiu-hero-bg.webp') center/cover no-repeat;
+    opacity: 0.11;
+    filter: blur(2px) saturate(0.75);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.22) 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.22) 60%, transparent 100%);
   }
-  h1 {
-    margin-top: 14px;
+
+  .cinema-hero-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: center;
+  }
+  .cinema-title {
     font-family: var(--font-serif);
-    font-size: clamp(2.15rem, 3.8vw, 3.2rem);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: 0.015em;
-    color: var(--ink);
+    font-size: clamp(3.8rem, 7.2vw, 6.8rem);
+    font-weight: 500;
+    line-height: 1.0;
+    letter-spacing: 0.06em;
+    color: var(--ivory);
   }
-  .hero-aka {
-    display: inline-block;
-    font-family: var(--font-sans);
-    font-size: 0.52em;
-    font-weight: 600;
-    color: var(--ink-muted);
-    letter-spacing: -0.01em;
-    margin-left: 8px;
-    vertical-align: 0.1em;
-  }
-  .hero-subtitle {
-    margin-top: 14px;
-    font-size: 1.04rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    line-height: 1.5;
-    color: var(--celadon);
-  }
-  .hero-lead {
-    margin-top: 18px;
-    font-size: var(--text-base);
-    line-height: 1.82;
-    color: var(--ink-muted);
-    max-width: 66ch;
-    text-align: justify;
-  }
-  .hero-lead + .hero-lead { margin-top: 13px; }
-  .pill-row {
+  .cinema-aka {
     margin-top: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    font-weight: 500;
   }
-  .pill {
+  .cinema-role {
+    margin-top: 8px;
+    font-size: var(--text-body);
+    color: var(--sand);
+  }
+  .cinema-logline {
+    margin-top: 28px;
+    font-family: var(--font-serif);
+    font-size: clamp(1.12rem, 1.45vw, 1.32rem);
+    line-height: 1.75;
+    color: rgba(244, 239, 230, 0.88);
+    max-width: 34ch;
+  }
+  .cinema-hero-action {
+    margin-top: 34px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+  }
+  .cinema-cta {
     display: inline-flex;
     align-items: center;
-    padding: 4px 11px;
+    gap: 10px;
+    height: 46px;
+    padding: 0 28px;
     border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 500;
-    background: rgba(255, 252, 246, 0.85);
-    border: 1px solid var(--line);
-    color: var(--ink);
-  }
-  .pill.accent {
-    background: var(--vermilion-soft);
-    border-color: rgba(184, 51, 39, 0.24);
-    color: var(--vermilion);
+    background: var(--gold);
+    color: #0E0E10;
+    font-size: var(--text-sm);
     font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: background-color 180ms var(--ease), transform 180ms var(--ease);
   }
+  .cinema-cta:hover { background: #E3B66F; transform: translateY(-1px); }
 
-  /* Fact Card */
-  .fact-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 22px 24px;
-    box-shadow: 0 18px 42px rgba(23, 24, 27, 0.06);
-  }
-  .fact-head {
+  .cinema-authority {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 14px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid var(--line);
-    gap: 8px;
-  }
-  .fact-head-title {
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
-    font-weight: 700;
-  }
-  .fact-badge {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--celadon);
-    background: var(--celadon-soft);
-    padding: 3px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .fact-list {
-    display: grid;
-    grid-template-columns: 78px minmax(0, 1fr);
-    gap: 10px 14px;
-    font-size: 0.87rem;
-  }
-  .fact-list dt {
-    color: var(--ink-faint);
-    font-weight: 500;
-  }
-  .fact-list dd {
-    color: var(--ink);
-    word-break: break-word;
-  }
-  .fact-list dd a {
-    color: var(--vermilion);
-    border-bottom: 1px solid rgba(184, 51, 39, 0.28);
-  }
-  .fact-list dd a:hover { border-bottom-color: var(--vermilion); }
-
-  /* Metrics Strip */
-  .metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-bottom: clamp(32px, 5vw, 52px);
-  }
-  .metric-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px 20px;
-  }
-  .metric-val {
-    font-family: var(--font-serif);
-    font-size: clamp(1.18rem, 1.55vw, 1.52rem);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    line-height: 1.24;
-    white-space: nowrap;
-  }
-  .metric-val.red { color: var(--vermilion); }
-  .metric-lbl {
-    margin-top: 6px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .metric-sub {
-    margin-top: 3px;
-    font-size: 0.77rem;
-    color: var(--ink-faint);
-    line-height: 1.48;
-  }
-
-  /* Section Styling */
-  .section {
-    padding: clamp(32px, 5vw, 52px) 0;
-    border-top: 1px solid var(--line);
-  }
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px 20px;
-    margin-bottom: 24px;
+    font-size: var(--text-sm);
+    color: var(--ash);
   }
-  .section-kicker {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--vermilion);
-    margin-bottom: 6px;
+  .cinema-authority a {
+    transition: color 160ms var(--ease);
   }
-  .section h2 {
-    font-family: var(--font-serif);
-    font-size: var(--text-h2-editorial);
-    font-weight: 600;
-    letter-spacing: var(--tracking-serif);
-    line-height: 1.24;
-    color: var(--ink);
-  }
-  .section-note {
-    font-size: 0.84rem;
-    letter-spacing: 0.01em;
-    color: var(--ink-faint);
-  }
+  .cinema-authority a:hover { color: var(--gold); }
 
-  /* Badges */
-  .tier-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 9px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-  }
-  .tier-tag.red { background: var(--vermilion-soft); color: var(--vermilion); }
-  .tier-tag.celadon { background: var(--celadon-soft); color: var(--celadon); }
-  .tier-tag.muted { background: rgba(23, 24, 27, 0.06); color: var(--ink-muted); }
-
-  /* Featured Series Card (Full 16:9 Cinema Frame + Structured Split Footer) */
-  .series-hero {
+  /* Backlit Director Portrait Plate */
+  .director-frame-wrap {
     display: flex;
-    flex-direction: column;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    margin-bottom: 20px;
-    box-shadow: 0 14px 36px rgba(23, 24, 27, 0.05);
+    justify-content: flex-end;
   }
-  .series-poster {
+  .director-cinema-frame {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #141519;
+    max-width: 410px;
+    aspect-ratio: 2 / 3;
     overflow: hidden;
+    background: #18181C;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 163, 89, 0.22);
   }
-  .series-poster img {
+  .director-cinema-frame img {
     width: 100%;
     height: 100%;
-    display: block;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center top;
+    filter: contrast(1.08) brightness(0.86) sepia(0.11);
   }
-  .series-body {
-    border-top: 1px solid var(--line);
-    padding: 24px 28px 26px;
-    display: grid;
-    grid-template-columns: minmax(0, 1.32fr) minmax(280px, 0.88fr);
-    gap: 20px 28px;
-    align-items: start;
-  }
-  .series-main {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .series-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .series-body h3 {
-    font-family: var(--font-serif);
-    font-size: clamp(1.28rem, 2vw, 1.52rem);
-    font-weight: 700;
-    line-height: 1.3;
-  }
-  .series-body p {
-    font-size: 0.92rem;
-    color: var(--ink-muted);
-    text-align: justify;
-  }
-  .credits-grid {
-    background: rgba(243, 239, 230, 0.56);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 16px 18px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    font-size: 0.84rem;
-  }
-  .credits-item {
-    display: grid;
-    grid-template-columns: 74px minmax(0, 1fr);
-    gap: 8px;
-    padding-bottom: 9px;
-    border-bottom: 1px dashed rgba(23, 24, 27, 0.08);
-    line-height: 1.55;
-  }
-  .credits-item:last-child {
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-  .credits-grid strong { color: var(--ink); font-weight: 600; }
-  .credits-grid span { color: var(--ink-muted); }
-  .series-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-top: 4px;
-  }
-  .chip-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: #FFFFFF;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--ink);
-    transition: border-color 160ms ease, color 160ms ease;
-  }
-  .chip-link:hover {
-    border-color: var(--vermilion);
-    color: var(--vermilion);
-  }
-  .chip-link.primary {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #FFFFFF;
-  }
-  .chip-link.primary:hover {
-    background: var(--vermilion);
-    border-color: var(--vermilion);
-    color: #FFFFFF;
-  }
-
-  /* Episodes Grid (6 + full-width EP 07 highlight) */
-  .episodes-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .ep-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px 18px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .ep-card.ep-featured {
-    grid-column: 1 / -1;
-    background: linear-gradient(135deg, rgba(255, 252, 246, 0.96) 0%, rgba(247, 239, 230, 0.92) 100%);
-    border-color: rgba(184, 51, 39, 0.28);
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.78fr);
-    gap: 14px 24px;
-    align-items: center;
-  }
-  .ep-featured-main {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .ep-featured-side {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-left: 20px;
-    border-left: 1px solid var(--line);
-    font-size: 0.83rem;
-    color: var(--ink-muted);
-  }
-  .ep-featured-stat {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .ep-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px 8px;
-  }
-  .ep-num {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--vermilion);
-  }
-  .ep-date {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--ink-faint);
-  }
-  .ep-card h4 {
-    font-family: var(--font-serif);
-    font-size: 1.14rem;
-    font-weight: 600;
-    letter-spacing: 0.015em;
-  }
-  .ep-card p {
-    font-size: 0.885rem;
-    color: var(--ink-muted);
-    line-height: 1.7;
-    flex: 1;
-  }
-  .ep-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    padding-top: 8px;
-    border-top: 1px solid var(--line);
-    font-size: 0.78rem;
-    font-weight: 600;
-  }
-  .ep-links a { color: var(--celadon); }
-  .ep-links a:hover { color: var(--vermilion); text-decoration: underline; }
-
-  /* T1 Companion Showcase (2-Column: 漫说孔子 & 商丘过来人) */
-  .t1-duo {
-    margin-top: 22px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-  .work-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .work-banner {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    background: #141519;
-    overflow: hidden;
-  }
-  .work-banner img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: contain;
-  }
-  .work-banner-typo {
+  .director-cinema-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
     background:
-      radial-gradient(circle at 82% 24%, rgba(184, 51, 39, 0.36) 0%, transparent 52%),
-      radial-gradient(circle at 18% 84%, rgba(62, 96, 91, 0.38) 0%, transparent 54%),
-      linear-gradient(135deg, #15171C 0%, #211D1B 100%);
-    color: #F3EFE6;
-    padding: clamp(20px, 2.8vw, 30px) clamp(20px, 2.8vw, 28px);
+      linear-gradient(180deg, rgba(14,14,16,0.16) 0%, rgba(14,14,16,0.02) 48%, rgba(14,14,16,0.88) 100%),
+      radial-gradient(ellipse 72% 72% at 52% 38%, transparent 48%, rgba(14,14,16,0.52) 100%);
+    pointer-events: none;
+  }
+  .director-frame-caption {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 20px;
+    z-index: 2;
     display: flex;
-    flex-direction: column;
     justify-content: space-between;
+    align-items: baseline;
+    font-size: var(--text-sm);
+    color: rgba(244, 239, 230, 0.84);
   }
-  .typo-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.73rem;
-    letter-spacing: 0.14em;
-    color: rgba(243, 239, 230, 0.74);
-    text-transform: uppercase;
-  }
-  .typo-center {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .typo-title {
-    font-family: var(--font-serif);
-    font-size: clamp(1.68rem, 2.5vw, 2.18rem);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    line-height: 1.2;
-  }
-  .typo-sub {
-    font-size: 0.85rem;
-    color: rgba(243, 239, 230, 0.76);
-    letter-spacing: 0.02em;
-  }
-  .typo-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 0.76rem;
-    color: rgba(243, 239, 230, 0.88);
-  }
-  .typo-meta span {
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.10);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-  }
-  .work-body {
-    border-top: 1px solid var(--line);
-    padding: 20px 22px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    flex: 1;
-  }
-  .work-tags {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 7px;
-  }
-  .work-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .work-body h3 {
-    font-family: var(--font-serif);
-    font-size: 1.24rem;
-    font-weight: 700;
-    line-height: 1.32;
-  }
-  .work-meta-line {
-    font-size: 0.81rem;
-    color: var(--celadon);
-    font-weight: 600;
-  }
-  .work-body p {
-    font-size: 0.87rem;
-    color: var(--ink-muted);
-    line-height: 1.65;
-    text-align: justify;
-  }
-  .ep-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .ep-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 9px;
-    border-radius: 6px;
-    background: rgba(233, 228, 216, 0.62);
-    border: 1px solid var(--line);
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .ep-pill:hover {
-    border-color: var(--vermilion);
-    color: var(--vermilion);
-    background: #FFFFFF;
-  }
-  .work-footer {
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  .director-frame-caption span:last-child { color: var(--gold); }
 
-  /* T2 Broadcast & In-Production Grid */
-  .t2-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin-bottom: 20px;
+  /* ── Film Screening Slate Sections ── */
+  .dark-section {
+    padding: clamp(72px, 9vw, 120px) 0;
+    border-top: 1px solid var(--line);
   }
-  .t2-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .t2-card.in-prod {
-    border-style: dashed;
-    border-color: rgba(62, 96, 91, 0.38);
-    background: rgba(250, 247, 240, 0.75);
-  }
-  .t2-card h3 {
-    font-family: var(--font-serif);
-    font-size: 1.1rem;
-    font-weight: 700;
-  }
-  .t2-card p {
-    font-size: 0.855rem;
-    color: var(--ink-muted);
-    line-height: 1.62;
-    flex: 1;
-  }
-
-  /* Compact Archive Panel (2018-2025 Broadcast Legacy) */
-  .archive-panel {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 20px 22px;
-  }
-  .archive-panel-head {
+  .dark-section-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px;
-    padding-bottom: 12px;
-    margin-bottom: 14px;
+    gap: 12px 32px;
+    margin-bottom: clamp(36px, 5vw, 60px);
+  }
+  .dark-section h2 {
+    font-family: var(--font-serif);
+    font-size: var(--text-heading);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--ivory);
+    line-height: 1.2;
+  }
+  .dark-section-note {
+    font-size: var(--text-sm);
+    color: var(--ash);
+  }
+
+  /* Widescreen Theatrical Screening Plate */
+  .screening-work {
+    margin-bottom: clamp(76px, 9.5vw, 124px);
+  }
+  .screening-work:last-child { margin-bottom: 0; }
+
+  .widescreen-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2.08 / 1;
+    overflow: hidden;
+    background: #08080A;
+    box-shadow: 0 32px 84px rgba(0, 0, 0, 0.65);
+  }
+  .widescreen-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    transition: transform 760ms var(--ease);
+  }
+  .widescreen-frame:hover img { transform: scale(1.02); }
+  .widescreen-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 42%, rgba(10, 10, 12, 0.88) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(22px, 3.6vw, 44px);
+  }
+  .screening-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3.4vw, 3.1rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ivory);
+    line-height: 1.16;
+  }
+  .screening-sub {
+    margin-top: 8px;
+    font-size: var(--text-sm);
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .screening-meta-grid {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+    gap: 28px 60px;
+    align-items: start;
+  }
+  .screening-desc {
+    font-size: var(--text-body);
+    color: var(--sand);
+    max-width: 64ch;
+  }
+  .screening-links {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-size: var(--text-sm);
+  }
+  .screening-links a {
+    color: var(--ivory);
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--line-strong);
+    transition: color 160ms var(--ease), border-color 160ms var(--ease);
+  }
+  .screening-links a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .screening-links a.gold-link { color: var(--gold); border-bottom-color: var(--gold); font-weight: 600; }
+
+  .screening-credits {
+    border-top: 1px solid var(--line);
+    font-size: var(--text-sm);
+  }
+  .screening-credit-row {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 14px;
+    padding: 10px 0;
     border-bottom: 1px solid var(--line);
   }
-  .archive-panel-head h3 {
-    font-family: var(--font-serif);
-    font-size: 1.12rem;
-    font-weight: 700;
-  }
-  .archive-list {
-    list-style: none;
-    display: grid;
-    gap: 10px;
-  }
-  .archive-list li {
-    display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px dashed rgba(23, 24, 27, 0.08);
-    font-size: 0.87rem;
-    color: var(--ink-muted);
-  }
-  .archive-list li:last-child {
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-  .archive-year {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--celadon);
-    padding-top: 2px;
-  }
-  .archive-list strong { color: var(--ink); font-weight: 600; }
+  .screening-credit-row dt { color: var(--ash); }
+  .screening-credit-row dd { color: var(--ivory); }
 
-  /* T3 Two-Column Split (Latest Works + 传习集Seven7cx Lab) */
-  .t3-split {
+  /* Two-Column Cinema Plates for 《漫说孔子》 & 《商丘过来人》 */
+  .screening-pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: clamp(32px, 4.5vw, 56px);
   }
-  .t3-box {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 20px 22px;
+  .screening-card-cinema {
+    display: flex;
+    flex-direction: column;
+  }
+  .screening-card-cinema .widescreen-frame {
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(244, 239, 230, 0.08);
+  }
+  .screening-card-cinema .widescreen-frame img {
+    object-position: center;
+  }
+  .screening-card-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+  .screening-card-cinema .screening-title { font-size: clamp(1.36rem, 1.95vw, 1.78rem); }
+  .screening-card-cinema .screening-sub { margin-top: 0; }
+  .screening-card-body {
+    padding-top: 22px;
     display: flex;
     flex-direction: column;
     gap: 14px;
+    flex: 1;
   }
-  .t3-box-head {
+  .screening-card-body p {
+    font-size: var(--text-body);
+    color: var(--sand);
+  }
+  .ep-inline-dark {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
-  }
-  .t3-box-head h3 {
-    font-family: var(--font-serif);
-    font-size: 1.15rem;
-    font-weight: 700;
-  }
-  .t3-subnote {
-    font-size: 0.82rem;
-    color: var(--ink-faint);
-    line-height: 1.55;
-  }
-  .compact-works {
-    list-style: none;
-    display: grid;
-    gap: 10px;
-  }
-  .compact-works li {
-    padding: 11px 13px;
-    border-radius: 10px;
-    background: rgba(243, 239, 230, 0.52);
-    border: 1px solid rgba(23, 24, 27, 0.07);
-  }
-  .cw-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: var(--text-sm);
+    color: var(--gold);
+  }
+  .ep-inline-dark a:hover { text-decoration: underline; }
+
+  /* ── Film Festival Laurels / Impact Band ── */
+  .laurel-band {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    padding: clamp(36px, 5vw, 56px) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: clamp(48px, 6vw, 76px);
+  }
+  .laurel-item {
+    display: flex;
+    flex-direction: column;
     gap: 6px;
-    margin-bottom: 4px;
   }
-  .cw-title {
-    font-weight: 700;
-    font-size: 0.91rem;
-    color: var(--ink);
+  .laurel-val {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+    font-weight: 500;
+    color: var(--gold);
+    line-height: 1.15;
   }
-  .cw-status {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--ink-faint);
+  .laurel-label {
+    font-size: var(--text-sm);
+    color: var(--ivory);
+    font-weight: 500;
   }
-  .compact-works p {
-    font-size: 0.83rem;
-    color: var(--ink-muted);
-    line-height: 1.55;
+  .laurel-note {
+    font-size: var(--text-sm);
+    color: var(--ash);
+    line-height: 1.5;
   }
 
-  /* Timeline */
-  .timeline {
-    list-style: none;
-    display: grid;
-    gap: 12px;
-  }
-  .timeline li {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: 16px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 15px 18px;
-  }
-  .tl-time {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--vermilion);
-    padding-top: 2px;
-  }
-  .tl-body {
-    font-size: 0.91rem;
-    line-height: 1.72;
-    color: var(--ink-muted);
-  }
-  .tl-body strong { color: var(--ink); font-weight: 600; }
-
-  /* Craft 3-column Cards */
-  .craft-grid {
+  /* ── End-Credits Roll Aesthetics (<details> + Credits Tables) ── */
+  .credits-columns {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: clamp(28px, 4vw, 48px);
   }
-  .craft-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 22px;
+  .credit-pillar {
+    padding-top: 20px;
+    border-top: 1px solid rgba(212, 163, 89, 0.34);
   }
-  .craft-idx {
-    font-family: var(--font-mono);
-    font-size: 0.73rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    color: var(--vermilion);
-  }
-  .craft-card h3 {
-    margin-top: 7px;
+  .credit-pillar h3 {
     font-family: var(--font-serif);
-    font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: 0.015em;
+    font-size: 1.24rem;
+    font-weight: 500;
+    color: var(--ivory);
+    margin-bottom: 12px;
   }
-  .craft-card p {
-    margin-top: 10px;
-    font-size: 0.89rem;
-    color: var(--ink-muted);
-    line-height: 1.72;
-    text-align: justify;
+  .credit-pillar p {
+    font-size: var(--text-body);
+    color: var(--sand);
   }
 
-  /* Awards Tables */
-  .awards-group + .awards-group { margin-top: 22px; }
-  .awards-group h3 {
-    font-size: 0.96rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: var(--ink);
+  .dark-drawer-stack {
+    border-top: 1px solid var(--line-strong);
   }
-  .table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
+  .dark-drawer {
+    border-bottom: 1px solid var(--line);
   }
-  table {
+  .dark-drawer summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 24px 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .dark-drawer summary::-webkit-details-marker { display: none; }
+  .dark-drawer summary:hover .dd-head-title { color: var(--gold); }
+  .dd-head-title {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 500;
+    color: var(--ivory);
+    transition: color 160ms var(--ease);
+  }
+  .dd-head-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    font-size: var(--text-sm);
+    color: var(--ash);
+    flex-shrink: 0;
+  }
+  .dd-plus {
+    font-size: 1.25rem;
+    color: var(--gold);
+    transition: transform 200ms var(--ease);
+  }
+  .dark-drawer[open] .dd-plus { transform: rotate(45deg); }
+  .dark-drawer-body { padding: 4px 0 36px; }
+
+  /* Film-Credits Rows inside Drawers */
+  .reel-list {
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .reel-list li {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) minmax(180px, 240px);
+    gap: 12px 28px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .reel-code {
+    font-size: var(--text-sm);
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .reel-main h4 {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: var(--ivory);
+    margin-bottom: 6px;
+  }
+  .reel-main p {
+    font-size: var(--text-sm);
+    color: var(--sand);
+  }
+  .reel-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: var(--text-sm);
+    text-align: right;
+  }
+  .reel-links a { color: var(--sand); transition: color 160ms var(--ease); }
+  .reel-links a:hover { color: var(--gold); }
+
+  .dark-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.87rem;
-    min-width: 640px;
+    font-size: var(--text-sm);
+    border-top: 1px solid var(--line-strong);
   }
-  th, td {
+  .dark-table th, .dark-table td {
     text-align: left;
-    padding: 13px 16px;
+    padding: 16px 16px 16px 0;
     border-bottom: 1px solid var(--line);
     vertical-align: top;
   }
-  tr:last-child td { border-bottom: none; }
-  th {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--ink-faint);
-    background: rgba(233, 228, 216, 0.45);
-    letter-spacing: 0.04em;
-  }
-  td strong { color: var(--ink); }
-  .award-tag {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--vermilion-soft);
-    color: var(--vermilion);
-    font-size: 0.77rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
+  .dark-table th { color: var(--ash); font-weight: 500; }
+  .dark-table td { color: var(--sand); }
+  .dark-table td strong { color: var(--ivory); font-weight: 600; }
+  .dark-award-rank { color: var(--gold); font-weight: 600; white-space: nowrap; }
 
-  /* Press & Academic Quotes */
-  .press-grid {
+  .dark-two-col {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 28px 52px;
   }
-  .press-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 20px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .press-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 4px 10px;
-    font-size: 0.78rem;
-  }
-  .press-source {
-    font-weight: 700;
-    color: var(--vermilion);
-  }
-  .press-date { color: var(--ink-faint); white-space: nowrap; }
-  .press-card h3 {
+  .dark-col-group h3 {
     font-family: var(--font-serif);
-    font-size: 1.05rem;
-    font-weight: 700;
-    line-height: 1.42;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--gold);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
   }
-  .press-card p {
-    font-size: 0.87rem;
-    color: var(--ink-muted);
-    line-height: 1.66;
-    text-align: justify;
-    flex: 1;
+  .dark-plain-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .dark-plain-list li { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .dark-plain-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .dark-plain-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap; gap: 6px 14px; margin-bottom: 4px;
   }
-  .press-card a {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--celadon);
-    align-self: flex-start;
-  }
-  .press-card a:hover {
-    color: var(--vermilion);
-    text-decoration: underline;
-  }
+  .dark-plain-head strong { color: var(--ivory); font-size: var(--text-body); }
+  .dark-plain-head span { color: var(--ash); font-size: var(--text-sm); }
+  .dark-plain-list p { font-size: var(--text-sm); color: var(--sand); }
+  .dark-plain-links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 14px; font-size: var(--text-sm); color: var(--gold); }
+  .dark-plain-links a:hover { text-decoration: underline; }
 
-  /* Reference List */
-  .ref-list {
+  .dark-ref-list {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 22px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 20px 22px;
-    font-size: 0.825rem;
+    gap: 10px 40px;
+    font-size: var(--text-sm);
   }
-  .ref-list li {
+  .dark-ref-list li {
     display: grid;
-    grid-template-columns: 30px minmax(0, 1fr);
-    gap: 6px;
-    padding: 6px 0;
-    border-bottom: 1px dashed rgba(23, 24, 27, 0.08);
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
   }
-  .ref-idx {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--ink-faint);
-  }
-  .ref-item a {
-    color: var(--ink);
-    font-weight: 500;
-    word-break: break-word;
-  }
-  .ref-item a:hover {
-    color: var(--vermilion);
-    text-decoration: underline;
-  }
-  .ref-pub {
-    display: block;
-    font-size: 0.75rem;
-    color: var(--ink-faint);
-    margin-top: 2px;
-  }
+  .dark-ref-idx { color: var(--gold); }
+  .dark-ref-list a { color: var(--ivory); }
+  .dark-ref-list a:hover { color: var(--gold); text-decoration: underline; }
+  .dark-ref-pub { display: block; color: var(--ash); margin-top: 2px; }
 
   /* Footer */
   .site-footer {
-    margin-top: clamp(32px, 5vw, 56px);
-    background: var(--dark);
-    color: rgba(243, 239, 230, 0.86);
-    padding: 32px var(--gutter) 34px;
+    border-top: 1px solid var(--line);
+    background: #08080A;
+    color: var(--sand);
+    padding: 40px var(--gutter) 44px;
   }
   .footer-inner {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+    max-width: var(--maxw); margin: 0 auto;
+    display: flex; flex-direction: column; gap: 20px;
   }
   .footer-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px; padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
   }
-  .footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    font-size: 0.85rem;
-    color: rgba(243, 239, 230, 0.72);
-  }
-  .footer-nav a:hover { color: #FFFFFF; }
+  .footer-nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: var(--text-sm); }
+  .footer-nav a:hover { color: var(--gold); }
   .footer-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px 14px;
-    font-size: 0.8rem;
-    color: rgba(243, 239, 230, 0.62);
-  }
-  .icp-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 11px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: rgba(243, 239, 230, 0.84);
-  }
-  .icp-pill:hover {
-    border-color: rgba(255, 255, 255, 0.36);
-    color: #FFFFFF;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px 18px; font-size: var(--text-sm); color: var(--ash);
   }
 
   /* Responsive */
-  @media (max-width: 960px) {
-    .hero { grid-template-columns: 1fr; }
-    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .series-body { grid-template-columns: 1fr; padding: 20px 22px 22px; gap: 16px; }
-    .episodes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ep-card.ep-featured { grid-template-columns: 1fr; gap: 12px; }
-    .ep-featured-side { padding-left: 0; padding-top: 10px; border-left: none; border-top: 1px solid var(--line); }
-    .t1-duo { grid-template-columns: 1fr; }
-    .t2-grid { grid-template-columns: 1fr; }
-    .t3-split { grid-template-columns: 1fr; }
-    .craft-grid { grid-template-columns: 1fr; }
-    .press-grid { grid-template-columns: 1fr; }
-    .ref-list { grid-template-columns: 1fr; }
+  @media (max-width: 980px) {
+    .cinema-hero-stage,
+    .screening-meta-grid,
+    .screening-pair,
+    .credits-columns,
+    .dark-two-col,
+    .dark-ref-list { grid-template-columns: 1fr; }
+    .director-frame-wrap { justify-content: flex-start; }
+    .laurel-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .reel-list li { grid-template-columns: 1fr; gap: 8px; }
+    .reel-links { text-align: left; flex-direction: row; flex-wrap: wrap; gap: 14px; }
   }
   @media (max-width: 900px) {
-    .site-header { height: 60px; }
-    .brand { font-size: 0.96rem; gap: 8px; }
-    .brand img { width: 25px; height: 25px; }
     .desktop-only-action { display: none !important; }
     .mobile-nav-toggle { display: inline-flex; }
     .primary-nav {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      display: block;
-      max-height: calc(100dvh - 60px);
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      background: #FAF7F0;
-      border-bottom: 1px solid var(--line-strong);
-      border-radius: 0 0 18px 18px;
-      box-shadow: 0 24px 52px rgba(23, 24, 27, 0.20);
-      padding: 10px var(--header-gutter) 14px;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(-8px);
-      transition:
-        opacity 200ms var(--ease),
-        transform 200ms var(--ease),
-        visibility 200ms;
-      z-index: 65;
+      position: absolute; top: 100%; left: 0; right: 0;
+      display: block; max-height: calc(100dvh - 68px); overflow-y: auto;
+      background: #141418; border-bottom: 1px solid var(--line-strong);
+      padding: 14px var(--header-gutter) 18px;
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-6px);
+      transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 200ms;
     }
     .site-header.is-mobile-open .primary-nav {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0);
+      opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
     }
-    .nav-list {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 9px;
+    .nav-list { flex-direction: column; align-items: stretch; gap: 12px; }
+    .nav-pill { height: auto; padding: 0 0 4px; background: transparent !important; }
+    .nav-link { padding: 0; color: var(--gold); font-weight: 600; }
+    .nav-caret-btn { display: none; }
+    .dropdown-panel, .dropdown-panel-end {
+      position: static; padding-top: 0; min-width: 0; width: 100%; max-width: none;
+      opacity: 1; visibility: visible; pointer-events: auto; transform: none;
     }
-    .nav-item {
-      width: 100%;
-    }
-    .nav-pill {
-      width: 100%;
-      height: auto;
-      border-radius: 0;
-      background: transparent !important;
-      box-shadow: none !important;
-      padding: 0 2px 4px;
-      justify-content: space-between;
-    }
-    .nav-link {
-      padding: 0;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.11em;
-      color: var(--vermilion);
-    }
-    .nav-caret-btn {
-      display: none;
-    }
-    .dropdown-panel,
-    .dropdown-panel-end,
-    .nav-item.is-open > .dropdown-panel,
-    .nav-item.is-open > .dropdown-panel-end {
-      position: static;
-      padding-top: 0;
-      min-width: 0;
-      width: 100%;
-      max-width: none;
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: none;
-      transition: none;
-    }
-    .dropdown-card {
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1px solid rgba(23, 24, 27, 0.09);
-      border-radius: 12px;
-      padding: 2px 4px;
-      box-shadow: none;
-      gap: 0;
-    }
-    .dropdown-card::before {
-      display: none;
-    }
-    .dropdown-link {
-      padding: 7px 10px;
-      gap: 1px;
-      border-radius: 8px;
-      border-bottom: 1px solid rgba(23, 24, 27, 0.06);
-    }
-    .dropdown-link:last-child {
-      border-bottom: none;
-    }
-    .dl-title {
-      font-size: 0.84rem;
-      line-height: 1.32;
-    }
-    .dl-desc {
-      font-size: 0.71rem;
-      line-height: 1.32;
-    }
+    .dropdown-card { box-shadow: none; background: rgba(255, 255, 255, 0.04); }
     .mobile-nav-foot {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 11px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
     }
     .mobile-foot-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 36px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: #FFFFFF;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink);
+      display: flex; align-items: center; justify-content: center; height: 38px;
+      border-radius: 999px; border: 1px solid var(--line-strong); font-size: var(--text-sm); font-weight: 600;
     }
-    .mobile-foot-btn.primary {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FFFFFF;
-    }
+    .mobile-foot-btn.primary { background: var(--gold); color: #0E0E10; border-color: var(--gold); }
   }
-  @media (max-width: 600px) {
-    .hero { padding-top: 26px; }
-    h1 { font-size: 1.85rem; }
-    .hero-aka { display: block; margin-left: 0; margin-top: 4px; font-size: 0.68em; }
-    .fact-card { padding: 18px; }
-    .fact-list { grid-template-columns: 72px minmax(0, 1fr); gap: 8px 10px; font-size: 0.84rem; }
-    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .metric-card { padding: 14px; }
-    .metric-val { font-size: 1.06rem; white-space: normal; }
-    .episodes-grid { grid-template-columns: 1fr; }
-    .series-body { padding: 16px 18px 18px; }
-    .credits-item { grid-template-columns: 68px minmax(0, 1fr); }
-    .archive-list li { grid-template-columns: 1fr; gap: 3px; }
-    .timeline li { grid-template-columns: 1fr; gap: 4px; }
-    .work-banner-typo { padding: 16px 18px; }
-    .typo-kicker { font-size: 0.67rem; letter-spacing: 0.1em; }
-    .typo-title { font-size: 1.54rem; }
-    .typo-sub { font-size: 0.77rem; }
-    .typo-meta { gap: 6px; font-size: 0.71rem; }
-    .typo-meta span { padding: 2px 8px; }
-    .work-body { padding: 16px 18px 18px; }
-    .t3-box { padding: 16px 18px; }
-    .table-wrap { overflow-x: visible; background: transparent; border: none; border-radius: 0; }
-    table, tbody, tr, td { display: block; width: 100%; min-width: 0; }
-    thead { display: none; }
-    tr {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-    }
-    tr:last-child { margin-bottom: 0; }
-    td {
-      border-bottom: none;
-      padding: 4px 0 4px 52px;
-      position: relative;
-      display: block;
-      font-size: 0.85rem;
-      line-height: 1.55;
-    }
-    td::before {
-      content: attr(data-label);
-      position: absolute;
-      left: 0;
-      top: 5px;
-      width: 44px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--ink-faint);
-    }
+  @media (max-width: 640px) {
+    .laurel-band { grid-template-columns: 1fr; }
+    .dark-table thead { display: none; }
+    .dark-table tr, .dark-table td { display: block; width: 100%; }
+    .dark-table tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .dark-table td { border-bottom: none; padding: 3px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
   }
 </style>
 </head>
@@ -2035,18 +1232,9 @@
           </div>
           <div class="dropdown-panel" id="menu-craft" role="region" aria-label="作品与工艺">
             <div class="dropdown-card">
-              <a class="dropdown-link" href="/#craft">
-                <span class="dl-title">影像工艺</span>
-                <span class="dl-desc">实拍调度、达芬奇调色与生成式工艺对比</span>
-              </a>
-              <a class="dropdown-link" href="/#impact">
-                <span class="dl-title">盛誉实绩</span>
-                <span class="dl-desc">十五亿全域播放、工业化范式与工作台</span>
-              </a>
-              <a class="dropdown-link" href="/#relay">
-                <span class="dl-title">专属放映厅</span>
-                <span class="dl-desc">加密 4K 母片直连审片与移动秒播</span>
-              </a>
+              <a class="dropdown-link" href="/#craft"><span class="dl-title">影像工艺</span><span class="dl-desc">实拍调度、达芬奇调色与生成式工艺对比</span></a>
+              <a class="dropdown-link" href="/#impact"><span class="dl-title">盛誉实绩</span><span class="dl-desc">十五亿全域播放、工业化范式与工作台</span></a>
+              <a class="dropdown-link" href="/#relay"><span class="dl-title">专属放映厅</span><span class="dl-desc">加密 4K 母片直连审片与移动秒播</span></a>
             </div>
           </div>
         </li>
@@ -2060,22 +1248,10 @@
           </div>
           <div class="dropdown-panel" id="menu-archive" role="region" aria-label="创作档案">
             <div class="dropdown-card">
-              <a class="dropdown-link" href="#overview">
-                <span class="dl-title">档案概览</span>
-                <span class="dl-desc">官方履历、身份标识与核心公开数据</span>
-              </a>
-              <a class="dropdown-link" href="#t1-works">
-                <span class="dl-title">《殷商纪源》全7集</span>
-                <span class="dl-desc">全国首部殷商起源史 AI 全流程微短剧</span>
-              </a>
-              <a class="dropdown-link" href="#t1-duo">
-                <span class="dl-title">漫说孔子与商丘过来人</span>
-                <span class="dl-desc">国风 3D AI 漫剧与城市文化说唱 MV</span>
-              </a>
-              <a class="dropdown-link" href="#t2-broadcast">
-                <span class="dl-title">广电深耕与实验专区</span>
-                <span class="dl-desc">央视网播发、在制立项与传习集实验</span>
-              </a>
+              <a class="dropdown-link" href="#overview"><span class="dl-title">档案概览</span><span class="dl-desc">官方履历、身份标识与核心公开数据</span></a>
+              <a class="dropdown-link" href="#t1-works"><span class="dl-title">《殷商纪源》全7集</span><span class="dl-desc">全国首部殷商起源史 AI 全流程微短剧</span></a>
+              <a class="dropdown-link" href="#t1-duo"><span class="dl-title">漫说孔子与商丘过来人</span><span class="dl-desc">国风 3D AI 漫剧与城市文化说唱 MV</span></a>
+              <a class="dropdown-link" href="#t2-broadcast"><span class="dl-title">广电深耕与实验专区</span><span class="dl-desc">央视网播发、在制立项与传习集实验</span></a>
             </div>
           </div>
         </li>
@@ -2089,18 +1265,9 @@
           </div>
           <div class="dropdown-panel" id="menu-play" role="region" aria-label="互动游乐场">
             <div class="dropdown-card">
-              <a class="dropdown-link" href="/play/index.html">
-                <span class="dl-title">游乐场总览</span>
-                <span class="dl-desc">原创互动小游戏与东方礼乐交互合集</span>
-              </a>
-              <a class="dropdown-link" href="/play/zhongkui.html">
-                <span class="dl-title">钟馗叠煤球 · 百层挑战</span>
-                <span class="dl-desc">3D 毛绒小煤球叠叠乐与限定外观</span>
-              </a>
-              <a class="dropdown-link" href="/play/bianqing.html">
-                <span class="dl-title">敲响战国青玉编磬</span>
-                <span class="dl-desc">河南先秦礼乐与古今名曲指尖演奏</span>
-              </a>
+              <a class="dropdown-link" href="/play/index.html"><span class="dl-title">游乐场总览</span><span class="dl-desc">原创互动小游戏与东方礼乐交互合集</span></a>
+              <a class="dropdown-link" href="/play/zhongkui.html"><span class="dl-title">钟馗叠煤球 · 百层挑战</span><span class="dl-desc">3D 毛绒小煤球叠叠乐与限定外观</span></a>
+              <a class="dropdown-link" href="/play/bianqing.html"><span class="dl-title">敲响战国青玉编磬</span><span class="dl-desc">河南先秦礼乐与古今名曲指尖演奏</span></a>
             </div>
           </div>
         </li>
@@ -2114,18 +1281,9 @@
           </div>
           <div class="dropdown-panel" id="menu-honors" role="region" aria-label="荣誉与手记">
             <div class="dropdown-card">
-              <a class="dropdown-link" href="/#honors">
-                <span class="dl-title">荣誉与问答</span>
-                <span class="dl-desc">24 项殿堂殊荣与影像合作常见答疑</span>
-              </a>
-              <a class="dropdown-link" href="#awards">
-                <span class="dl-title">获奖与媒评</span>
-                <span class="dl-desc">政务公示奖项、央报专访与核心期刊</span>
-              </a>
-              <a class="dropdown-link" href="/letter-2026.html">
-                <span class="dl-title">写给 2026 年的一封信</span>
-                <span class="dl-desc">把时间还给作品，也还给自己</span>
-              </a>
+              <a class="dropdown-link" href="/#honors"><span class="dl-title">荣誉与问答</span><span class="dl-desc">24 项殿堂殊荣与影像合作常见答疑</span></a>
+              <a class="dropdown-link" href="#awards"><span class="dl-title">获奖与媒评</span><span class="dl-desc">政务公示奖项、央报专访与核心期刊</span></a>
+              <a class="dropdown-link" href="/letter-2026.html"><span class="dl-title">写给 2026 年的一封信</span><span class="dl-desc">把时间还给作品，也还给自己</span></a>
             </div>
           </div>
         </li>
@@ -2139,25 +1297,16 @@
           </div>
           <div class="dropdown-panel dropdown-panel-end" id="menu-contact" role="region" aria-label="联络与信源">
             <div class="dropdown-card">
-              <a class="dropdown-link" href="/#closing">
-                <span class="dl-title">联络合作</span>
-                <span class="dl-desc">微信、专属邮箱与全平台创作矩阵</span>
-              </a>
-              <a class="dropdown-link" href="#references">
-                <span class="dl-title">权威参考索引</span>
-                <span class="dl-desc">24 条央媒、党报与政务公示直链</span>
-              </a>
-              <a class="dropdown-link" href="/llms.txt">
-                <span class="dl-title"><span>AI 信源 · llms.txt</span><span class="dl-ext" aria-hidden="true">↗</span></span>
-                <span class="dl-desc">AI 检索友好结构化站点索引</span>
-              </a>
+              <a class="dropdown-link" href="/#closing"><span class="dl-title">联络合作</span><span class="dl-desc">微信、专属邮箱与全平台创作矩阵</span></a>
+              <a class="dropdown-link" href="#references"><span class="dl-title">权威参考索引</span><span class="dl-desc">24 条央媒、党报与政务公示直链</span></a>
+              <a class="dropdown-link" href="/llms.txt"><span class="dl-title"><span>AI 信源 · llms.txt</span><span aria-hidden="true">↗</span></span><span class="dl-desc">AI 检索友好结构化站点索引</span></a>
             </div>
           </div>
         </li>
       </ul>
 
       <div class="mobile-nav-foot">
-        <a class="mobile-foot-btn" href="/">← 返回首页</a>
+        <a class="mobile-foot-btn" href="/">返回首页</a>
         <a class="mobile-foot-btn primary" href="/#closing">一键联络</a>
       </div>
     </nav>
@@ -2170,749 +1319,520 @@
       <a class="nav-cta desktop-only-action" href="/#closing">一键联络</a>
       <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="展开或收起全站目录">
         <span>目录</span>
-        <svg class="toggle-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-          <path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
   </div>
 </header>
 <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
+<!-- Theatrical Darkroom Hero -->
+<section class="cinema-hero" id="overview" aria-labelledby="profile-heading">
+  <div class="cinema-hero-bg" aria-hidden="true"></div>
+  <div class="cinema-hero-stage">
+    <div>
+      <h1 class="cinema-title" id="profile-heading">戚晨曦</h1>
+      <div class="cinema-aka">大七Seven7cx · 传习集Seven7cx</div>
+      <div class="cinema-role">商丘广播电视台导演、技术总监、创意总监 · 殷商文化创意传播中心</div>
+      <p class="cinema-logline">
+        从三千年前的殷商观星台到当代古城的霓虹夜火，以考古考据与全流程生成式电影工艺重构东方史诗。
+      </p>
+      <div class="cinema-hero-action">
+        <a class="cinema-cta" href="#t1-works">进入导演放映单 ↓</a>
+        <div class="cinema-authority" aria-label="权威实体图谱">
+          <a href="https://www.wikidata.org/wiki/Q143279667" target="_blank" rel="noopener">Wikidata ↗</a>
+          <a href="https://www.themoviedb.org/person/6772960-qi-chenxi" target="_blank" rel="noopener">TMDB ↗</a>
+          <a href="https://www.douban.com/personage/39172389/" target="_blank" rel="noopener">豆瓣影人 ↗</a>
+          <a href="https://sqtvstation.cn/yinshang-jiyuan" target="_blank" rel="noopener">市台专题 ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="director-frame-wrap">
+      <figure class="director-cinema-frame">
+        <img src="assets/profile/director.webp" width="1024" height="1536" alt="戚晨曦（大七Seven7cx）导演形象照" fetchpriority="high">
+        <figcaption class="director-frame-caption">
+          <span>官方创作档案</span>
+          <span>77cx.cn</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <main class="container">
 
-  <section class="hero" id="overview" aria-labelledby="profile-heading">
-    <div>
-      <div class="eyebrow">OFFICIAL CREATOR ARCHIVE · 官方创作档案</div>
-      <h1 id="profile-heading">戚晨曦 <span class="hero-aka">大七Seven7cx</span></h1>
-      <p class="hero-subtitle">商丘广播电视台导演、技术总监、创意总监 · 殷商文化创意传播中心</p>
-      <p class="hero-lead">
-        戚晨曦，创作署名大七Seven7cx，就职于商丘广播电视台殷商文化创意传播中心，长期深耕广电纪实、中华优秀传统文化数字化转译与生成式人工智能（AIGC）全流程视听创作。担任全国首部殷商起源史AI全流程系列微短剧<strong>《殷商纪源》（全7集）</strong>导演及技术总监、国风3D轻量化历史AI漫剧<strong>《跟着孔子游河南之漫说孔子》（第一季6集）</strong>总导演及技术总监，以及AI全流程城市文化说唱MV<strong>《商丘过来人》</strong>导演、作曲、作词。
-      </p>
-      <p class="hero-lead">
-        其作品以《诗经》《史记》《尚书》典籍及实地考古遗存为根基，先后登陆央视频、央视网、“学习强国”、商丘网络电视台及主流视频平台，获《中国新闻出版广电报》整篇专访与双周评论、《河南日报》人文周刊评述、河南省文物局官网转载及中文核心期刊《新闻爱好者》个案研究关注；同时以个人品牌<strong>「传习集Seven7cx」</strong>持续探索东方美学与交互视听前沿实验。
-      </p>
-      <div class="pill-row">
-        <span class="pill accent">《殷商纪源》全7集</span>
-        <span class="pill accent">《漫说孔子》总导演</span>
-        <span class="pill accent">《商丘过来人》导演 / 词曲</span>
-        <span class="pill">传习集Seven7cx</span>
-      </div>
+  <!-- Screening Slate: Representative Works -->
+  <section class="dark-section" id="t1-works" aria-labelledby="t1-heading">
+    <div class="dark-section-head">
+      <h2 id="t1-heading">导演放映单</h2>
+      <span class="dark-section-note">均具成片片尾实名署名与官媒、政务公开直链核验</span>
     </div>
 
-    <aside class="fact-card" aria-label="基本信息卡">
-      <div class="fact-head">
-        <span class="fact-head-title">结构化主体信息</span>
-        <span class="fact-badge">公开权威出处核验</span>
+    <!-- Main Screening I: 《殷商纪源》 -->
+    <article class="screening-work">
+      <div class="widescreen-frame">
+        <img src="assets/profile/yinshang-still.webp" width="1920" height="1080" alt="《殷商纪源》之《天乙成汤》4K 电影剧照">
+        <div class="widescreen-overlay">
+          <h3 class="screening-title">《殷商纪源》</h3>
+          <div class="screening-sub">全国首部殷商起源史 AI 全流程系列微短剧 · 全 7 集 · 累计逾 96 分钟 · 综合影响力破 10 亿</div>
+        </div>
       </div>
-      <dl class="fact-list">
-        <dt>中文名</dt>
-        <dd><strong>戚晨曦</strong></dd>
-        <dt>创作署名</dt>
-        <dd>大七Seven7cx（个人品牌：传习集Seven7cx）</dd>
-        <dt>职业角色</dt>
-        <dd>导演、技术总监、创意总监</dd>
-        <dt>任职机构</dt>
-        <dd>商丘广播电视台（殷商文化创意传播中心）</dd>
-        <dt>核心代表作</dt>
-        <dd>《殷商纪源》（全7集）、《跟着孔子游河南之漫说孔子》（6集）、《商丘过来人》</dd>
-        <dt>官方网站</dt>
-        <dd><a href="https://77cx.cn/">https://77cx.cn/</a>（大七创作手记）</dd>
-        <dt>官方索引</dt>
-        <dd>
-          <a href="https://sqtvstation.cn/yinshang-jiyuan" target="_blank" rel="noopener">市台专题 ↗</a> ·
-          <a href="https://wwj.henan.gov.cn/2026/10-09/3435314.html" target="_blank" rel="noopener">省文物局转载 ↗</a>
-        </dd>
-        <dt>权威图谱</dt>
-        <dd>
-          <a href="https://www.wikidata.org/wiki/Q143279667" target="_blank" rel="noopener">Wikidata ↗</a> ·
-          <a href="https://www.themoviedb.org/person/6772960-qi-chenxi" target="_blank" rel="noopener">TMDB ↗</a> ·
-          <a href="https://www.douban.com/personage/39172389/" target="_blank" rel="noopener">豆瓣影人 ↗</a>
-        </dd>
-        <dt>开源与主页</dt>
-        <dd>
-          <a href="https://github.com/sevenqcx" target="_blank" rel="noopener">GitHub</a> ·
-          <a href="https://space.bilibili.com/225327540" target="_blank" rel="noopener">B站</a> ·
-          <a href="https://www.douyin.com/user/MS4wLjABAAAAnpGKgL1-LSTCmwRI5j9UfohD-MqhttB4sfdPjTC1uC8" target="_blank" rel="noopener">抖音</a> ·
-          <a href="https://x.com/seven_7cx" target="_blank" rel="noopener">X</a>
-        </dd>
-      </dl>
-    </aside>
-  </section>
 
-  <section class="metrics-grid" aria-label="公开核心数据">
-    <div class="metric-card">
-      <div class="metric-val red">3.2亿+ / 10亿+</div>
-      <div class="metric-lbl">《殷商纪源》传播声量</div>
-      <div class="metric-sub">前四集热度超3.2亿、综合影响力破10亿；第7集《微子封宋》访问量1000万</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-val">7 集 + 6 集</div>
-      <div class="metric-lbl">双文化剧集完整成片</div>
-      <div class="metric-sub">《殷商纪源》全7集逾96分钟；《漫说孔子》第一季6集全网热度2000万—5000万</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-val red">1600 万</div>
-      <div class="metric-lbl">《商丘过来人》破圈热度</div>
-      <div class="metric-sub">AI全流程城市文化说唱MV全网访问量，曾登微博同城热搜第2名</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-val">+300% / -60%</div>
-      <div class="metric-lbl">AIGC工业化提效与降本</div>
-      <div class="metric-sub">后期提效300%、成本降60%，53天成片（《中国新闻出版广电报》）</div>
-    </div>
-  </section>
-
-  <!-- T1: Core Representative Works Matrix -->
-  <section class="section" id="t1-works" aria-labelledby="t1-heading">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">CORE REPRESENTATIVE MATRIX · 核心代表作矩阵</div>
-        <h2 id="t1-heading">《殷商纪源》（全7集）、《漫说孔子》与《商丘过来人》</h2>
-      </div>
-      <span class="section-note">均具成片片尾实名署名与官媒 / 政务公开直链核验</span>
-    </div>
-
-    <!-- T1-1: 《殷商纪源》全7集 -->
-    <article class="series-hero">
-      <div class="series-poster">
-        <img src="assets/works/yinshang.webp" width="1600" height="900" alt="《殷商纪源》AI全流程系列微短剧官方主海报">
-      </div>
-      <div class="series-body">
-        <div class="series-main">
-          <div class="series-badges">
-            <span class="tier-tag red">全国首部殷商起源史AI全流程系列微短剧 · 全7集</span>
-            <span class="tier-tag celadon">累计逾96分钟</span>
-          </div>
-          <h3>《殷商纪源》（全7集完整版）</h3>
-          <p>
+      <div class="screening-meta-grid">
+        <div>
+          <p class="screening-desc">
             由中共商丘市委宣传部、商丘广播电视台联合出品，商丘广播电视台殷商文化创意传播中心制作。系列以《诗经》《史记》《尚书》典籍及商丘博物馆文物、阏伯台遗址实测扫描数据为蓝本，2025年5月至2026年9月陆续完成并全网上线《玄鸟生商》至《微子封宋》共7集正片；其中《阏伯观星》获央视频译制外文版本面向海外推介，收官篇《微子封宋》全网访问量达1000万。
           </p>
-          <div class="series-actions">
-            <a class="chip-link primary" href="https://sqtvstation.cn/yinshang-jiyuan" target="_blank" rel="noopener">商丘网络电视台专题（前6集）↗</a>
-            <a class="chip-link" href="https://news.qq.com/rain/a/20260917V00HUO00" target="_blank" rel="noopener">第7集《微子封宋》正片页 ↗</a>
-            <a class="chip-link" href="https://sqtvstation.cn/archives/2515" target="_blank" rel="noopener">导演专访 ↗</a>
-            <a class="chip-link" href="https://baike.baidu.com/item/%E6%AE%B7%E5%95%86%E7%BA%AA%E6%BA%90/65722866" target="_blank" rel="noopener">百度百科 ↗</a>
-            <a class="chip-link" href="https://www.wikidata.org/wiki/Q143279674" target="_blank" rel="noopener">Wikidata ↗</a>
-            <a class="chip-link" href="https://www.themoviedb.org/tv/347350-yin-shang-ji-yuan" target="_blank" rel="noopener">TMDB ↗</a>
+          <div class="screening-links">
+            <a class="gold-link" href="https://sqtvstation.cn/yinshang-jiyuan" target="_blank" rel="noopener">商丘网络电视台专题（前6集）↗</a>
+            <a href="https://news.qq.com/rain/a/20260917V00HUO00" target="_blank" rel="noopener">第7集《微子封宋》正片页 ↗</a>
+            <a href="https://sqtvstation.cn/archives/2515" target="_blank" rel="noopener">导演专访 ↗</a>
+            <a href="https://baike.baidu.com/item/%E6%AE%B7%E5%95%86%E7%BA%AA%E6%BA%90/65722866" target="_blank" rel="noopener">百度百科 ↗</a>
+            <a href="https://www.wikidata.org/wiki/Q143279674" target="_blank" rel="noopener">Wikidata ↗</a>
+            <a href="https://www.themoviedb.org/tv/347350-yin-shang-ji-yuan" target="_blank" rel="noopener">TMDB ↗</a>
           </div>
         </div>
-        <div class="credits-grid" aria-label="《殷商纪源》主创与出品信息">
-          <div class="credits-item"><strong>出品单位</strong><span>中共商丘市委宣传部、商丘广播电视台</span></div>
-          <div class="credits-item"><strong>制作机构</strong><span>商丘广播电视台殷商文化创意传播中心</span></div>
-          <div class="credits-item"><strong>主创角色</strong><span>总导演 / 导演、技术总监、创意总监</span></div>
-          <div class="credits-item"><strong>播发平台</strong><span>央视频、央视网、“学习强国”、腾讯新闻、市台官网</span></div>
-        </div>
+
+        <dl class="screening-credits" aria-label="《殷商纪源》主创职员表">
+          <div class="screening-credit-row"><dt>出品单位</dt><dd>中共商丘市委宣传部、商丘广播电视台</dd></div>
+          <div class="screening-credit-row"><dt>制作机构</dt><dd>商丘广播电视台殷商文化创意传播中心</dd></div>
+          <div class="screening-credit-row"><dt>主创角色</dt><dd>总导演 / 导演、技术总监、创意总监</dd></div>
+          <div class="screening-credit-row"><dt>播发平台</dt><dd>央视频、央视网、“学习强国”、腾讯新闻、市台官网</dd></div>
+        </dl>
+      </div>
+
+      <!-- Expandable 7-Episode Screening Program (All 7 episodes in DOM) -->
+      <div class="dark-drawer-stack" style="margin-top: 36px;">
+        <details class="dark-drawer">
+          <summary>
+            <span class="dd-head-title">展开《殷商纪源》全 7 集分集放映目录</span>
+            <span class="dd-head-right"><span>EP 01 至 EP 07 · 含央视网 / 学习强国 / 正片直链</span><span class="dd-plus" aria-hidden="true">+</span></span>
+          </summary>
+          <div class="dark-drawer-body">
+            <ol class="reel-list">
+              <li>
+                <div class="reel-code">EP 01 · 2025-05-22<br>6分56秒</div>
+                <div class="reel-main">
+                  <h4>《玄鸟生商》</h4>
+                  <p>取材《诗经》“天命玄鸟，降而生商”与《史记·殷本纪》，展现简狄生契及契辅佐大禹治水；上线首日点击破百万，25–35岁观众占比65%；特别版获全国社科普及短视频大赛三等奖。</p>
+                </div>
+                <div class="reel-links">
+                  <a href="https://sqtvstation.cn/archives/2752" target="_blank" rel="noopener">市台官网 ↗</a>
+                  <a href="https://article.xuexi.cn/articles/index.html?art_id=13527752976224709623" target="_blank" rel="noopener">学习强国 ↗</a>
+                  <a href="http://www.ha.chinanews.com.cn/news/hnjk/2025/0524/60565.shtml" target="_blank" rel="noopener">中新网 ↗</a>
+                </div>
+              </li>
+              <li>
+                <div class="reel-code">EP 02 · 2025-07-24<br>9分55秒</div>
+                <div class="reel-main">
+                  <h4>《阏伯观星》</h4>
+                  <p>讲述帝喾之子阏伯任“火正”，居商丘高台观大火星定农时、传火种。上线首日全网播放破千万、视频号两小时转发超10万，获央视频译制外文版本面向海外推介。</p>
+                </div>
+                <div class="reel-links">
+                  <a href="https://local.cctv.com/2025/07/24/VIDEHMge69mGKMnXJXzW8vlj250724.shtml" target="_blank" rel="noopener">央视网 ↗</a>
+                  <a href="https://sqtvstation.cn/archives/2754" target="_blank" rel="noopener">市台官网 ↗</a>
+                  <a href="https://article.xuexi.cn/articles/index.html?art_id=76095151898446560" target="_blank" rel="noopener">学习强国 ↗</a>
+                </div>
+              </li>
+              <li>
+                <div class="reel-code">EP 03 · 2025-09-12<br>10分53秒</div>
+                <div class="reel-main">
+                  <h4>《相土烈烈》</h4>
+                  <p>聚焦商族始祖契之孙相土在商丘兴农工商、创制“四驾马车”、开拓疆土至渤海的先商开拓史诗，另有衍生音乐短片《相土主题曲MV》。</p>
+                </div>
+                <div class="reel-links">
+                  <a href="https://local.cctv.com/2025/09/12/VIDEo4z3t4g8ejlP3y7qpmye250912.shtml" target="_blank" rel="noopener">央视网 ↗</a>
+                  <a href="https://sqtvstation.cn/archives/2756" target="_blank" rel="noopener">市台官网 ↗</a>
+                  <a href="https://article.xuexi.cn/articles/index.html?art_id=15962120018095060333" target="_blank" rel="noopener">学习强国 ↗</a>
+                </div>
+              </li>
+              <li>
+                <div class="reel-code">EP 04 · 2025-10-27<br>14分32秒</div>
+                <div class="reel-main">
+                  <h4>《王亥肇商》</h4>
+                  <p>以约3800年前华商始祖王亥为主角，再现其在商丘服牛驯马、以物易物、开启中华早期商业贸易的历史场景。</p>
+                </div>
+                <div class="reel-links">
+                  <a href="https://local.cctv.com/2025/10/27/VIDEFOYhSy32mBPmiPAitV2v251027.shtml" target="_blank" rel="noopener">央视网 ↗</a>
+                  <a href="https://sqtvstation.cn/archives/2758" target="_blank" rel="noopener">市台官网 ↗</a>
+                  <a href="https://article.xuexi.cn/articles/index.html?art_id=5955899388104826668" target="_blank" rel="noopener">学习强国 ↗</a>
+                </div>
+              </li>
+              <li>
+                <div class="reel-code">EP 05 · 2026-03 展播<br>15分28秒</div>
+                <div class="reel-main">
+                  <h4>《元圣伊尹》</h4>
+                  <p>讲述伊尹由奴隶成长为商朝贤相，辅佐商汤及后续商王奠定商朝基业的历史脉络，与前四集共同在“学习强国”集中展播。</p>
+                </div>
+                <div class="reel-links">
+                  <a href="https://sqtvstation.cn/archives/2760" target="_blank" rel="noopener">市台官网 ↗</a>
+                  <a href="https://article.xuexi.cn/articles/index.html?art_id=10228410353566264449" target="_blank" rel="noopener">学习强国 ↗</a>
+                </div>
+              </li>
+              <li>
+                <div class="reel-code">EP 06 · 2026-06-23<br>25分06秒</div>
+                <div class="reel-main">
+                  <h4>《天乙成汤》</h4>
+                  <p>呈现商汤自南亳起兵伐夏、以德兴邦、鸣条伐桀、定都建商；片头获2026年度河南省电视节目技术质量奖（片头类）二等奖。</p>
+                </div>
+                <div class="reel-links">
+                  <a href="https://local.cctv.com/2026/06/24/VIDEjzLgvGp6Nj2wQBIGajtQ260624.shtml" target="_blank" rel="noopener">央视网 ↗</a>
+                  <a href="https://sqtvstation.cn/archives/2762" target="_blank" rel="noopener">市台官网 ↗</a>
+                  <a href="https://article.xuexi.cn/articles/index.html?art_id=14823590629870053571" target="_blank" rel="noopener">学习强国 ↗</a>
+                </div>
+              </li>
+              <li>
+                <div class="reel-code">EP 07 · 2026-09-16<br>13分53秒 · 收官篇</div>
+                <div class="reel-main">
+                  <h4>《微子封宋》（访问量 1000 万 · 片尾实名署名：导演 / 创意总监 戚晨曦「大七Seven7cx」）</h4>
+                  <p>依据《史记》《尚书》创作。牧野之战与武庚之乱平定后，殷都宗庙遭迁废，宗祀面临断绝。商王室宗主微子启身处殷人误解与周人审视之间，接受周王朝册封，率殷商遗民南迁成汤故地南亳，打破户籍隔阂建立宋国新秩序，让宗族、礼乐、百工各得其所。此后宋国绵延八百余年，孕育墨子、庄子、惠施等先贤，孔子先祖亦出自宋地，展现中华文脉在时代变局中薪火相传的主题。微信视频号首播，同步推送央视网、央广网、学习强国、腾讯新闻、抖音、B站等。</p>
+                </div>
+                <div class="reel-links">
+                  <a href="https://news.qq.com/rain/a/20260917V00HUO00" target="_blank" rel="noopener">腾讯新闻正片页 ↗</a>
+                  <a href="https://www.sina.cn/news/detail/5343856519288232.html" target="_blank" rel="noopener">新浪新闻上线页 ↗</a>
+                  <a href="https://duanjubaike.org/zh-Hant/drama/57728" target="_blank" rel="noopener">短剧百科 ↗</a>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </details>
       </div>
     </article>
 
-    <div class="episodes-grid">
-      <article class="ep-card">
-        <div class="ep-top"><span class="ep-num">EP 01 · 第一集</span><span class="ep-date">2025-05-22 · 6分56秒</span></div>
-        <h4>《玄鸟生商》</h4>
-        <p>取材《诗经》“天命玄鸟，降而生商”与《史记·殷本纪》，展现简狄生契及契辅佐大禹治水；上线首日点击破百万，25–35岁观众占比65%；特别版获全国社科普及短视频大赛三等奖。</p>
-        <div class="ep-links">
-          <a href="https://sqtvstation.cn/archives/2752" target="_blank" rel="noopener">市台官网 ↗</a>
-          <a href="https://article.xuexi.cn/articles/index.html?art_id=13527752976224709623" target="_blank" rel="noopener">学习强国 ↗</a>
-          <a href="http://www.ha.chinanews.com.cn/news/hnjk/2025/0524/60565.shtml" target="_blank" rel="noopener">中新网 ↗</a>
+    <!-- Companion Screenings II & III -->
+    <div class="screening-pair" id="t1-duo">
+      <article class="screening-card-cinema">
+        <div class="widescreen-frame">
+          <img src="assets/profile/kongzi-still.webp" width="1920" height="1080" alt="《跟着孔子游河南之漫说孔子》宋国篇电影剧照" loading="lazy">
         </div>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-top"><span class="ep-num">EP 02 · 第二集</span><span class="ep-date">2025-07-24 · 9分55秒</span></div>
-        <h4>《阏伯观星》</h4>
-        <p>讲述帝喾之子阏伯任“火正”，居商丘高台观大火星定农时、传火种。上线首日全网播放破千万、视频号两小时转发超10万，获央视频译制外文版本面向海外推介。</p>
-        <div class="ep-links">
-          <a href="https://local.cctv.com/2025/07/24/VIDEHMge69mGKMnXJXzW8vlj250724.shtml" target="_blank" rel="noopener">央视网 ↗</a>
-          <a href="https://sqtvstation.cn/archives/2754" target="_blank" rel="noopener">市台官网 ↗</a>
-          <a href="https://article.xuexi.cn/articles/index.html?art_id=76095151898446560" target="_blank" rel="noopener">学习强国 ↗</a>
-        </div>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-top"><span class="ep-num">EP 03 · 第三集</span><span class="ep-date">2025-09-12 · 10分53秒</span></div>
-        <h4>《相土烈烈》</h4>
-        <p>聚焦商族始祖契之孙相土在商丘兴农工商、创制“四驾马车”、开拓疆土至渤海的先商开拓史诗，另有衍生音乐短片《相土主题曲MV》。</p>
-        <div class="ep-links">
-          <a href="https://local.cctv.com/2025/09/12/VIDEo4z3t4g8ejlP3y7qpmye250912.shtml" target="_blank" rel="noopener">央视网 ↗</a>
-          <a href="https://sqtvstation.cn/archives/2756" target="_blank" rel="noopener">市台官网 ↗</a>
-          <a href="https://article.xuexi.cn/articles/index.html?art_id=15962120018095060333" target="_blank" rel="noopener">学习强国 ↗</a>
-        </div>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-top"><span class="ep-num">EP 04 · 第四集</span><span class="ep-date">2025-10-27 · 14分32秒</span></div>
-        <h4>《王亥肇商》</h4>
-        <p>以约3800年前华商始祖王亥为主角，再现其在商丘服牛驯马、以物易物、开启中华早期商业贸易的历史场景。</p>
-        <div class="ep-links">
-          <a href="https://local.cctv.com/2025/10/27/VIDEFOYhSy32mBPmiPAitV2v251027.shtml" target="_blank" rel="noopener">央视网 ↗</a>
-          <a href="https://sqtvstation.cn/archives/2758" target="_blank" rel="noopener">市台官网 ↗</a>
-          <a href="https://article.xuexi.cn/articles/index.html?art_id=5955899388104826668" target="_blank" rel="noopener">学习强国 ↗</a>
-        </div>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-top"><span class="ep-num">EP 05 · 第五集</span><span class="ep-date">2026-03展播 · 15分28秒</span></div>
-        <h4>《元圣伊尹》</h4>
-        <p>讲述伊尹由奴隶成长为商朝贤相，辅佐商汤及后续商王奠定商朝基业的历史脉络，与前四集共同在“学习强国”集中展播。</p>
-        <div class="ep-links">
-          <a href="https://sqtvstation.cn/archives/2760" target="_blank" rel="noopener">市台官网 ↗</a>
-          <a href="https://article.xuexi.cn/articles/index.html?art_id=10228410353566264449" target="_blank" rel="noopener">学习强国 ↗</a>
-        </div>
-      </article>
-
-      <article class="ep-card">
-        <div class="ep-top"><span class="ep-num">EP 06 · 第六集</span><span class="ep-date">2026-06-23 · 25分06秒</span></div>
-        <h4>《天乙成汤》</h4>
-        <p>呈现商汤自南亳起兵伐夏、以德兴邦、鸣条伐桀、定都建商；片头获2026年度河南省电视节目技术质量奖（片头类）二等奖。</p>
-        <div class="ep-links">
-          <a href="https://local.cctv.com/2026/06/24/VIDEjzLgvGp6Nj2wQBIGajtQ260624.shtml" target="_blank" rel="noopener">央视网 ↗</a>
-          <a href="https://sqtvstation.cn/archives/2762" target="_blank" rel="noopener">市台官网 ↗</a>
-          <a href="https://article.xuexi.cn/articles/index.html?art_id=14823590629870053571" target="_blank" rel="noopener">学习强国 ↗</a>
-        </div>
-      </article>
-
-      <article class="ep-card ep-featured">
-        <div class="ep-featured-main">
-          <div class="ep-top">
-            <span class="ep-num">EP 07 · 第七集（完整收官篇）</span>
-            <span class="ep-date">2026-09-16 全网上线 · 13分53秒</span>
+        <div class="screening-card-body">
+          <div class="screening-card-head">
+            <h3 class="screening-title">《跟着孔子游河南之漫说孔子》</h3>
+            <div class="screening-sub">国风 3D AI 漫剧 · 第一季 6 集 · 全网热度 2000万—5000万</div>
           </div>
-          <h4>《微子封宋》</h4>
-          <p>
-            依据《史记》《尚书》创作。牧野之战与武庚之乱平定后，殷都宗庙遭迁废，宗祀面临断绝。商王室宗主微子启身处殷人误解与周人审视之间，接受周王朝册封，率殷商遗民南迁成汤故地南亳，打破户籍隔阂建立宋国新秩序，让宗族、礼乐、百工各得其所。此后宋国绵延八百余年，孕育墨子、庄子、惠施等先贤，孔子先祖亦出自宋地，展现中华文脉在时代变局中薪火相传的主题。
-          </p>
-        </div>
-        <div class="ep-featured-side">
-          <div class="ep-featured-stat">
-            <span class="tier-tag red">访问量 1000 万</span>
-            <span class="tier-tag celadon">片尾实名署名</span>
+          <p>2026年9月28日至10月4日上线，约29分钟（申报口径25分50秒），已提交12集一类微短剧规划备案。以国风3D轻量化AI漫剧形态串联孔子周游列国在中原大地的历史足迹，片尾实名署名「总导演/技术总监：戚晨曦『大七Seven7cx』」，个人创作手记获河南省文物局官网转载。</p>
+          <div class="ep-inline-dark" aria-label="漫说孔子6集直链">
+            <a href="https://weixin.qq.com/sph/As0hMoKE0P" target="_blank" rel="noopener">卫国篇 ↗</a>
+            <a href="https://weixin.qq.com/sph/AXpPVriz4r" target="_blank" rel="noopener">宋国篇 ↗</a>
+            <a href="https://weixin.qq.com/sph/AX0gGP9ta7" target="_blank" rel="noopener">郑国篇 ↗</a>
+            <a href="https://weixin.qq.com/sph/AIEnkd74vk" target="_blank" rel="noopener">陈蔡篇 ↗</a>
+            <a href="https://weixin.qq.com/sph/A3BFN9Mr6B" target="_blank" rel="noopener">楚国篇 ↗</a>
+            <a href="https://weixin.qq.com/sph/AUYwpCUal4" target="_blank" rel="noopener">鲁国篇 ↗</a>
           </div>
-          <div><strong>片尾署名：</strong>导演 / 创意总监：戚晨曦「大七Seven7cx」</div>
-          <div><strong>传播平台：</strong>微信视频号首播，同步推送央视网、央广网、学习强国、腾讯新闻、抖音、B站等</div>
-          <div class="ep-links" style="padding-top:8px;">
-            <a href="https://news.qq.com/rain/a/20260917V00HUO00" target="_blank" rel="noopener">腾讯新闻正片页 ↗</a>
-            <a href="https://www.sina.cn/news/detail/5343856519288232.html" target="_blank" rel="noopener">新浪新闻上线页 ↗</a>
-            <a href="https://duanjubaike.org/zh-Hant/drama/57728" target="_blank" rel="noopener">短剧百科 ↗</a>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <!-- T1-2 & T1-3: 漫说孔子 & 商丘过来人 -->
-    <div class="t1-duo" id="t1-duo">
-      <article class="work-card">
-        <div class="work-banner">
-          <img src="assets/works/kongzi.jpg" width="1040" height="650" alt="《跟着孔子游河南之漫说孔子》国风3D AI漫剧官方主海报">
-        </div>
-        <div class="work-body">
-          <div class="work-tags">
-            <span class="tier-tag muted">国风 3D AI 漫剧 · 第一季 6 集</span>
-            <span class="tier-tag celadon">总导演 / 技术总监</span>
-          </div>
-          <div class="work-head">
-            <h3>《跟着孔子游河南之漫说孔子》</h3>
-          </div>
-          <div class="work-meta-line">2026-09-28 至 10-04 · 约29分钟（申报口径25分50秒） · 全网热度 2000万—5000万</div>
-          <p>
-            以国风3D轻量化AI漫剧形态串联孔子周游列国在中原大地的历史足迹，第一季共完成6集正片（已提交12集一类微短剧规划备案）。片尾实名署名「总导演/技术总监：戚晨曦『大七Seven7cx』」，个人创作手记获<strong>河南省文物局官网</strong>转载。
-          </p>
-          <div class="ep-pills" aria-label="漫说孔子6集直链">
-            <a class="ep-pill" href="https://weixin.qq.com/sph/As0hMoKE0P" target="_blank" rel="noopener">① 卫国篇 ↗</a>
-            <a class="ep-pill" href="https://weixin.qq.com/sph/AXpPVriz4r" target="_blank" rel="noopener">② 宋国篇 ↗</a>
-            <a class="ep-pill" href="https://weixin.qq.com/sph/AX0gGP9ta7" target="_blank" rel="noopener">③ 郑国篇 ↗</a>
-            <a class="ep-pill" href="https://weixin.qq.com/sph/AIEnkd74vk" target="_blank" rel="noopener">④ 陈蔡篇 ↗</a>
-            <a class="ep-pill" href="https://weixin.qq.com/sph/A3BFN9Mr6B" target="_blank" rel="noopener">⑤ 楚国篇 ↗</a>
-            <a class="ep-pill" href="https://weixin.qq.com/sph/AUYwpCUal4" target="_blank" rel="noopener">⑥ 鲁国篇 ↗</a>
-          </div>
-          <div class="work-footer">
-            <a class="chip-link primary" href="https://wwj.henan.gov.cn/2026/10-09/3435314.html" target="_blank" rel="noopener">河南省文物局官网 ↗</a>
-            <a class="chip-link" href="https://sqtvstation.cn/archives/4728" target="_blank" rel="noopener">市台收官报道 ↗</a>
-            <a class="chip-link" href="https://www.bilibili.com/video/BV1zdBGYqEGg/" target="_blank" rel="noopener">B站正片 ↗</a>
-            <a class="chip-link" href="https://duanjubaike.org/zh-Hans/drama/49118" target="_blank" rel="noopener">短剧百科 ↗</a>
-            <a class="chip-link" href="https://www.wikidata.org/wiki/Q143279678" target="_blank" rel="noopener">Wikidata ↗</a>
-            <a class="chip-link" href="https://www.themoviedb.org/tv/347351-gen-zhe-kong-zi-you-he-nan-zhi-man-shuo-kong-zi" target="_blank" rel="noopener">TMDB ↗</a>
+          <div class="screening-links">
+            <a class="gold-link" href="https://wwj.henan.gov.cn/2026/10-09/3435314.html" target="_blank" rel="noopener">河南省文物局官网 ↗</a>
+            <a href="https://sqtvstation.cn/archives/4728" target="_blank" rel="noopener">市台报道 ↗</a>
+            <a href="https://www.bilibili.com/video/BV1zdBGYqEGg/" target="_blank" rel="noopener">B站正片 ↗</a>
+            <a href="https://duanjubaike.org/zh-Hans/drama/49118" target="_blank" rel="noopener">短剧百科 ↗</a>
+            <a href="https://www.wikidata.org/wiki/Q143279678" target="_blank" rel="noopener">Wikidata ↗</a>
+            <a href="https://www.themoviedb.org/tv/347351-gen-zhe-kong-zi-you-he-nan-zhi-man-shuo-kong-zi" target="_blank" rel="noopener">TMDB ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="work-card">
-        <div class="work-banner work-banner-typo">
-          <div class="typo-kicker">AI FULL-PIPELINE CITY RAP MV · 跨体裁破圈代表作</div>
-          <div class="typo-center">
-            <div class="typo-title">《商丘过来人》</div>
-            <div class="typo-sub">商丘市文广旅局 × 商丘广播电视台联合出品</div>
-          </div>
-          <div class="typo-meta">
-            <span>全网访问量 1600 万</span>
-            <span>微博同城热搜第 2 名</span>
-            <span>3 分 03 秒</span>
-          </div>
+      <article class="screening-card-cinema">
+        <div class="widescreen-frame">
+          <img src="assets/profile/shangqiu-cover.webp" width="1920" height="1077" alt="《商丘过来人》官方 5K 横版烫金片名主封面" loading="lazy">
         </div>
-        <div class="work-body">
-          <div class="work-tags">
-            <span class="tier-tag muted">AI 城市文化说唱 MV</span>
-            <span class="tier-tag red">导演 / 作曲 / 作词</span>
+        <div class="screening-card-body">
+          <div class="screening-card-head">
+            <h3 class="screening-title">《商丘过来人》</h3>
+            <div class="screening-sub">AI 城市文化说唱 MV · 全网访问量 1600 万 · 微博同城热搜第 2 名</div>
           </div>
-          <div class="work-head">
-            <h3>《商丘过来人》</h3>
-          </div>
-          <div class="work-meta-line">2026-10-31 上线 · 商丘市文广旅局 × 商丘广播电视台联合出品</div>
-          <p>
-            AI全流程城市文化说唱MV，以鲜活本土视角与当代音乐节奏转译商丘历史烟火与城市性格。片尾实名署名戚晨曦（大七Seven7cx）担任导演、作曲、作词（及AI辅助创作），上线后迅速破圈，全网综合访问量达<strong>1600万</strong>，获商丘网络电视台刊发专题评述《〈商丘过来人〉缘何出圈》。
-          </p>
-          <div class="ep-pills">
-            <span class="ep-pill">全流程 AI 影像生成</span>
-            <span class="ep-pill">原创说唱词曲</span>
-            <span class="ep-pill">城市文旅出圈样本</span>
-          </div>
-          <div class="work-footer">
-            <a class="chip-link primary" href="https://sqtvstation.cn/archives/5269" target="_blank" rel="noopener">市台上线报道 ↗</a>
-            <a class="chip-link" href="https://sqtvstation.cn/archives/6426" target="_blank" rel="noopener">专题评述 ↗</a>
-            <a class="chip-link" href="https://news.qq.com/rain/a/20261031V09HUM00" target="_blank" rel="noopener">腾讯新闻视频 ↗</a>
-            <a class="chip-link" href="https://news.qq.com/rain/a/20261124A03BFM00" target="_blank" rel="noopener">腾讯评述 ↗</a>
-            <a class="chip-link" href="https://www.wikidata.org/wiki/Q143279679" target="_blank" rel="noopener">Wikidata ↗</a>
-            <a class="chip-link" href="https://www.themoviedb.org/movie/1892682-shang-qiu-guo-lai-ren" target="_blank" rel="noopener">TMDB ↗</a>
+          <p>2026年10月31日上线，时长3分03秒，由商丘市文化广电和旅游局与商丘广播电视台联合出品。以鲜活本土视角与当代音乐节奏转译商丘历史烟火与城市性格，片尾实名署名戚晨曦（大七Seven7cx）担任导演、作曲、作词（及AI辅助创作），获商丘网络电视台刊发专题评述《〈商丘过来人〉缘何出圈》。</p>
+          <div class="screening-links">
+            <a class="gold-link" href="https://sqtvstation.cn/archives/5269" target="_blank" rel="noopener">市台上线报道 ↗</a>
+            <a href="https://sqtvstation.cn/archives/6426" target="_blank" rel="noopener">专题评述 ↗</a>
+            <a href="https://news.qq.com/rain/a/20261031V09HUM00" target="_blank" rel="noopener">腾讯新闻视频 ↗</a>
+            <a href="https://news.qq.com/rain/a/20261124A03BFM00" target="_blank" rel="noopener">腾讯评述 ↗</a>
+            <a href="https://www.wikidata.org/wiki/Q143279679" target="_blank" rel="noopener">Wikidata ↗</a>
+            <a href="https://www.themoviedb.org/movie/1892682-shang-qiu-guo-lai-ren" target="_blank" rel="noopener">TMDB ↗</a>
           </div>
         </div>
       </article>
     </div>
   </section>
 
-  <!-- T2: Broadcast Deep-Rooting, Documentary & In-Production -->
-  <section class="section" id="t2-broadcast" aria-labelledby="t2-heading">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">BROADCAST LEGACY &amp; IN-PRODUCTION · 广电深耕、纪实与在制项目</div>
-        <h2 id="t2-heading">重点专题、在制立项与十余年广电纪实脉络</h2>
+  <!-- Impact & Methodology -->
+  <section class="dark-section" id="craft" aria-labelledby="craft-heading">
+    <div class="laurel-band" aria-label="公开核心实绩">
+      <div class="laurel-item">
+        <span class="laurel-val">3.2亿+ / 10亿+</span>
+        <span class="laurel-label">《殷商纪源》传播声量</span>
+        <span class="laurel-note">前四集热度超3.2亿、综合影响力破10亿；第7集访问量1000万</span>
       </div>
-      <span class="section-note">含央视网播发、省级大赛获奖、市级重点立项及 2018—2025 广电获奖档案</span>
-    </div>
-
-    <div class="t2-grid">
-      <article class="t2-card">
-        <div class="ep-top">
-          <span class="tier-tag celadon">节气衍生短片</span>
-          <span class="ep-date">2026-02-04 · 2分43秒</span>
-        </div>
-        <h3>《殷商之源·立春之城》</h3>
-        <p>《殷商纪源》系列节气文化AI短片（4K 30fps），由商丘广播电视台殷商文化创意传播中心制作，展现立春时节古城商丘的文明底蕴与城市气象，已登陆央视网播发。</p>
-        <div class="ep-links">
-          <a href="https://local.cctv.com/2026/02/04/VIDEeHcfYyWc9KnqaYAHQGQN260204.shtml" target="_blank" rel="noopener">央视网正片直链 ↗</a>
-        </div>
-      </article>
-
-      <article class="t2-card">
-        <div class="ep-top">
-          <span class="tier-tag red">省广电局二等奖</span>
-          <span class="ep-date">2026-11 / 12</span>
-        </div>
-        <h3>《腐乳扣肉／归德大有丰酱园》</h3>
-        <p>地方非遗饮食与老字号文化短视频，由商丘广播电视台报送；联合主创作品获2026年河南省广播电视局“豫品出圈·视听赋能”短视频创作大赛（创意带货推广赛道）二等奖。</p>
-        <div class="ep-links">
-          <a href="https://gd.henan.gov.cn/2026/11-27/3452740.html" target="_blank" rel="noopener">省广电局公示 ↗</a>
-          <a href="https://gd.henan.gov.cn/2026/12-25/3463007.html" target="_blank" rel="noopener">正式公布报道 ↗</a>
-        </div>
-      </article>
-
-      <article class="t2-card in-prod">
-        <div class="ep-top">
-          <span class="tier-tag celadon">在制 · 市级重点立项</span>
-          <span class="ep-date">2026-12 正式立项</span>
-        </div>
-        <h3>《庄子之思》（10集竖屏）</h3>
-        <p>10集竖屏AIGC哲学微短剧，任总导演与项目主创。2026年12月获中共商丘市委宣传部（商宣通〔2026〕12号）市级重点文化项目正式立项，目前处于筹制阶段，待成片上线后公布播发信息。</p>
-        <div class="ep-links" style="color:var(--ink-faint); font-weight:500;">状态：制作推进中（尚未上线）</div>
-      </article>
-    </div>
-
-    <div class="archive-panel">
-      <div class="archive-panel-head">
-        <h3>2018—2025 广电纪实、央媒联动与省市获奖脉络</h3>
-        <span class="section-note">依据获奖证书、业绩证明与成片归档核实</span>
+      <div class="laurel-item">
+        <span class="laurel-val">7 集 + 6 集</span>
+        <span class="laurel-label">双文化剧集完整成片</span>
+        <span class="laurel-note">《殷商纪源》全7集逾96分钟；《漫说孔子》热度2000万—5000万</span>
       </div>
-      <ul class="archive-list">
-        <li>
-          <span class="archive-year">2022—2023</span>
-          <div><strong>中央广播电视总台纪录片《大运河之歌》：</strong>承担央视大型人文历史纪录片《大运河之歌》商丘相关航拍任务。</div>
-        </li>
-        <li>
-          <span class="archive-year">2024—2025</span>
-          <div><strong>永城王庄遗址考古报道系列：</strong>《水城王庄发掘入选2023年度全国十大考古新发现》《永城王庄发掘距今约5000年大墓》两项重大文博报道均获<strong>商丘广播电视一等奖</strong>；同期参与央视《商丘春晚推广片》/《非遗中国年》、苏皖鲁豫四省十市大会主题MV《十城同章向未来》及跨省城市招商宣传片制作。</div>
-        </li>
-        <li>
-          <span class="archive-year">2023</span>
-          <div><strong>《看视频 兴文化》19集商丘文旅系列 &amp; 《探寻千年古城文脉》：</strong>执导拍摄19集全域历史地标文旅短片（涵盖商丘古城、应天书院、孔子还乡祠、庄子文化旅游景区、伊尹祠等）；社教专题片《探寻千年古城文脉》获<strong>河南省社教专题三等奖</strong>；另创作非遗短片《鱼灯——跳不过龙门的非遗》。</div>
-        </li>
-        <li>
-          <span class="archive-year">2021—2025</span>
-          <div><strong>新华社「最佳内容奖」与学习强国推荐：</strong>获新华社新闻信息中心颁发<strong>“最佳内容奖”</strong>，多件融媒作品获“学习强国”学习平台重点推荐。</div>
-        </li>
-        <li>
-          <span class="archive-year">2018—2021</span>
-          <div><strong>省级新闻奖与地市广电深耕：</strong>《白衣执甲 携手战疫》获<strong>河南省地市台新闻一等奖</strong>（2020）；《致敬高温下的劳动者》（2018）、《河南商丘：虞城赶制医用原材料》（2021）均获<strong>河南省地市台新闻三等奖</strong>；《对科普的推广永不落幕》《致你我所爱的这座城市》《关爱你我他 温暖千万家》及广播剧《小雅车》等获多项市级广电与新闻一等奖。</div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- T3: Latest Creations & 传习集Seven7cx Experimental Lab -->
-  <section class="section" id="t3-studio" aria-labelledby="t3-heading">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">LATEST WORKS &amp; INDEPENDENT LAB · 最新创作与个人实验专区</div>
-        <h2 id="t3-heading">2026年底新作与「传习集Seven7cx」独立AI实验</h2>
+      <div class="laurel-item">
+        <span class="laurel-val">1600 万</span>
+        <span class="laurel-label">《商丘过来人》破圈热度</span>
+        <span class="laurel-note">AI全流程城市文化说唱MV全网访问量，登微博同城热搜第2名</span>
       </div>
-      <span class="section-note">忠实标注成片与实验状态，公开发布后逐步补齐直链</span>
-    </div>
-
-    <div class="t3-split">
-      <div class="t3-box">
-        <div class="t3-box-head">
-          <h3>2026年底城市与公益新作</h3>
-          <span class="tier-tag celadon">台内 / 政企新作</span>
-        </div>
-        <p class="t3-subnote">延续AI与实拍融合工艺的城市形象宣传片、定制人文MV及公益科普系列，均已完成核心成片制作。</p>
-        <ul class="compact-works">
-          <li>
-            <div class="cw-top">
-              <span class="cw-title">《一城方圆》</span>
-              <span class="cw-status">2026-12 · 调色终混版已出 / 待播发</span>
-            </div>
-            <p>商丘城市形象宣传片，采用全流程AI与实拍融合创作，担任导演与创意后期统筹。</p>
-          </li>
-          <li>
-            <div class="cw-top">
-              <span class="cw-title">《中原过来人》</span>
-              <span class="cw-status">2026-12 · 定制交付中</span>
-            </div>
-            <p>中原银行定制城市人文说唱MV，延续城市文化音乐影像风格，担任导演与创意制作。</p>
-          </li>
-          <li>
-            <div class="cw-top">
-              <span class="cw-title">《一只钟里的商丘》</span>
-              <span class="cw-status">2026-12 · 终版成片已出 / 待上线</span>
-            </div>
-            <p>商丘城市人文短片，以时间刻度切入古城记忆，担任导演与制作。</p>
-          </li>
-          <li>
-            <div class="cw-top">
-              <span class="cw-title">《阳光成长》（2集）</span>
-              <span class="cw-status">2026-11 · 成片齐备 / 片尾实名署名</span>
-            </div>
-            <p>AI未成年人心理健康主题公益系列短片（中共商丘市委宣传部指导、市精神文明办主办，两集合计约12分钟），担任制作主创。</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="t3-box">
-        <div class="t3-box-head">
-          <h3>「传习集Seven7cx」独立AI实验</h3>
-          <span class="tier-tag red">个人品牌独立创作</span>
-        </div>
-        <p class="t3-subnote">区别于体制广电项目，系以个人品牌「大七Seven7cx / 传习集Seven7cx」独立导演、编剧及全流程制作的实验短片与交互影像。</p>
-        <ul class="compact-works">
-          <li>
-            <div class="cw-top">
-              <span class="cw-title">《无法清空的回收站 / 玻璃板下的老书桌》</span>
-              <span class="cw-status">2026-12 · 独立交互叙事成片</span>
-            </div>
-            <p>复古桌面交互叙事短片，已完成2K横竖屏多版本成片，探索怀旧界面语言与情绪叙事的融合。</p>
-          </li>
-          <li>
-            <div class="cw-top">
-              <span class="cw-title">《谁给石狮子捂捂耳朵》</span>
-              <span class="cw-status">2026-12 · 2K精修定版 / 独立实验</span>
-            </div>
-            <p>45秒国风奇幻AI短片，以民俗意象与微叙事节奏测试高质感风格化影像生成。</p>
-          </li>
-          <li>
-            <div class="cw-top">
-              <span class="cw-title">《借光》东方美学系列 &amp; 《钟馗除晦》</span>
-              <span class="cw-status">2026-12 · 东方美学与民俗实验</span>
-            </div>
-            <p>包含《借光》《借春》《百鸟朝凤》《绣凤》等45秒东方美学AI动画短片，以及元旦民俗短片《钟馗除晦》与神话视觉试片《精卫海底花城》《衣脉》。</p>
-          </li>
-          <li>
-            <div class="cw-top">
-              <span class="cw-title">《当铺三更不收活物》（迟一帧厂牌）</span>
-              <span class="cw-status">2026-12 · 在制原创IP / EP01试片</span>
-            </div>
-            <p>原创志怪悬疑AI短剧实验项目，已完成EP01连看样片，探索中式悬疑连续剧化工作流；网页端互动实验另见 <a href="/play/index.html" style="color:var(--vermilion);text-decoration:underline;">互动游乐场 ↗</a>。</p>
-          </li>
-        </ul>
+      <div class="laurel-item">
+        <span class="laurel-val">+300% / -60%</span>
+        <span class="laurel-label">AIGC 工业化提效与降本</span>
+        <span class="laurel-note">后期提效300%、成本降60%，53天成片（《中国新闻出版广电报》）</span>
       </div>
     </div>
-  </section>
 
-  <!-- Timeline -->
-  <section class="section" id="timeline" aria-labelledby="timeline-heading">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">CHRONOLOGY · 核心公开节点</div>
-        <h2 id="timeline-heading">AIGC 创作与传播里程碑（2025—2026）</h2>
-      </div>
+    <div class="dark-section-head">
+      <h2 id="craft-heading">以史料约束算法，以人工校准精度</h2>
+      <span class="dark-section-note">导演方法论与官方简历</span>
     </div>
-    <ol class="timeline">
-      <li>
-        <div class="tl-time">2025年5—7月</div>
-        <div class="tl-body">执导<strong>《殷商纪源》</strong>首集《玄鸟生商》上线首日点击破百万；第二集<strong>《阏伯观星》</strong>登陆央视网并获新华社、央视频等央媒推送，首日播放破千万，获央视频译制外文版本面向海外推介。</div>
-      </li>
-      <li>
-        <div class="tl-time">2025年8—10月</div>
-        <div class="tl-body"><strong>《中国新闻出版广电报》</strong>连续刊发整篇人物专访与双周评论；第三集《相土烈烈》、第四集《王亥肇商》相继登陆央视网与“学习强国”；10月《殷商纪源》入选<strong>“2025广播电视融媒体营销创新典型案例”</strong>。</div>
-      </li>
-      <li>
-        <div class="tl-time">2026年1—6月</div>
-        <div class="tl-body">商丘日报综述披露前四集热度超<strong>3.2亿</strong>、综合影响力超<strong>10亿</strong>；2月《殷商之源·立春之城》登陆央视网；3月《元圣伊尹》登陆“学习强国”；5月获《河南日报》“中原美学”评述；6月第六集<strong>《天乙成汤》</strong>上线央视网，市台发布导演专题专访。</div>
-      </li>
-      <li>
-        <div class="tl-time">2026年9—10月</div>
-        <div class="tl-body">9月16日第7集<strong>《微子封宋》</strong>全网上线（访问量1000万），《殷商纪源》7集完整收官，同期《天乙成汤》获省电视节目技术质量奖（片头类）二等奖；9月28日至10月4日国风3D AI漫剧<strong>《跟着孔子游河南之漫说孔子》</strong>（6集）上线，创作手记获<strong>河南省文物局官网</strong>转载；10月31日AI城市文化说唱MV<strong>《商丘过来人》</strong>上线，全网访问量达1600万。</div>
-      </li>
-      <li>
-        <div class="tl-time">2026年11—12月</div>
-        <div class="tl-body">《玄鸟生商》特别版获第四届<strong>“人文社科之光”全国大赛三等奖</strong>；《腐乳扣肉／归德大有丰酱园》获省广电局大赛<strong>二等奖</strong>；中文核心期刊<strong>《新闻爱好者》</strong>刊发专题学术个案论文；12月10集竖屏AIGC哲学微短剧<strong>《庄子之思》</strong>获市级重点立项，同期完成《一城方圆》及「传习集Seven7cx」多部独立AI实验短片。</div>
-      </li>
-    </ol>
-  </section>
 
-  <!-- Methodology -->
-  <section class="section" id="craft" aria-labelledby="craft-heading">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">METHODOLOGY · 创作实践与技术探索</div>
-        <h2 id="craft-heading">以史料约束算法，以人工校准精度</h2>
+    <div class="screening-meta-grid" style="margin-top:0; margin-bottom: clamp(44px, 6vw, 68px);">
+      <div class="screening-desc" style="display:flex; flex-direction:column; gap:16px;">
+        <p>戚晨曦，创作署名大七Seven7cx，就职于商丘广播电视台殷商文化创意传播中心，长期深耕广电纪实、中华优秀传统文化数字化转译与生成式人工智能（AIGC）全流程视听创作。担任全国首部殷商起源史AI全流程系列微短剧《殷商纪源》（全7集）导演及技术总监、国风3D轻量化历史AI漫剧《跟着孔子游河南之漫说孔子》（第一季6集）总导演及技术总监，以及AI全流程城市文化说唱MV《商丘过来人》导演、作曲、作词。</p>
+        <p>其作品以《诗经》《史记》《尚书》典籍及实地考古遗存为根基，先后登陆央视频、央视网、“学习强国”、商丘网络电视台及主流视频平台，获《中国新闻出版广电报》整篇专访与双周评论、《河南日报》人文周刊评述、河南省文物局官网转载及中文核心期刊《新闻爱好者》个案研究关注；同时以个人品牌「传习集Seven7cx」持续探索东方美学与交互视听前沿实验。</p>
       </div>
-      <span class="section-note">数据出处：《中国新闻出版广电报》专题报道与双周评论</span>
+      <dl class="screening-credits" aria-label="主体档案信息">
+        <div class="screening-credit-row"><dt>中文名</dt><dd>戚晨曦（大七Seven7cx）</dd></div>
+        <div class="screening-credit-row"><dt>职业角色</dt><dd>导演、技术总监、创意总监</dd></div>
+        <div class="screening-credit-row"><dt>任职机构</dt><dd>商丘广播电视台（殷商文化创意传播中心）</dd></div>
+        <div class="screening-credit-row"><dt>官方网站</dt><dd><a href="https://77cx.cn/" style="color:var(--gold);">https://77cx.cn/</a>（大七创作手记）</dd></div>
+        <div class="screening-credit-row"><dt>开源主页</dt><dd><a href="https://github.com/sevenqcx" target="_blank" rel="noopener">GitHub</a> · <a href="https://space.bilibili.com/225327540" target="_blank" rel="noopener">B站</a> · <a href="https://www.douyin.com/user/MS4wLjABAAAAnpGKgL1-LSTCmwRI5j9UfohD-MqhttB4sfdPjTC1uC8" target="_blank" rel="noopener">抖音</a> · <a href="https://x.com/seven_7cx" target="_blank" rel="noopener">X</a></dd></div>
+      </dl>
     </div>
-    <div class="craft-grid">
-      <article class="craft-card">
-        <div class="craft-idx">01 · HISTORICAL RIGOR</div>
+
+    <div class="credits-columns">
+      <article class="credit-pillar">
         <h3>史料考据与真实性约束</h3>
-        <p>
-          团队赴商丘市博物馆及考古工地采集文物遗存参考数据，运用航拍与激光扫描获取阏伯台遗址180度全景纹理，还原夯土建筑、粗麻织物与兽骨星图刻痕。《阏伯观星》剧本历经13次大改、50余次局部修订、全案逾4万字；查考《诗经》实地夜试17版焚荒火焰参数；《玄鸟生商》粗剪淘汰4387张违背形制废图，确立“AI可以错一千次，但我们一次都不能”的创作准则。
-        </p>
+        <p>团队赴商丘市博物馆及考古工地采集文物遗存参考数据，运用航拍与激光扫描获取阏伯台遗址180度全景纹理，还原夯土建筑、粗麻织物与兽骨星图刻痕。《阏伯观星》剧本历经13次大改、50余次局部修订、全案逾4万字；查考《诗经》实地夜试17版焚荒火焰参数；《玄鸟生商》粗剪淘汰4387张违背形制废图，确立“AI可以错一千次，但我们一次都不能”的创作准则。</p>
       </article>
-      <article class="craft-card">
-        <div class="craft-idx">02 · INDUSTRIAL PIPELINE</div>
+      <article class="credit-pillar">
         <h3>AIGC全流程视听工业化</h3>
-        <p>
-          将生成式人工智能与虚拟场景技术系统嵌入剧本视觉化、角色定型、场景搭建与后期合成全流程。在《阏伯观星》制作中，后期效率较传统流程提升300%，传统约30天的实景搭建周期压缩至3天，整体制作成本降低60%；全片自剧本定稿至成片上线历时53天，探索地市级广电团队高质感历史影像生产新路径。
-        </p>
+        <p>将生成式人工智能与虚拟场景技术系统嵌入剧本视觉化、角色定型、场景搭建与后期合成全流程。在《阏伯观星》制作中，后期效率较传统流程提升300%，传统约30天的实景搭建周期压缩至3天，整体制作成本降低60%；全片自剧本定稿至成片上线历时53天，探索地市级广电团队高质感历史影像生产新路径。</p>
       </article>
-      <article class="craft-card">
-        <div class="craft-idx">03 · HUMAN-IN-THE-LOOP</div>
+      <article class="credit-pillar">
         <h3>人机协同与逐帧精修</h3>
-        <p>
-          单角色定妆平均生成172次，单集累计文生图逾1.3万幅，图生视频可用率约3.8%（每1秒可用画面约消耗13小时算力）；权杖青铜氧化质感筛废1749幅，玄鸟羽毛渐变采用人工逐帧绘制。片头青铜门兽面纹参照安阳殷墟博物馆商后母戊鼎（复制品）纹样攻关72小时，通过每帧手动微调0.3毫米纹理偏移完成合成，对应工程文件达37GB。
-        </p>
+        <p>单角色定妆平均生成172次，单集累计文生图逾1.3万幅，图生视频可用率约3.8%（每1秒可用画面约消耗13小时算力）；权杖青铜氧化质感筛废1749幅，玄鸟羽毛渐变采用人工逐帧绘制。片头青铜门兽面纹参照安阳殷墟博物馆商后母戊鼎（复制品）纹样攻关72小时，通过每帧手动微调0.3毫米纹理偏移完成合成，对应工程文件达37GB。</p>
       </article>
     </div>
   </section>
 
-  <!-- Awards -->
-  <section class="section" id="awards" aria-labelledby="awards-heading">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">HONORS · 权威获奖与荣誉档案</div>
-        <h2 id="awards-heading">公开公示奖项与广电深耕荣誉</h2>
-      </div>
-      <span class="section-note">表一、表二全部具备公网政务或官媒公示直链；另附证书归档荣誉摘要</span>
+  <!-- End-Credits Archive: Honors, Legacy, Press, 24 Citations -->
+  <section class="dark-section" id="awards" aria-labelledby="awards-heading">
+    <div class="dark-section-head">
+      <h2 id="awards-heading">荣誉、片尾职员档案与权威信源</h2>
+      <span class="dark-section-note">政务与官媒公示核验 · 全部 24 条原链可展开直达</span>
     </div>
 
-    <div class="awards-group">
-      <h3>个人实名署名获奖（公网政务 / 学会公示）</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>时间</th>
-              <th>奖项名称</th>
-              <th>获奖作品</th>
-              <th>等次</th>
-              <th>署名与评选机构说明</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="时间">2026年9月</td>
-              <td data-label="奖项"><strong>2026年度河南省电视节目技术质量奖（片头类）</strong></td>
-              <td data-label="作品">《殷商纪源之天乙成汤》</td>
-              <td data-label="等次"><span class="award-tag">二等奖</span></td>
-              <td data-label="说明">主创作品获评二等奖；河南省电子学会广播电视专业委员会评定（全省共评一等奖22个、二等奖44个、三等奖72个）。</td>
-            </tr>
-            <tr>
-              <td data-label="时间">2026年11月（12月公布）</td>
-              <td data-label="奖项"><strong>2026年“豫品出圈·视听赋能”短视频创作大赛</strong>（创意带货推广赛道）</td>
-              <td data-label="作品">《腐乳扣肉／归德大有丰酱园》</td>
-              <td data-label="等次"><span class="award-tag">二等奖</span></td>
-              <td data-label="说明">联合主创作品获评二等奖；河南省广播电视局主办（全省共评一等奖9件、二等奖15件、三等奖22件）。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <table class="dark-table">
+      <thead>
+        <tr>
+          <th style="width:140px;">时间</th>
+          <th>奖项与获奖作品</th>
+          <th style="width:150px;">等次</th>
+          <th>评选机构与核验说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026年9月</td>
+          <td><strong>2026年度河南省电视节目技术质量奖（片头类）</strong><br>《殷商纪源之天乙成汤》</td>
+          <td class="dark-award-rank">二等奖</td>
+          <td>主创作品获评二等奖；河南省电子学会广播电视专业委员会评定（全省共评一等奖22个、二等奖44个、三等奖72个）。</td>
+        </tr>
+        <tr>
+          <td>2026年11月</td>
+          <td><strong>2026年“豫品出圈·视听赋能”短视频创作大赛（创意带货推广赛道）</strong><br>《腐乳扣肉／归德大有丰酱园》</td>
+          <td class="dark-award-rank">二等奖</td>
+          <td>联合主创作品获评二等奖；河南省广播电视局主办（12月公布，全省共评一等奖9件、二等奖15件、三等奖22件）。</td>
+        </tr>
+        <tr>
+          <td>2025年10月</td>
+          <td><strong>2025广播电视融媒体营销创新典型案例</strong><br>《殷商纪源》</td>
+          <td class="dark-award-rank">入选典型案例</td>
+          <td>商丘广播电视台报送入选（戚晨曦任导演、技术总监）；中国广告协会指导评选，全国600余家单位提报近3000件。</td>
+        </tr>
+        <tr>
+          <td>2026年11月</td>
+          <td><strong>第四届“人文社科之光”社科普及短视频全国大赛</strong><br>《殷商纪源》特别版《玄鸟生商》</td>
+          <td class="dark-award-rank">全国三等奖</td>
+          <td>署名中共商丘市委宣传部、商丘广播电视台（戚晨曦任导演、技术总监）；全国2935部参赛、80部获奖，河南省仅3部入选。</td>
+        </tr>
+        <tr>
+          <td>2018—2025</td>
+          <td><strong>新华社荣誉及省市广电新闻与专题奖项</strong><br>《白衣执甲 携手战疫》《探寻千年古城文脉》、永城王庄遗址考古报道等</td>
+          <td class="dark-award-rank">国家级 / 省市一至三等奖</td>
+          <td>含新华社新闻信息中心“最佳内容奖”、河南省地市台新闻一等奖及三等奖、河南省社教专题三等奖、商丘广播电视一等奖等（均具纸质获奖证书存档核验）。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="dark-drawer-stack" id="t2-broadcast" style="margin-top: clamp(44px, 5.5vw, 68px);">
+      <details class="dark-drawer">
+        <summary>
+          <span class="dd-head-title">广电深耕、在制重点立项与 2018—2025 纪实脉络</span>
+          <span class="dd-head-right"><span>央视网播发 · 《庄子之思》立项 · 十余年广电脉络</span><span class="dd-plus" aria-hidden="true">+</span></span>
+        </summary>
+        <div class="dark-drawer-body">
+          <div class="dark-two-col">
+            <div class="dark-col-group">
+              <h3>重点专题与在制立项</h3>
+              <ul class="dark-plain-list">
+                <li>
+                  <div class="dark-plain-head"><strong>《殷商之源·立春之城》</strong><span>2026-02-04 · 2分43秒</span></div>
+                  <p>《殷商纪源》系列节气文化AI短片（4K 30fps），由商丘广播电视台殷商文化创意传播中心制作，已登陆央视网播发。</p>
+                  <div class="dark-plain-links"><a href="https://local.cctv.com/2026/02/04/VIDEeHcfYyWc9KnqaYAHQGQN260204.shtml" target="_blank" rel="noopener">央视网正片直链 ↗</a></div>
+                </li>
+                <li>
+                  <div class="dark-plain-head"><strong>《腐乳扣肉／归德大有丰酱园》</strong><span>2026-11 / 12 · 省广电局二等奖</span></div>
+                  <p>地方非遗饮食与老字号文化短视频，由商丘广播电视台报送；联合主创作品获2026年河南省广播电视局“豫品出圈·视听赋能”短视频创作大赛（创意带货推广赛道）二等奖。</p>
+                  <div class="dark-plain-links">
+                    <a href="https://gd.henan.gov.cn/2026/11-27/3452740.html" target="_blank" rel="noopener">省广电局公示 ↗</a>
+                    <a href="https://gd.henan.gov.cn/2026/12-25/3463007.html" target="_blank" rel="noopener">正式公布报道 ↗</a>
+                  </div>
+                </li>
+                <li>
+                  <div class="dark-plain-head"><strong>《庄子之思》（10集竖屏）</strong><span>2026-12 市级重点立项 · 在制</span></div>
+                  <p>10集竖屏AIGC哲学微短剧，任总导演与项目主创。2026年12月获中共商丘市委宣传部（商宣通〔2026〕12号）市级重点文化项目正式立项，目前处于筹制阶段（尚未上线）。</p>
+                </li>
+              </ul>
+            </div>
+            <div class="dark-col-group">
+              <h3>2018—2025 广电纪实与获奖脉络</h3>
+              <ul class="dark-plain-list">
+                <li><div class="dark-plain-head"><strong>中央广播电视总台纪录片《大运河之歌》</strong><span>2022—2023</span></div><p>承担央视大型人文历史纪录片《大运河之歌》商丘相关航拍任务。</p></li>
+                <li><div class="dark-plain-head"><strong>永城王庄遗址考古报道系列</strong><span>2024—2025</span></div><p>《水城王庄发掘入选2023年度全国十大考古新发现》《永城王庄发掘距今约5000年大墓》均获商丘广播电视一等奖；同期参与央视《商丘春晚推广片》/《非遗中国年》、苏皖鲁豫四省十市大会主题MV《十城同章向未来》及跨省城市招商宣传片制作。</p></li>
+                <li><div class="dark-plain-head"><strong>《看视频 兴文化》19集 &amp; 《探寻千年古城文脉》</strong><span>2023</span></div><p>执导拍摄19集全域历史地标文旅短片（涵盖商丘古城、应天书院、孔子还乡祠、庄子文化旅游景区、伊尹祠等）；社教专题片《探寻千年古城文脉》获河南省社教专题三等奖；另创作非遗短片《鱼灯——跳不过龙门的非遗》。</p></li>
+                <li><div class="dark-plain-head"><strong>新华社“最佳内容奖”与学习强国推荐</strong><span>2021—2025</span></div><p>获新华社新闻信息中心颁发“最佳内容奖”，多件融媒作品获“学习强国”学习平台重点推荐。</p></li>
+                <li><div class="dark-plain-head"><strong>省级新闻奖与地市广电深耕</strong><span>2018—2021</span></div><p>《白衣执甲 携手战疫》获河南省地市台新闻一等奖（2020）；《致敬高温下的劳动者》（2018）、《河南商丘：虞城赶制医用原材料》（2021）均获河南省地市台新闻三等奖；《对科普的推广永不落幕》《致你我所爱的这座城市》《关爱你我他 温暖千万家》及广播剧《小雅车》等获多项市级广电与新闻一等奖。</p></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dark-drawer" id="t3-studio">
+        <summary>
+          <span class="dd-head-title">2026年底新作与「传习集Seven7cx」独立实验专区</span>
+          <span class="dd-head-right"><span>城市公益新作 4 部 · 独立实验 4 组</span><span class="dd-plus" aria-hidden="true">+</span></span>
+        </summary>
+        <div class="dark-drawer-body">
+          <div class="dark-two-col">
+            <div class="dark-col-group">
+              <h3>2026年底城市与公益新作</h3>
+              <ul class="dark-plain-list">
+                <li><div class="dark-plain-head"><strong>《一城方圆》</strong><span>2026-12 · 调色终混版已出 / 待播发</span></div><p>商丘城市形象宣传片，采用全流程AI与实拍融合创作，担任导演与创意后期统筹。</p></li>
+                <li><div class="dark-plain-head"><strong>《中原过来人》</strong><span>2026-12 · 定制交付中</span></div><p>中原银行定制城市人文说唱MV，延续城市文化音乐影像风格，担任导演与创意制作。</p></li>
+                <li><div class="dark-plain-head"><strong>《一只钟里的商丘》</strong><span>2026-12 · 终版成片已出 / 待上线</span></div><p>商丘城市人文短片，以时间刻度切入古城记忆，担任导演与制作。</p></li>
+                <li><div class="dark-plain-head"><strong>《阳光成长》（2集）</strong><span>2026-11 · 成片齐备 / 片尾实名署名</span></div><p>AI未成年人心理健康主题公益系列短片（中共商丘市委宣传部指导、市精神文明办主办，两集合计约12分钟），担任制作主创。</p></li>
+              </ul>
+            </div>
+            <div class="dark-col-group">
+              <h3>「传习集Seven7cx」独立AI实验</h3>
+              <ul class="dark-plain-list">
+                <li><div class="dark-plain-head"><strong>《无法清空的回收站 / 玻璃板下的老书桌》</strong><span>2026-12 · 独立交互叙事成片</span></div><p>复古桌面交互叙事短片，已完成2K横竖屏多版本成片，探索怀旧界面语言与情绪叙事的融合。</p></li>
+                <li><div class="dark-plain-head"><strong>《谁给石狮子捂捂耳朵》</strong><span>2026-12 · 2K精修定版 / 独立实验</span></div><p>45秒国风奇幻AI短片，以民俗意象与微叙事节奏测试高质感风格化影像生成。</p></li>
+                <li><div class="dark-plain-head"><strong>《借光》东方美学系列 &amp; 《钟馗除晦》</strong><span>2026-12 · 东方美学与民俗实验</span></div><p>包含《借光》《借春》《百鸟朝凤》《绣凤》等45秒东方美学AI动画短片，以及元旦民俗短片《钟馗除晦》与神话视觉试片《精卫海底花城》《衣脉》。</p></li>
+                <li><div class="dark-plain-head"><strong>《当铺三更不收活物》（迟一帧厂牌）</strong><span>2026-12 · 在制原创IP / EP01试片</span></div><p>原创志怪悬疑AI短剧实验项目，已完成EP01连看样片，探索中式悬疑连续剧化工作流；网页端互动实验另见 <a href="/play/index.html" style="color:var(--gold);text-decoration:underline;">互动游乐场 ↗</a>。</p></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dark-drawer" id="timeline">
+        <summary>
+          <span class="dd-head-title">AIGC 创作与传播里程碑（2025—2026）</span>
+          <span class="dd-head-right"><span>5 个关键公开节点</span><span class="dd-plus" aria-hidden="true">+</span></span>
+        </summary>
+        <div class="dark-drawer-body">
+          <ol class="reel-list">
+            <li><div class="reel-code">2025年5—7月</div><div class="reel-main"><p>执导《殷商纪源》首集《玄鸟生商》上线首日点击破百万；第二集《阏伯观星》登陆央视网并获新华社、央视频等央媒推送，首日播放破千万，获央视频译制外文版本面向海外推介。</p></div><div class="reel-links"></div></li>
+            <li><div class="reel-code">2025年8—10月</div><div class="reel-main"><p>《中国新闻出版广电报》连续刊发整篇人物专访与双周评论；第三集《相土烈烈》、第四集《王亥肇商》相继登陆央视网与“学习强国”；10月《殷商纪源》入选“2025广播电视融媒体营销创新典型案例”。</p></div><div class="reel-links"></div></li>
+            <li><div class="reel-code">2026年1—6月</div><div class="reel-main"><p>商丘日报综述披露前四集热度超3.2亿、综合影响力超10亿；2月《殷商之源·立春之城》登陆央视网；3月《元圣伊尹》登陆“学习强国”；5月获《河南日报》“中原美学”评述；6月第六集《天乙成汤》上线央视网，市台发布导演专题专访。</p></div><div class="reel-links"></div></li>
+            <li><div class="reel-code">2026年9—10月</div><div class="reel-main"><p>9月16日第7集《微子封宋》全网上线（访问量1000万），《殷商纪源》7集完整收官，同期《天乙成汤》获省电视节目技术质量奖（片头类）二等奖；9月28日至10月4日国风3D AI漫剧《跟着孔子游河南之漫说孔子》（6集）上线，创作手记获河南省文物局官网转载；10月31日AI城市文化说唱MV《商丘过来人》上线，全网访问量达1600万。</p></div><div class="reel-links"></div></li>
+            <li><div class="reel-code">2026年11—12月</div><div class="reel-main"><p>《玄鸟生商》特别版获第四届“人文社科之光”全国大赛三等奖；《腐乳扣肉／归德大有丰酱园》获省广电局大赛二等奖；中文核心期刊《新闻爱好者》刊发专题学术个案论文；12月10集竖屏AIGC哲学微短剧《庄子之思》获市级重点立项，同期完成《一城方圆》及「传习集Seven7cx」多部独立AI实验短片。</p></div><div class="reel-links"></div></li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="dark-drawer" id="press">
+        <summary>
+          <span class="dd-head-title">央省媒评论、政务转载与学术个案研究</span>
+          <span class="dd-head-right"><span>6 篇行业评价与期刊原文</span><span class="dd-plus" aria-hidden="true">+</span></span>
+        </summary>
+        <div class="dark-drawer-body">
+          <div class="dark-two-col">
+            <ul class="dark-plain-list">
+              <li>
+                <div class="dark-plain-head"><strong>《中国新闻出版广电报》整篇专访 &amp; 双周评论</strong><span>2025-08-13 / 08-21</span></div>
+                <p>“53天的制作周期挑战了传统影视工业流程，37G特效文件承载着对历史细节的极致尊重”。国家新闻出版署主管行业央报以A3版整篇专访详述戚晨曦团队的AIGC工业化流程，一周后再刊双周评论《〈殷商纪源〉刷屏：科技与人文的世纪击掌》，评价其为“对文化传承范式的创新性重构”。</p>
+                <div class="dark-plain-links"><a href="https://epaper.chinaxwcb.com/epaper/2025-08/21/content_99864389.html" target="_blank" rel="noopener">阅读《中国新闻出版广电报》原文 ↗</a></div>
+              </li>
+              <li>
+                <div class="dark-plain-head"><strong>中文核心期刊《新闻爱好者》2026年第10期</strong><span>2026-11-24</span></div>
+                <p>《AIGC介入下微短剧的叙事重构、生成机理与治理进路》以《殷商纪源》为核心实证样本，引入技术的社会建构理论（SCOT）与行动者网络理论（ANT），剖析其以考古文献约束算法、构建“生成—校准”机制化解AIGC“历史幻觉”的实践路径。</p>
+                <div class="dark-plain-links"><a href="https://www.xwahz.com/index.php?s=magazine&c=show&id=4009" target="_blank" rel="noopener">查看期刊官网论文页 ↗</a></div>
+              </li>
+              <li>
+                <div class="dark-plain-head"><strong>河南省文物局官网（省级政务转载）</strong><span>2026-10-09</span></div>
+                <p>河南省文物局官方网站全文转载戚晨曦个人公众号围绕国风3D AI漫剧《跟着孔子游河南之漫说孔子》撰写的幕后创作手记，成为省级文博政务平台认可AIGC历史轻量化表达的权威公开记录。</p>
+                <div class="dark-plain-links"><a href="https://wwj.henan.gov.cn/2026/10-09/3435314.html" target="_blank" rel="noopener">查看河南省文物局官网原文 ↗</a></div>
+              </li>
+            </ul>
+            <ul class="dark-plain-list">
+              <li>
+                <div class="dark-plain-head"><strong>商丘网络电视台专题评述</strong><span>2026-11</span></div>
+                <p>《〈商丘过来人〉缘何出圈》围绕AI全流程城市文化说唱MV《商丘过来人》上线后斩获1600万综合访问量与同城热搜第2名的传播现象，拆解其以本土语境与AI音乐视听结合实现破圈的路径。</p>
+                <div class="dark-plain-links"><a href="https://sqtvstation.cn/archives/6426" target="_blank" rel="noopener">阅读专题评述原文 ↗</a></div>
+              </li>
+              <li>
+                <div class="dark-plain-head"><strong>《河南日报》人文周刊·文艺评论</strong><span>2026-05-06</span></div>
+                <p>《新大众文艺与河南微短剧发展实践》将《殷商纪源》之《玄鸟生商》列为“中原美学”代表案例，指出该片精准复原殷商时期的服饰纹理与祭祀礼器，让观众直观感受殷商文明的历史痕迹。</p>
+                <div class="dark-plain-links"><a href="https://newpaper.dahe.cn/hnrb/h5/html5/2026-05/06/content_15_1791488.htm" target="_blank" rel="noopener">阅读《河南日报》数字报原文 ↗</a></div>
+              </li>
+              <li>
+                <div class="dark-plain-head"><strong>商丘网络电视台专题视频专访</strong><span>2026-06-25</span></div>
+                <p>《专访〈殷商纪源·天乙成汤〉导演戚晨曦：还原商汤盛世背后的坚持与初心》，伴随第六集《天乙成汤》上线并登陆央视网与“学习强国”，系统回顾还原三千六百年前商汤建商历程的创作坚持与文化初心。</p>
+                <div class="dark-plain-links"><a href="https://sqtvstation.cn/archives/2515" target="_blank" rel="noopener">观看商丘网络电视台专访 ↗</a></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="dark-drawer" id="references">
+        <summary>
+          <span class="dd-head-title">权威公开参考资料索引（24 条央媒、党报与政务公示直链）</span>
+          <span class="dd-head-right"><span>HTTP 200 全量核验</span><span class="dd-plus" aria-hidden="true">+</span></span>
+        </summary>
+        <div class="dark-drawer-body">
+          <ol class="dark-ref-list">
+            <li><span class="dark-ref-idx">01</span><div><a href="https://sqtvstation.cn/yinshang-jiyuan" target="_blank" rel="noopener">AI微短剧《殷商纪源》官方专题页（实名标注导演戚晨曦（大七Seven7cx））</a><span class="dark-ref-pub">商丘网络电视台 · 2026-07-01</span></div></li>
+            <li><span class="dark-ref-idx">02</span><div><a href="https://news.qq.com/rain/a/20260917V00HUO00" target="_blank" rel="noopener">《殷商纪源》第7集《微子封宋》正片视频播发页（商亡之后殷商文明如何延续？）</a><span class="dark-ref-pub">腾讯新闻 · 2026-09-17</span></div></li>
+            <li><span class="dark-ref-idx">03</span><div><a href="https://www.sina.cn/news/detail/5343856519288232.html" target="_blank" rel="noopener">商亡后殷商文明如何延续？《微子封宋》续写三千年文脉（上线播发页）</a><span class="dark-ref-pub">新浪新闻 / 商丘广电微博同步 · 2026-09-16</span></div></li>
+            <li><span class="dark-ref-idx">04</span><div><a href="https://wwj.henan.gov.cn/2026/10-09/3435314.html" target="_blank" rel="noopener">《跟着孔子游河南之漫说孔子》导演创作手记转载</a><span class="dark-ref-pub">河南省文物局官网 · 2026-10-09</span></div></li>
+            <li><span class="dark-ref-idx">05</span><div><a href="https://sqtvstation.cn/archives/4728" target="_blank" rel="noopener">国风3D AI漫剧《跟着孔子游河南之漫说孔子》鲁国篇收官报道</a><span class="dark-ref-pub">商丘网络电视台 · 2026-10</span></div></li>
+            <li><span class="dark-ref-idx">06</span><div><a href="https://sqtvstation.cn/archives/5269" target="_blank" rel="noopener">AI全流程城市文化说唱MV《商丘过来人》上线报道</a><span class="dark-ref-pub">商丘网络电视台 · 2026-10-31</span></div></li>
+            <li><span class="dark-ref-idx">07</span><div><a href="https://sqtvstation.cn/archives/6426" target="_blank" rel="noopener">专题评述：《〈商丘过来人〉缘何出圈》</a><span class="dark-ref-pub">商丘网络电视台 · 2026-11</span></div></li>
+            <li><span class="dark-ref-idx">08</span><div><a href="https://news.qq.com/rain/a/20261031V09HUM00" target="_blank" rel="noopener">《商丘过来人》正片上线视频报道页</a><span class="dark-ref-pub">腾讯新闻 · 2026-10-31</span></div></li>
+            <li><span class="dark-ref-idx">09</span><div><a href="https://local.cctv.com/2026/02/04/VIDEeHcfYyWc9KnqaYAHQGQN260204.shtml" target="_blank" rel="noopener">《殷商纪源》节气短片《殷商之源·立春之城》正片播发页</a><span class="dark-ref-pub">央视网 · 2026-02-04</span></div></li>
+            <li><span class="dark-ref-idx">10</span><div><a href="https://epaper.chinaxwcb.com/epaper/2025-08/13/content_99863937.html" target="_blank" rel="noopener">AI全流程系列微短剧《殷商纪源》刷屏全网——AI复刻“观星之旅”，殷商智慧有了“网感”</a><span class="dark-ref-pub">中国新闻出版广电报 · 2025-08-13</span></div></li>
+            <li><span class="dark-ref-idx">11</span><div><a href="https://epaper.chinaxwcb.com/epaper/2025-08/21/content_99864389.html" target="_blank" rel="noopener">《殷商纪源》刷屏：科技与人文的世纪击掌（双周评论）</a><span class="dark-ref-pub">中国新闻出版广电报 · 2025-08-21</span></div></li>
+            <li><span class="dark-ref-idx">12</span><div><a href="https://sqtvstation.cn/archives/2515" target="_blank" rel="noopener">专访《殷商纪源·天乙成汤》导演戚晨曦：还原商汤盛世背后的坚持与初心</a><span class="dark-ref-pub">商丘网络电视台 · 2026-06-25</span></div></li>
+            <li><span class="dark-ref-idx">13</span><div><a href="https://local.cctv.com/2025/07/24/VIDEHMge69mGKMnXJXzW8vlj250724.shtml" target="_blank" rel="noopener">首部AI全流程微短剧《殷商纪源》之《阏伯观星》正片上线</a><span class="dark-ref-pub">央视网 · 2025-07-24</span></div></li>
+            <li><span class="dark-ref-idx">14</span><div><a href="https://local.cctv.com/2026/06/24/VIDEjzLgvGp6Nj2wQBIGajtQ260624.shtml" target="_blank" rel="noopener">首部全AI殷商起源微短剧《殷商纪源·天乙成汤》全网上线</a><span class="dark-ref-pub">央视网 · 2026-06-24</span></div></li>
+            <li><span class="dark-ref-idx">15</span><div><a href="http://www.ha.chinanews.com.cn/news/hnjk/2025/0524/60565.shtml" target="_blank" rel="noopener">AI赋能！《玄鸟生商》微短剧让殷商文化“潮”起来</a><span class="dark-ref-pub">中新网河南新闻 · 2025-05-24</span></div></li>
+            <li><span class="dark-ref-idx">16</span><div><a href="http://m.cyol.com/gb/articles/2025-07/26/content_Pbe5VXux0d.html" target="_blank" rel="noopener">首部AI全流程微短剧《殷商纪源》之《阏伯观星》上线</a><span class="dark-ref-pub">中国青年报客户端 · 2025-07-26</span></div></li>
+            <li><span class="dark-ref-idx">17</span><div><a href="https://sqrb.com.cn/content/2026-01/29/content_268343.html" target="_blank" rel="noopener">殷商之源起宏图 守正创新谱华章——二〇二五年商丘宣传思想文化工作综述</a><span class="dark-ref-pub">商丘日报 / 商丘网 · 2026-01-29</span></div></li>
+            <li><span class="dark-ref-idx">18</span><div><a href="https://newpaper.dahe.cn/hnrb/h5/html5/2026-05/06/content_15_1791488.htm" target="_blank" rel="noopener">新大众文艺与河南微短剧发展实践</a><span class="dark-ref-pub">河南日报 · 2026-05-06</span></div></li>
+            <li><span class="dark-ref-idx">19</span><div><a href="https://www.xwahz.com/index.php?s=magazine&c=show&id=4009" target="_blank" rel="noopener">AIGC介入下微短剧的叙事重构、生成机理与治理进路</a><span class="dark-ref-pub">《新闻爱好者》期刊官网 · 2026年第10期</span></div></li>
+            <li><span class="dark-ref-idx">20</span><div><a href="http://www.henanie.org.cn/article/look?id=311" target="_blank" rel="noopener">2026年度河南省广播电视节目技术质量奖及科技创新奖评选结果公示</a><span class="dark-ref-pub">河南省电子学会 · 2026-09-03</span></div></li>
+            <li><span class="dark-ref-idx">21</span><div><a href="http://hnskl.org/news/20261125/24448.html" target="_blank" rel="noopener">喜报！河南3部作品斩获全国社科普及短视频大奖</a><span class="dark-ref-pub">河南省社会科学界联合会 · 2026-11-25</span></div></li>
+            <li><span class="dark-ref-idx">22</span><div><a href="https://gd.henan.gov.cn/2026/11-27/3452740.html" target="_blank" rel="noopener">“豫品出圈·视听赋能”短视频创作大赛评审结果公示</a><span class="dark-ref-pub">河南省广播电视局 · 2026-11-27</span></div></li>
+            <li><span class="dark-ref-idx">23</span><div><a href="https://gd.henan.gov.cn/2026/12-25/3463007.html" target="_blank" rel="noopener">视听赋能聚合力 豫品出圈惠民生——2026年双节产销对接活动报道</a><span class="dark-ref-pub">河南省广播电视局 · 2026-12-25</span></div></li>
+            <li><span class="dark-ref-idx">24</span><div><a href="http://xiangyang.cjyun.org/p/643461.html" target="_blank" rel="noopener">2025广播电视融媒体营销创新典型案例颁奖与评选规模报道</a><span class="dark-ref-pub">汉水襄阳（长江云） · 2025-10-25</span></div></li>
+          </ol>
+        </div>
+      </details>
     </div>
-
-    <div class="awards-group">
-      <h3>执导代表作集体荣誉与广电深耕奖项</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>时间</th>
-              <th>奖项名称</th>
-              <th>获奖作品</th>
-              <th>等次</th>
-              <th>评选机构与核验说明</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="时间">2025年10月</td>
-              <td data-label="奖项"><strong>2025广播电视融媒体营销创新典型案例</strong></td>
-              <td data-label="作品">《殷商纪源》</td>
-              <td data-label="等次"><span class="award-tag">入选典型案例</span></td>
-              <td data-label="说明">商丘广播电视台报送入选（戚晨曦任导演、技术总监）；中国广告协会指导评选，全国600余家单位提报近3000件。</td>
-            </tr>
-            <tr>
-              <td data-label="时间">2026年11月</td>
-              <td data-label="奖项"><strong>第四届“人文社科之光”社科普及短视频全国大赛</strong></td>
-              <td data-label="作品">《殷商纪源》特别版《玄鸟生商》</td>
-              <td data-label="等次"><span class="award-tag">全国三等奖</span></td>
-              <td data-label="说明">署名中共商丘市委宣传部、商丘广播电视台（戚晨曦任导演、技术总监）；全国2935部参赛、80部获奖，河南省仅3部入选。</td>
-            </tr>
-            <tr>
-              <td data-label="时间">2018—2025</td>
-              <td data-label="奖项"><strong>新华社荣誉及省市广电新闻与专题奖项</strong></td>
-              <td data-label="作品">《白衣执甲 携手战疫》《探寻千年古城文脉》、永城王庄遗址考古报道等</td>
-              <td data-label="等次"><span class="award-tag">国家级 / 省市一至三等奖</span></td>
-              <td data-label="说明">含新华社新闻信息中心“最佳内容奖”、河南省地市台新闻一等奖及三等奖、河南省社教专题三等奖、商丘广播电视一等奖等（均具纸质获奖证书存档核验）。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Press & Academic -->
-  <section class="section" id="press" aria-labelledby="press-heading">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">MEDIA &amp; ACADEMIA · 央省媒、政务与学术关注</div>
-        <h2 id="press-heading">行业评价、政务转载与学术个案研究</h2>
-      </div>
-    </div>
-    <div class="press-grid">
-      <article class="press-card">
-        <div class="press-meta">
-          <span class="press-source">《中国新闻出版广电报》整篇专访 &amp; 双周评论</span>
-          <span class="press-date">2025-08-13 / 08-21</span>
-        </div>
-        <h3>“53天的制作周期挑战了传统影视工业流程，37G特效文件承载着对历史细节的极致尊重”</h3>
-        <p>
-          国家新闻出版署主管行业央报以A3版整篇专访详述戚晨曦团队的AIGC工业化流程，一周后再刊双周评论《〈殷商纪源〉刷屏：科技与人文的世纪击掌》，评价其为“对文化传承范式的创新性重构”。
-        </p>
-        <a href="https://epaper.chinaxwcb.com/epaper/2025-08/21/content_99864389.html" target="_blank" rel="noopener">阅读《中国新闻出版广电报》原文 ↗</a>
-      </article>
-
-      <article class="press-card">
-        <div class="press-meta">
-          <span class="press-source">中文核心期刊《新闻爱好者》2026年第10期</span>
-          <span class="press-date">2026-11-24</span>
-        </div>
-        <h3>《AIGC介入下微短剧的叙事重构、生成机理与治理进路》</h3>
-        <p>
-          该刊专题学术论文以《殷商纪源》为核心实证样本，引入技术的社会建构理论（SCOT）与行动者网络理论（ANT），剖析其以考古文献约束算法、构建“生成—校准”机制化解AIGC“历史幻觉”的实践路径。
-        </p>
-        <a href="https://www.xwahz.com/index.php?s=magazine&c=show&id=4009" target="_blank" rel="noopener">查看期刊官网论文页 ↗</a>
-      </article>
-
-      <article class="press-card">
-        <div class="press-meta">
-          <span class="press-source">河南省文物局官网（省级政务转载）</span>
-          <span class="press-date">2026-10-09</span>
-        </div>
-        <h3>转载《跟着孔子游河南之漫说孔子》导演创作手记</h3>
-        <p>
-          河南省文物局官方网站全文转载戚晨曦个人公众号围绕国风3D AI漫剧《跟着孔子游河南之漫说孔子》撰写的幕后创作手记，成为省级文博政务平台认可AIGC历史轻量化表达的权威公开记录。
-        </p>
-        <a href="https://wwj.henan.gov.cn/2026/10-09/3435314.html" target="_blank" rel="noopener">查看河南省文物局官网原文 ↗</a>
-      </article>
-
-      <article class="press-card">
-        <div class="press-meta">
-          <span class="press-source">商丘网络电视台专题评述</span>
-          <span class="press-date">2026-11</span>
-        </div>
-        <h3>《〈商丘过来人〉缘何出圈》</h3>
-        <p>
-          围绕AI全流程城市文化说唱MV《商丘过来人》上线后斩获1600万综合访问量与同城热搜第2名的传播现象，商丘网络电视台刊发专题评述，拆解其以本土语境与AI音乐视听结合实现破圈的路径。
-        </p>
-        <a href="https://sqtvstation.cn/archives/6426" target="_blank" rel="noopener">阅读专题评述原文 ↗</a>
-      </article>
-
-      <article class="press-card">
-        <div class="press-meta">
-          <span class="press-source">《河南日报》人文周刊·文艺评论</span>
-          <span class="press-date">2026-05-06</span>
-        </div>
-        <h3>《新大众文艺与河南微短剧发展实践》</h3>
-        <p>
-          省级党报人文周刊专题文艺评论将《殷商纪源》之《玄鸟生商》列为“中原美学”代表案例，指出该片精准复原殷商时期的服饰纹理与祭祀礼器，让观众直观感受殷商文明的历史痕迹。
-        </p>
-        <a href="https://newpaper.dahe.cn/hnrb/h5/html5/2026-05/06/content_15_1791488.htm" target="_blank" rel="noopener">阅读《河南日报》数字报原文 ↗</a>
-      </article>
-
-      <article class="press-card">
-        <div class="press-meta">
-          <span class="press-source">商丘网络电视台专题视频专访</span>
-          <span class="press-date">2026-06-25</span>
-        </div>
-        <h3>《专访〈殷商纪源·天乙成汤〉导演戚晨曦：还原商汤盛世背后的坚持与初心》</h3>
-        <p>
-          伴随第六集《天乙成汤》上线并登陆央视网与“学习强国”，商丘网络电视台推出导演戚晨曦个人专题视频专访，系统回顾还原三千六百年前商汤建商历程的创作坚持与文化初心。
-        </p>
-        <a href="https://sqtvstation.cn/archives/2515" target="_blank" rel="noopener">观看商丘网络电视台专访 ↗</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- References -->
-  <section class="section" id="references" aria-labelledby="references-heading">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">VERIFIED SOURCES · 权威公开参考资料索引</div>
-        <h2 id="references-heading">央媒、党报、政务公示与核心期刊直链（24条）</h2>
-      </div>
-      <span class="section-note">全部原始公开页面于 2026-12-29 实测 HTTP 200 可直达</span>
-    </div>
-    <ol class="ref-list">
-      <li><span class="ref-idx">[01]</span><div class="ref-item"><a href="https://sqtvstation.cn/yinshang-jiyuan" target="_blank" rel="noopener">AI微短剧《殷商纪源》官方专题页（实名标注导演戚晨曦（大七Seven7cx））</a><span class="ref-pub">商丘网络电视台 · 2026-07-01</span></div></li>
-      <li><span class="ref-idx">[02]</span><div class="ref-item"><a href="https://news.qq.com/rain/a/20260917V00HUO00" target="_blank" rel="noopener">《殷商纪源》第7集《微子封宋》正片视频播发页（商亡之后殷商文明如何延续？）</a><span class="ref-pub">腾讯新闻 · 2026-09-17</span></div></li>
-      <li><span class="ref-idx">[03]</span><div class="ref-item"><a href="https://www.sina.cn/news/detail/5343856519288232.html" target="_blank" rel="noopener">商亡后殷商文明如何延续？《微子封宋》续写三千年文脉（上线播发页）</a><span class="ref-pub">新浪新闻 / 商丘广电微博同步 · 2026-09-16</span></div></li>
-      <li><span class="ref-idx">[04]</span><div class="ref-item"><a href="https://wwj.henan.gov.cn/2026/10-09/3435314.html" target="_blank" rel="noopener">《跟着孔子游河南之漫说孔子》导演创作手记转载</a><span class="ref-pub">河南省文物局官网 · 2026-10-09</span></div></li>
-      <li><span class="ref-idx">[05]</span><div class="ref-item"><a href="https://sqtvstation.cn/archives/4728" target="_blank" rel="noopener">国风3D AI漫剧《跟着孔子游河南之漫说孔子》鲁国篇收官报道</a><span class="ref-pub">商丘网络电视台 · 2026-10</span></div></li>
-      <li><span class="ref-idx">[06]</span><div class="ref-item"><a href="https://sqtvstation.cn/archives/5269" target="_blank" rel="noopener">AI全流程城市文化说唱MV《商丘过来人》上线报道</a><span class="ref-pub">商丘网络电视台 · 2026-10-31</span></div></li>
-      <li><span class="ref-idx">[07]</span><div class="ref-item"><a href="https://sqtvstation.cn/archives/6426" target="_blank" rel="noopener">专题评述：《〈商丘过来人〉缘何出圈》</a><span class="ref-pub">商丘网络电视台 · 2026-11</span></div></li>
-      <li><span class="ref-idx">[08]</span><div class="ref-item"><a href="https://news.qq.com/rain/a/20261031V09HUM00" target="_blank" rel="noopener">《商丘过来人》正片上线视频报道页</a><span class="ref-pub">腾讯新闻 · 2026-10-31</span></div></li>
-      <li><span class="ref-idx">[09]</span><div class="ref-item"><a href="https://local.cctv.com/2026/02/04/VIDEeHcfYyWc9KnqaYAHQGQN260204.shtml" target="_blank" rel="noopener">《殷商纪源》节气短片《殷商之源·立春之城》正片播发页</a><span class="ref-pub">央视网 · 2026-02-04</span></div></li>
-      <li><span class="ref-idx">[10]</span><div class="ref-item"><a href="https://epaper.chinaxwcb.com/epaper/2025-08/13/content_99863937.html" target="_blank" rel="noopener">AI全流程系列微短剧《殷商纪源》刷屏全网——AI复刻“观星之旅”，殷商智慧有了“网感”</a><span class="ref-pub">中国新闻出版广电报 · 2025-08-13</span></div></li>
-      <li><span class="ref-idx">[11]</span><div class="ref-item"><a href="https://epaper.chinaxwcb.com/epaper/2025-08/21/content_99864389.html" target="_blank" rel="noopener">《殷商纪源》刷屏：科技与人文的世纪击掌（双周评论）</a><span class="ref-pub">中国新闻出版广电报 · 2025-08-21</span></div></li>
-      <li><span class="ref-idx">[12]</span><div class="ref-item"><a href="https://sqtvstation.cn/archives/2515" target="_blank" rel="noopener">专访《殷商纪源·天乙成汤》导演戚晨曦：还原商汤盛世背后的坚持与初心</a><span class="ref-pub">商丘网络电视台 · 2026-06-25</span></div></li>
-      <li><span class="ref-idx">[13]</span><div class="ref-item"><a href="https://local.cctv.com/2025/07/24/VIDEHMge69mGKMnXJXzW8vlj250724.shtml" target="_blank" rel="noopener">首部AI全流程微短剧《殷商纪源》之《阏伯观星》正片上线</a><span class="ref-pub">央视网 · 2025-07-24</span></div></li>
-      <li><span class="ref-idx">[14]</span><div class="ref-item"><a href="https://local.cctv.com/2026/06/24/VIDEjzLgvGp6Nj2wQBIGajtQ260624.shtml" target="_blank" rel="noopener">首部全AI殷商起源微短剧《殷商纪源·天乙成汤》全网上线</a><span class="ref-pub">央视网 · 2026-06-24</span></div></li>
-      <li><span class="ref-idx">[15]</span><div class="ref-item"><a href="http://www.ha.chinanews.com.cn/news/hnjk/2025/0524/60565.shtml" target="_blank" rel="noopener">AI赋能！《玄鸟生商》微短剧让殷商文化“潮”起来</a><span class="ref-pub">中新网河南新闻 · 2025-05-24</span></div></li>
-      <li><span class="ref-idx">[16]</span><div class="ref-item"><a href="http://m.cyol.com/gb/articles/2025-07/26/content_Pbe5VXux0d.html" target="_blank" rel="noopener">首部AI全流程微短剧《殷商纪源》之《阏伯观星》上线</a><span class="ref-pub">中国青年报客户端 · 2025-07-26</span></div></li>
-      <li><span class="ref-idx">[17]</span><div class="ref-item"><a href="https://sqrb.com.cn/content/2026-01/29/content_268343.html" target="_blank" rel="noopener">殷商之源起宏图 守正创新谱华章——二〇二五年商丘宣传思想文化工作综述</a><span class="ref-pub">商丘日报 / 商丘网 · 2026-01-29</span></div></li>
-      <li><span class="ref-idx">[18]</span><div class="ref-item"><a href="https://newpaper.dahe.cn/hnrb/h5/html5/2026-05/06/content_15_1791488.htm" target="_blank" rel="noopener">新大众文艺与河南微短剧发展实践</a><span class="ref-pub">河南日报 · 2026-05-06</span></div></li>
-      <li><span class="ref-idx">[19]</span><div class="ref-item"><a href="https://www.xwahz.com/index.php?s=magazine&c=show&id=4009" target="_blank" rel="noopener">AIGC介入下微短剧的叙事重构、生成机理与治理进路</a><span class="ref-pub">《新闻爱好者》期刊官网 · 2026年第10期</span></div></li>
-      <li><span class="ref-idx">[20]</span><div class="ref-item"><a href="http://www.henanie.org.cn/article/look?id=311" target="_blank" rel="noopener">2026年度河南省广播电视节目技术质量奖及科技创新奖评选结果公示</a><span class="ref-pub">河南省电子学会 · 2026-09-03</span></div></li>
-      <li><span class="ref-idx">[21]</span><div class="ref-item"><a href="http://hnskl.org/news/20261125/24448.html" target="_blank" rel="noopener">喜报！河南3部作品斩获全国社科普及短视频大奖</a><span class="ref-pub">河南省社会科学界联合会 · 2026-11-25</span></div></li>
-      <li><span class="ref-idx">[22]</span><div class="ref-item"><a href="https://gd.henan.gov.cn/2026/11-27/3452740.html" target="_blank" rel="noopener">“豫品出圈·视听赋能”短视频创作大赛评审结果公示</a><span class="ref-pub">河南省广播电视局 · 2026-11-27</span></div></li>
-      <li><span class="ref-idx">[23]</span><div class="ref-item"><a href="https://gd.henan.gov.cn/2026/12-25/3463007.html" target="_blank" rel="noopener">视听赋能聚合力 豫品出圈惠民生——2026年双节产销对接活动报道</a><span class="ref-pub">河南省广播电视局 · 2026-12-25</span></div></li>
-      <li><span class="ref-idx">[24]</span><div class="ref-item"><a href="http://xiangyang.cjyun.org/p/643461.html" target="_blank" rel="noopener">2025广播电视融媒体营销创新典型案例颁奖与评选规模报道</a><span class="ref-pub">汉水襄阳（长江云） · 2025-10-25</span></div></li>
-    </ol>
   </section>
 
 </main>
@@ -2920,7 +1840,7 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-top">
-      <a class="brand" href="/" style="color:#FFFFFF;">
+      <a class="brand" href="/">
         <img src="assets/logo.png" alt="大七Seven7cx">
         <span>大七Seven7cx</span>
       </a>
@@ -2934,10 +1854,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 大七Seven7cx · 大七创作手记</span>
-      <span aria-hidden="true">|</span>
-      <a class="icp-pill" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">
-        <span>豫ICP备2026071189号-1</span>
-      </a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">豫ICP备2026071189号-1</a>
     </div>
   </div>
 </footer>
@@ -2948,54 +1865,46 @@
   var nav = document.getElementById('primaryNav');
   var mobileToggle = document.getElementById('mobileNavToggle');
   var backdrop = document.getElementById('navBackdrop');
+
+  function syncHeader() {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
+  }
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+
+  function openTargetDrawer(hash) {
+    if (!hash || hash.length < 2) return;
+    var el = document.querySelector(hash);
+    if (!el) return;
+    var d = el.tagName === 'DETAILS' ? el : el.closest('details');
+    if (d) d.open = true;
+  }
+  window.addEventListener('hashchange', function () { openTargetDrawer(location.hash); });
+  openTargetDrawer(location.hash);
+
   if (!header || !nav) return;
-
-  header.classList.add('js-nav-ready');
-
   var mobileMq = window.matchMedia('(max-width: 900px)');
   var dropdownItems = Array.prototype.slice.call(nav.querySelectorAll('.nav-item.has-dropdown'));
   var closeTimer = null;
-  var suppressHoverUntil = 0;
-
-  function clearCloseTimer() {
-    if (closeTimer) {
-      clearTimeout(closeTimer);
-      closeTimer = null;
-    }
-  }
 
   function closeAllDropdowns() {
-    clearCloseTimer();
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     dropdownItems.forEach(function (item) {
       item.classList.remove('is-open');
-      delete item.dataset.openedBy;
-      delete item.dataset.openedAt;
       var btn = item.querySelector('.nav-caret-btn');
       if (btn) btn.setAttribute('aria-expanded', 'false');
     });
   }
-
-  function openDropdown(target, source) {
-    clearCloseTimer();
-    var wasOpen = target.classList.contains('is-open');
+  function openDropdown(target) {
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     dropdownItems.forEach(function (item) {
       var isTarget = item === target;
       item.classList.toggle('is-open', isTarget);
-      if (!isTarget) {
-        delete item.dataset.openedBy;
-        delete item.dataset.openedAt;
-      }
       var btn = item.querySelector('.nav-caret-btn');
       if (btn) btn.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
     });
-    if (!wasOpen) {
-      target.dataset.openedAt = String(Date.now());
-      target.dataset.openedBy = source || 'hover';
-    } else if (source === 'click') {
-      target.dataset.openedBy = 'click';
-    }
   }
-
   function setMobileOpen(open) {
     header.classList.toggle('is-mobile-open', open);
     if (mobileToggle) mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -3005,95 +1914,32 @@
 
   dropdownItems.forEach(function (item) {
     var caretBtn = item.querySelector('.nav-caret-btn');
-
-    item.addEventListener('mouseenter', function () {
-      if (mobileMq.matches || Date.now() < suppressHoverUntil) return;
-      openDropdown(item, 'hover');
-    });
-
+    item.addEventListener('mouseenter', function () { if (!mobileMq.matches) openDropdown(item); });
     item.addEventListener('mouseleave', function () {
       if (mobileMq.matches) return;
-      clearCloseTimer();
-      closeTimer = setTimeout(function () {
-        item.classList.remove('is-open');
-        delete item.dataset.openedBy;
-        delete item.dataset.openedAt;
-        if (caretBtn) caretBtn.setAttribute('aria-expanded', 'false');
-      }, 160);
+      closeTimer = setTimeout(closeAllDropdowns, 160);
     });
-
     if (caretBtn) {
       caretBtn.addEventListener('click', function (e) {
         if (mobileMq.matches) return;
-        e.preventDefault();
-        e.stopPropagation();
-        var isOpen = item.classList.contains('is-open');
-        var justHovered = item.dataset.openedBy === 'hover' && (Date.now() - Number(item.dataset.openedAt || 0) < 420);
-        if (isOpen && !justHovered) {
-          closeAllDropdowns();
-          suppressHoverUntil = Date.now() + 260;
-        } else {
-          openDropdown(item, 'click');
-        }
+        e.preventDefault(); e.stopPropagation();
+        if (item.classList.contains('is-open')) closeAllDropdowns(); else openDropdown(item);
       });
     }
   });
-
   nav.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
       closeAllDropdowns();
-      suppressHoverUntil = Date.now() + 300;
       if (mobileMq.matches) setMobileOpen(false);
+      var href = link.getAttribute('href') || '';
+      if (href.charAt(0) === '#') openTargetDrawer(href);
     });
   });
-
-  if (mobileToggle) {
-    mobileToggle.addEventListener('click', function (e) {
-      e.stopPropagation();
-      setMobileOpen(!header.classList.contains('is-mobile-open'));
-    });
-  }
-
-  if (backdrop) {
-    backdrop.addEventListener('click', function () {
-      setMobileOpen(false);
-    });
-  }
-
-  document.addEventListener('click', function (e) {
-    if (!header.contains(e.target)) {
-      closeAllDropdowns();
-      if (header.classList.contains('is-mobile-open')) setMobileOpen(false);
-    }
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      var openItem = nav.querySelector('.nav-item.is-open');
-      closeAllDropdowns();
-      if (header.classList.contains('is-mobile-open')) {
-        setMobileOpen(false);
-        if (mobileToggle) mobileToggle.focus();
-      } else if (openItem) {
-        var btn = openItem.querySelector('.nav-caret-btn');
-        if (btn) btn.focus();
-      }
-    }
-  });
-
-  var onMqChange = function () {
-    closeAllDropdowns();
-    if (!mobileMq.matches && header.classList.contains('is-mobile-open')) {
-      setMobileOpen(false);
-    }
-  };
-  if (mobileMq.addEventListener) {
-    mobileMq.addEventListener('change', onMqChange);
-  } else if (mobileMq.addListener) {
-    mobileMq.addListener(onMqChange);
-  }
+  if (mobileToggle) mobileToggle.addEventListener('click', function (e) { e.stopPropagation(); setMobileOpen(!header.classList.contains('is-mobile-open')); });
+  if (backdrop) backdrop.addEventListener('click', function () { setMobileOpen(false); });
+  document.addEventListener('click', function (e) { if (!header.contains(e.target)) { closeAllDropdowns(); setMobileOpen(false); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAllDropdowns(); setMobileOpen(false); } });
 })();
 </script>
-
 </body>
 </html>
