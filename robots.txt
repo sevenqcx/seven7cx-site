@@ -1,0 +1,54 @@
+# robots.txt for https://77cx.cn/ (大七Seven7cx · 大七创作手记)
+# Public pages and /llms.txt are open for search engines and AI crawlers.
+
+User-agent: GPTBot
+Allow: /
+Disallow: /Seven7cx/
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /Seven7cx/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /Seven7cx/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /Seven7cx/
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /Seven7cx/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /Seven7cx/
+Disallow: /api/
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /Seven7cx/
+Disallow: /api/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /Seven7cx/
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /Seven7cx/
+Disallow: /api/
+
+User-agent: *
+Allow: /
+Disallow: /Seven7cx/
+Disallow: /api/
+
+Sitemap: https://77cx.cn/sitemap.xml
