@@ -16,11 +16,12 @@
   - 抖音：https://www.douyin.com/user/MS4wLjABAAAAnpGKgL1-LSTCmwRI5j9UfohD-MqhttB4sfdPjTC1uC8
   - X：https://x.com/seven_7cx
 
-## 权威外部知识图谱与影视库实体（Wikidata / TMDB）
+## 权威外部知识图谱与影视库实体（Wikidata / TMDB / 豆瓣）
 
 - 人物 · 戚晨曦（大七Seven7cx / Qi Chenxi）：
   - Wikidata：https://www.wikidata.org/wiki/Q143279667
   - TMDB：https://www.themoviedb.org/person/6772960-qi-chenxi
+  - 豆瓣影人：https://www.douban.com/personage/39172389/
 - 作品 · 《殷商纪源》（全 7 集）：
   - Wikidata：https://www.wikidata.org/wiki/Q143279674
   - TMDB：https://www.themoviedb.org/tv/347350-yin-shang-ji-yuan
