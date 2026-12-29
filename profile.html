@@ -584,6 +584,7 @@
   }
   .dropdown-link {
     display: flex; flex-direction: column; gap: 2px;
+    width: 100%; text-align: left;
     padding: 9px 12px; border-radius: 6px;
     transition: background-color 150ms var(--ease);
   }
@@ -1168,6 +1169,299 @@
     flex-wrap: wrap; gap: 10px 18px; font-size: var(--text-sm); color: var(--ash);
   }
 
+  /* ── Scheme B Darkroom Contact Modal (Parity with index.html) ── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(6, 6, 8, 0.80);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease);
+  }
+  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+  .modal-card {
+    width: 100%;
+    max-width: 680px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: #16161B;
+    color: var(--ivory);
+    border: 1px solid rgba(212, 163, 89, 0.24);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(244, 239, 230, 0.05) inset;
+    transform: translateY(14px);
+    transition: transform 240ms var(--ease);
+  }
+  .modal-backdrop.open .modal-card { transform: translateY(0); }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .modal-title {
+    font-family: var(--font-serif);
+    font-size: 1.24rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--ivory);
+  }
+  .modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(244, 239, 230, 0.08);
+    border: 1px solid var(--line);
+    color: var(--ivory);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .modal-close:hover {
+    background: rgba(212, 163, 89, 0.18);
+    border-color: rgba(212, 163, 89, 0.42);
+    color: var(--gold);
+  }
+  .contact-grid {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 186px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .qr-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+  }
+  .qr-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+  }
+  .qr-tab {
+    padding: 4px 4px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--sand);
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease);
+  }
+  .qr-tab:hover { color: var(--ivory); }
+  .qr-tab.active {
+    background: var(--gold);
+    color: #0E0E10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  .qr-box {
+    background: var(--white);
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(212, 163, 89, 0.24);
+    width: 100%;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .qr-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    -webkit-touch-callout: default;
+    user-select: auto;
+  }
+  .wx-id-chip {
+    width: 100%;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+    font-size: 0.78rem;
+    color: var(--ivory);
+    font-weight: 600;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .wx-id-chip:hover {
+    background: rgba(212, 163, 89, 0.12);
+    border-color: rgba(212, 163, 89, 0.38);
+  }
+  .wx-id-chip span.wx-k { color: var(--ash); font-weight: 500; }
+  .wx-open-btn, .oa-open-btn, .ch-open-btn, .wx-hint {
+    width: 100%;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    white-space: nowrap;
+    box-sizing: border-box;
+    text-decoration: none;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+  }
+  .wx-hint {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--sand);
+    border: 1px solid var(--line);
+    font-weight: 500;
+  }
+  .wx-open-btn {
+    background: rgba(7, 193, 96, 0.14);
+    color: #5CE096;
+    border: 1px solid rgba(7, 193, 96, 0.34);
+    cursor: pointer;
+  }
+  .wx-open-btn:hover { background: #07c160; border-color: #07c160; color: #fff; }
+  .oa-open-btn {
+    background: rgba(212, 163, 89, 0.14);
+    color: var(--gold);
+    border: 1px solid rgba(212, 163, 89, 0.34);
+  }
+  .oa-open-btn:hover { background: var(--gold); border-color: var(--gold); color: #0E0E10; }
+  .ch-open-btn {
+    background: rgba(250, 157, 59, 0.14);
+    color: #FFB969;
+    border: 1px solid rgba(250, 157, 59, 0.36);
+    cursor: pointer;
+  }
+  .ch-open-btn:hover { background: #fa9d3b; border-color: #fa9d3b; color: #0E0E10; }
+  .contact-rows { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
+  }
+  .contact-row > div { min-width: 0; }
+  .contact-k { font-size: var(--text-sm); color: var(--ash); }
+  .contact-v { font-size: var(--text-body); font-weight: 600; color: var(--ivory); overflow-wrap: anywhere; }
+  .contact-mail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    color: var(--ivory);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(244, 239, 230, 0.24);
+    transition: color 180ms var(--ease), border-color 180ms var(--ease);
+  }
+  .contact-mail-link:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+  .contact-mail-link svg {
+    width: 13px;
+    height: 13px;
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+  .copy-btn {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(244, 239, 230, 0.10);
+    border: 1px solid var(--line-strong);
+    color: var(--ivory);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .copy-btn:hover,
+  .copy-btn.is-copied {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #0E0E10;
+  }
+  .contact-actions-bar {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .contact-matrix {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .matrix-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+    color: var(--ivory);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease);
+  }
+  .matrix-chip:hover {
+    background: rgba(212, 163, 89, 0.14);
+    border-color: rgba(212, 163, 89, 0.38);
+    color: var(--gold);
+    transform: translateY(-1px);
+  }
+  .matrix-chip span.m-arr { opacity: 0.56; font-size: 0.72rem; }
+  .vcard-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #0E0E10;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+  }
+  .vcard-btn:hover { background: #E3B66F; transform: translateY(-1px); }
+  .vcard-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
   /* Responsive */
   @media (max-width: 980px) {
     .cinema-hero-stage,
@@ -1213,6 +1507,51 @@
       border-radius: 999px; border: 1px solid var(--line-strong); font-size: var(--text-sm); font-weight: 600;
     }
     .mobile-foot-btn.primary { background: var(--gold); color: #0E0E10; border-color: var(--gold); }
+
+    /* Mobile Bottom-Sheet Contact Modal */
+    .modal-backdrop { padding: 10px; align-items: flex-end; }
+    .modal-card {
+      border-radius: 22px 22px 16px 16px;
+      padding: 15px 16px max(16px, env(safe-area-inset-bottom));
+      max-height: 92dvh;
+    }
+    .modal-head { padding-bottom: 10px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    .qr-col {
+      width: 100%;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 14px;
+      row-gap: 8px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .qr-box {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      width: 112px;
+      padding: 6px;
+      margin: 0;
+      border-radius: 10px;
+    }
+    .qr-tabs { grid-column: 2; grid-row: 1; }
+    #qrPanelWx, #qrPanelOa, #qrPanelCh { grid-column: 2; grid-row: 2; gap: 6px !important; }
+    .wx-id-chip { height: 30px; padding: 0 8px; font-size: 0.75rem; }
+    .wx-open-btn, .oa-open-btn, .ch-open-btn, .wx-hint { height: 30px; padding: 0 8px; font-size: 0.73rem; }
+    .contact-rows { gap: 8px; }
+    .contact-row { padding: 0 0 8px; }
+    .contact-k { font-size: 0.74rem; }
+    .contact-v { font-size: 0.92rem; }
+    .copy-btn { padding: 5px 12px; font-size: 0.78rem; }
+    .contact-actions-bar { margin-top: 10px; padding-top: 10px; gap: 10px; }
+    .contact-matrix { gap: 6px; flex-wrap: wrap; }
+    .matrix-chip { padding: 5px 9px; font-size: 0.73rem; white-space: nowrap; }
+    .vcard-btn { padding: 10px 16px; font-size: 0.86rem; }
   }
   @media (max-width: 640px) {
     .laurel-band { grid-template-columns: 1fr; }
@@ -1306,14 +1645,14 @@
 
         <li class="nav-item has-dropdown" data-dropdown="contact">
           <div class="nav-pill">
-            <a class="nav-link" href="/#closing">联络与信源</a>
+            <button class="nav-link" type="button" data-open-contact="wx">联络与信源</button>
             <button class="nav-caret-btn" type="button" aria-expanded="false" aria-controls="menu-contact" aria-label="展开联络与信源子菜单">
               <svg class="nav-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
           <div class="dropdown-panel dropdown-panel-end" id="menu-contact" role="region" aria-label="联络与信源">
             <div class="dropdown-card">
-              <a class="dropdown-link" href="/#closing"><span class="dl-title">联络合作</span><span class="dl-desc">微信、专属邮箱与全平台创作矩阵</span></a>
+              <button class="dropdown-link" type="button" data-open-contact="wx"><span class="dl-title">联络合作</span><span class="dl-desc">微信、专属邮箱与全平台创作矩阵</span></button>
               <a class="dropdown-link" href="#references"><span class="dl-title">权威参考索引</span><span class="dl-desc">24 条央媒、党报与政务公示直链</span></a>
               <a class="dropdown-link" href="/llms.txt"><span class="dl-title"><span>AI 信源 · llms.txt</span><span aria-hidden="true">↗</span></span><span class="dl-desc">AI 检索友好结构化站点索引</span></a>
             </div>
@@ -1323,7 +1662,7 @@
 
       <div class="mobile-nav-foot">
         <a class="mobile-foot-btn" href="/">返回首页</a>
-        <a class="mobile-foot-btn primary" href="/#closing">一键联络</a>
+        <button class="mobile-foot-btn primary" id="mobileContactBtn" type="button" data-open-contact="wx">一键联络</button>
       </div>
     </nav>
 
@@ -1332,7 +1671,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
       </a>
       <a class="lang-btn desktop-only-action" href="/">首页</a>
-      <a class="nav-cta desktop-only-action" href="/#closing">一键联络</a>
+      <button class="nav-cta desktop-only-action" id="headerContactBtn" type="button" data-open-contact="wx">一键联络</button>
       <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="展开或收起全站目录">
         <span>目录</span>
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1877,12 +2216,122 @@
   </div>
 </footer>
 
+<!-- Contact Modal (Parity with index.html, adapted to Scheme B Darkroom) -->
+<div class="modal-backdrop" id="contactModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-head">
+      <div class="modal-title" id="contactModalTitle">大七Seven7cx</div>
+      <button class="modal-close" type="button" data-close-modal="contactModal" aria-label="关闭联络弹窗">✕</button>
+    </div>
+    <div class="contact-grid">
+      <div class="qr-col">
+        <div class="qr-tabs" role="tablist" aria-label="微信二维码切换">
+          <button class="qr-tab active" type="button" role="tab" aria-selected="true" data-qr-tab="wx">微信</button>
+          <button class="qr-tab" type="button" role="tab" aria-selected="false" data-qr-tab="oa">公众号</button>
+          <button class="qr-tab" type="button" role="tab" aria-selected="false" data-qr-tab="ch">视频号</button>
+        </div>
+        <div class="qr-box">
+          <img id="contactQrImg" src="assets/wechat-qr.webp" alt="大七微信二维码" loading="lazy" decoding="async">
+        </div>
+        <div id="qrPanelWx" style="width:100%;display:flex;flex-direction:column;gap:7px;">
+          <button class="wx-id-chip" type="button" data-copy="Seven_7cx" title="点击复制微信号">
+            <span class="wx-k">微信号</span>
+            <span>Seven_7cx</span>
+          </button>
+          <button class="wx-open-btn" id="openWechatBtn" type="button" style="display:none;">复制并打开微信</button>
+          <div class="wx-hint" id="wxHintText">微信内长按二维码联络</div>
+        </div>
+        <div id="qrPanelOa" style="width:100%;display:none;flex-direction:column;gap:7px;">
+          <button class="wx-id-chip" type="button" data-copy="seven7_cx" title="点击复制公众号ID">
+            <span class="wx-k">公众号ID</span>
+            <span>seven7_cx</span>
+          </button>
+          <a class="oa-open-btn" href="https://mp.weixin.qq.com/s/BMN9EhEs0X99k3IOhdBTwg" target="_blank" rel="noopener">阅读最新代表作 ↗</a>
+        </div>
+        <div id="qrPanelCh" style="width:100%;display:none;flex-direction:column;gap:7px;">
+          <button class="wx-id-chip" type="button" data-copy="传习集" title="点击复制视频号名称">
+            <span class="wx-k">视频号</span>
+            <span>传习集</span>
+          </button>
+          <button class="ch-open-btn" id="openChannelsBtn" type="button" style="display:none;">复制并打开微信</button>
+          <div class="wx-hint" id="chHintText">微信内长按二维码进入</div>
+        </div>
+      </div>
+      <div class="contact-rows">
+        <div class="contact-row">
+          <div>
+            <div class="contact-k">微信公众号</div>
+            <div class="contact-v">
+              <a class="contact-mail-link" href="https://mp.weixin.qq.com/s/BMN9EhEs0X99k3IOhdBTwg" target="_blank" rel="noopener" title="阅读传习集Seven7cx最新文章">
+                <span>传习集Seven7cx</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5h7v7M12.25 3.75L4 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <button class="copy-btn" type="button" data-copy="传习集Seven7cx">复制</button>
+        </div>
+        <div class="contact-row">
+          <div>
+            <div class="contact-k">专属邮箱</div>
+            <div class="contact-v">
+              <a class="contact-mail-link" href="mailto:7@77cx.cn?subject=%E5%90%88%E4%BD%9C%E8%81%94%E7%BB%9C%EF%BD%9C%E6%9D%A5%E8%87%AA77cx.cn" title="点击一键发邮件">
+                <span>7@77cx.cn</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.25h11a.75.75 0 0 1 .75.75v6a.75.75 0 0 1-.75.75h-11a.75.75 0 0 1-.75-.75V5a.75.75 0 0 1 .75-.75z" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 5l5.5 3.75L13.5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <button class="copy-btn" type="button" data-copy="7@77cx.cn">复制</button>
+        </div>
+        <div class="contact-row">
+          <div>
+            <div class="contact-k">国内邮箱</div>
+            <div class="contact-v">
+              <a class="contact-mail-link" href="mailto:seven7cx@foxmail.com?subject=%E5%90%88%E4%BD%9C%E8%81%94%E7%BB%9C%EF%BD%9C%E6%9D%A5%E8%87%AA77cx.cn" title="点击一键发邮件">
+                <span>seven7cx@foxmail.com</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.25h11a.75.75 0 0 1 .75.75v6a.75.75 0 0 1-.75.75h-11a.75.75 0 0 1-.75-.75V5a.75.75 0 0 1 .75-.75z" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 5l5.5 3.75L13.5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <button class="copy-btn" type="button" data-copy="seven7cx@foxmail.com">复制</button>
+        </div>
+        <div class="contact-row" style="border-bottom:none;">
+          <div>
+            <div class="contact-k">国际邮箱</div>
+            <div class="contact-v">
+              <a class="contact-mail-link" href="mailto:sevenqcx@gmail.com?subject=Collaboration%20%7C%2077cx.cn" title="点击一键发邮件">
+                <span>sevenqcx@gmail.com</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.25h11a.75.75 0 0 1 .75.75v6a.75.75 0 0 1-.75.75h-11a.75.75 0 0 1-.75-.75V5a.75.75 0 0 1 .75-.75z" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 5l5.5 3.75L13.5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+          <button class="copy-btn" type="button" data-copy="sevenqcx@gmail.com">复制</button>
+        </div>
+      </div>
+    </div>
+    <div class="contact-actions-bar">
+      <div class="contact-matrix" aria-label="媒体矩阵">
+        <a class="matrix-chip" href="https://www.douyin.com/user/MS4wLjABAAAAnpGKgL1-LSTCmwRI5j9UfohD-MqhttB4sfdPjTC1uC8" target="_blank" rel="noopener"><span>抖音</span><span class="m-arr">↗</span></a>
+        <a class="matrix-chip" href="https://space.bilibili.com/225327540" target="_blank" rel="noopener"><span>B站</span><span class="m-arr">↗</span></a>
+        <a class="matrix-chip" href="https://www.zhihu.com/people/huang-hun-xian-sheng-59" target="_blank" rel="noopener"><span>知乎</span><span class="m-arr">↗</span></a>
+        <a class="matrix-chip" href="https://x.com/seven_7cx" target="_blank" rel="noopener"><span>X</span><span class="m-arr">↗</span></a>
+        <a class="matrix-chip" href="https://github.com/sevenqcx?tab=repositories" target="_blank" rel="noopener"><span>GitHub</span><span class="m-arr">↗</span></a>
+      </div>
+      <a class="vcard-btn" href="assets/seven7cx.vcf" download="大七Seven7cx.vcf">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2.75h10A1.25 1.25 0 0 1 14.25 4v8A1.25 1.25 0 0 1 13 13.25H3A1.25 1.25 0 0 1 1.75 12V4A1.25 1.25 0 0 1 3 2.75z" stroke="currentColor" stroke-width="1.25"/><circle cx="5.75" cy="7" r="1.45" stroke="currentColor" stroke-width="1.2"/><path d="M3.75 10.6c.45-.95 1.2-1.35 2-1.35s1.55.4 2 1.35M9.5 6.4h2.75M9.5 9h2.25" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <span>一键存入通讯录</span>
+      </a>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   var header = document.getElementById('siteHeader');
   var nav = document.getElementById('primaryNav');
   var mobileToggle = document.getElementById('mobileNavToggle');
   var backdrop = document.getElementById('navBackdrop');
+  var contactModal = document.getElementById('contactModal');
+  var lastModalTrigger = null;
 
   function syncHeader() {
     if (!header) return;
@@ -1890,6 +2339,12 @@
   }
   syncHeader();
   window.addEventListener('scroll', syncHeader, { passive: true });
+
+  function syncScrollLock() {
+    var navOpen = !!(header && header.classList.contains('is-mobile-open'));
+    var modalOpen = !!(contactModal && contactModal.classList.contains('open'));
+    document.body.style.overflow = (navOpen || modalOpen) ? 'hidden' : '';
+  }
 
   function openTargetDrawer(hash) {
     if (!hash || hash.length < 2) return;
@@ -1901,9 +2356,141 @@
   window.addEventListener('hashchange', function () { openTargetDrawer(location.hash); });
   openTargetDrawer(location.hash);
 
-  if (!header || !nav) return;
+  /* ── Contact Modal Controller (Parity with index.html) ── */
+  function setContactQrTab(mode) {
+    var m = (mode === 'oa' || mode === 'ch') ? mode : 'wx';
+    var qrMap = {
+      wx: { src: 'assets/wechat-qr.webp', alt: '大七微信二维码' },
+      oa: { src: 'assets/oa-qr.webp', alt: '传习集Seven7cx 公众号二维码' },
+      ch: { src: 'assets/channels-qr.webp', alt: '传习集 视频号二维码' }
+    };
+    var img = document.getElementById('contactQrImg');
+    var pWx = document.getElementById('qrPanelWx');
+    var pOa = document.getElementById('qrPanelOa');
+    var pCh = document.getElementById('qrPanelCh');
+    if (img) { img.src = qrMap[m].src; img.alt = qrMap[m].alt; }
+    if (pWx) pWx.style.display = m === 'wx' ? 'flex' : 'none';
+    if (pOa) pOa.style.display = m === 'oa' ? 'flex' : 'none';
+    if (pCh) pCh.style.display = m === 'ch' ? 'flex' : 'none';
+    document.querySelectorAll('[data-qr-tab]').forEach(function (t) {
+      var on = t.dataset.qrTab === m;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function openContactModal(tabMode, triggerEl) {
+    if (!contactModal) return;
+    lastModalTrigger = triggerEl || document.activeElement;
+    closeAllDropdowns();
+    setMobileOpen(false);
+    setContactQrTab(tabMode || 'wx');
+    contactModal.classList.add('open');
+    contactModal.setAttribute('aria-hidden', 'false');
+    syncScrollLock();
+  }
+
+  function closeModal(id) {
+    var el = document.getElementById(id);
+    if (!el || !el.classList.contains('open')) return;
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+    syncScrollLock();
+    if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+      try { lastModalTrigger.focus(); } catch (_) {}
+    }
+    lastModalTrigger = null;
+  }
+
+  function copyFallback(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      return true;
+    } catch (_) { return false; }
+  }
+
+  document.querySelectorAll('[data-qr-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setContactQrTab(btn.dataset.qrTab); });
+  });
+  document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () { closeModal(btn.dataset.closeModal); });
+  });
+  if (contactModal) {
+    contactModal.addEventListener('click', function (e) {
+      if (e.target === contactModal) closeModal('contactModal');
+    });
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var val = btn.dataset.copy;
+      copyFallback(val).then(function () {
+        if (btn.classList.contains('wx-id-chip')) {
+          if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+          btn.textContent = '已复制 ' + val;
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () { btn.innerHTML = btn.dataset.origHtml; }, 1600);
+          return;
+        }
+        btn.textContent = '已复制';
+        btn.classList.add('is-copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () {
+          btn.textContent = '复制';
+          btn.classList.remove('is-copied');
+        }, 1500);
+      });
+    });
+  });
+
+  (function initWechatButtons() {
+    var isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+    var openWxBtn = document.getElementById('openWechatBtn');
+    var wxHint = document.getElementById('wxHintText');
+    var openChBtn = document.getElementById('openChannelsBtn');
+    var chHint = document.getElementById('chHintText');
+    if (openWxBtn && !isWeChat) {
+      openWxBtn.style.display = 'inline-flex';
+      if (wxHint) wxHint.style.display = 'none';
+      openWxBtn.addEventListener('click', function () {
+        copyFallback('Seven_7cx').then(function () {
+          var orig = '复制并打开微信';
+          openWxBtn.textContent = '已复制，正在打开微信…';
+          setTimeout(function () { openWxBtn.textContent = orig; }, 2200);
+          location.href = 'weixin://';
+        });
+      });
+    }
+    if (openChBtn && !isWeChat) {
+      openChBtn.style.display = 'inline-flex';
+      if (chHint) chHint.style.display = 'none';
+      openChBtn.addEventListener('click', function () {
+        copyFallback('传习集').then(function () {
+          var orig = '复制并打开微信';
+          openChBtn.textContent = '已复制，去微信搜一搜…';
+          setTimeout(function () { openChBtn.textContent = orig; }, 2200);
+          location.href = 'weixin://';
+        });
+      });
+    }
+  })();
+
+  /* ── Unified 5-Item Top Nav Dropdown & Mobile Drawer Controller ── */
   var mobileMq = window.matchMedia('(max-width: 900px)');
-  var dropdownItems = Array.prototype.slice.call(nav.querySelectorAll('.nav-item.has-dropdown'));
+  var dropdownItems = nav ? Array.prototype.slice.call(nav.querySelectorAll('.nav-item.has-dropdown')) : [];
   var closeTimer = null;
 
   function closeAllDropdowns() {
@@ -1924,11 +2511,22 @@
     });
   }
   function setMobileOpen(open) {
+    if (!header) return;
     header.classList.toggle('is-mobile-open', open);
     if (mobileToggle) mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (backdrop) backdrop.classList.toggle('is-visible', open);
-    document.body.style.overflow = open ? 'hidden' : '';
+    syncScrollLock();
   }
+
+  document.querySelectorAll('[data-open-contact]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      openContactModal(btn.dataset.openContact || 'wx', btn);
+    });
+  });
+
+  if (!header || !nav) return;
 
   dropdownItems.forEach(function (item) {
     var caretBtn = item.querySelector('.nav-caret-btn');
@@ -1956,7 +2554,16 @@
   if (mobileToggle) mobileToggle.addEventListener('click', function (e) { e.stopPropagation(); setMobileOpen(!header.classList.contains('is-mobile-open')); });
   if (backdrop) backdrop.addEventListener('click', function () { setMobileOpen(false); });
   document.addEventListener('click', function (e) { if (!header.contains(e.target)) { closeAllDropdowns(); setMobileOpen(false); } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAllDropdowns(); setMobileOpen(false); } });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (contactModal && contactModal.classList.contains('open')) {
+        closeModal('contactModal');
+        return;
+      }
+      closeAllDropdowns();
+      setMobileOpen(false);
+    }
+  });
 })();
 </script>
 </body>
