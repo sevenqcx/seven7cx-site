@@ -147,8 +147,19 @@
   .top-left {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     min-width: 0;
+    flex-shrink: 0;
+  }
+
+  .nav-pill-group {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    border-radius: 999px;
+    background: rgba(26, 6, 8, 0.58);
+    border: 1px solid rgba(232, 197, 123, 0.38);
+    overflow: hidden;
     flex-shrink: 0;
   }
 
@@ -156,42 +167,47 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 32px;
-    padding: 0 9px;
-    border-radius: 999px;
-    background: rgba(26, 6, 8, 0.56);
-    border: 1px solid rgba(232, 197, 123, 0.36);
+    height: 100%;
+    padding: 0 8px;
     color: var(--gold-soft);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     white-space: nowrap;
-    transition: opacity 0.15s, border-color 0.15s;
+    transition: opacity 0.15s, background-color 0.15s, color 0.15s;
   }
 
   .back-pill:hover {
-    border-color: rgba(232, 197, 123, 0.72);
+    background: rgba(232, 197, 123, 0.15);
+    color: var(--gold-bright);
   }
 
   .back-pill:active {
     opacity: 0.75;
   }
 
+  .nav-pill-sep {
+    width: 1px;
+    height: 13px;
+    background: rgba(232, 197, 123, 0.34);
+    flex-shrink: 0;
+  }
+
   .brand-mark {
     display: inline-flex;
     align-items: baseline;
-    gap: 5px;
+    gap: 4px;
     white-space: nowrap;
   }
 
   .brand-name {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--gold-soft);
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
   }
 
   .stage-counter {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 500;
     color: rgba(232, 197, 123, 0.76);
     font-variant-numeric: tabular-nums;
@@ -200,7 +216,7 @@
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
   }
 
@@ -208,10 +224,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 32px;
-    padding: 0 10px;
+    height: 30px;
+    padding: 0 9px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     white-space: nowrap;
     background: rgba(26, 6, 8, 0.52);
@@ -237,10 +253,24 @@
     color: var(--paper);
   }
 
-  @media (max-width: 370px) {
+  @media (max-width: 395px) {
     .main-layer { padding-left: 12px; padding-right: 12px; }
-    .back-pill, .hud-btn { padding: 0 7px; font-size: 11px; height: 30px; }
-    .brand-name { font-size: 14px; }
+    .top-left { gap: 5px; }
+    .top-actions { gap: 4px; }
+    .nav-pill-group, .hud-btn { height: 29px; }
+    .back-pill { padding: 0 7px; font-size: 11px; }
+    .hud-btn { padding: 0 7.5px; font-size: 11px; }
+    .brand-name { font-size: 13.5px; }
+    .stage-counter { font-size: 11px; }
+  }
+
+  @media (max-width: 370px) {
+    .main-layer { padding-left: 10px; padding-right: 10px; }
+    .nav-pill-group, .hud-btn { height: 28px; }
+    .back-pill { padding: 0 6px; font-size: 10.5px; }
+    .hud-btn { padding: 0 6.5px; font-size: 10.5px; }
+    .brand-name { font-size: 12.5px; letter-spacing: 0; }
+    .stage-counter { font-size: 10.5px; }
   }
 
   /* 8-stage dots */
@@ -1433,7 +1463,11 @@
     <div class="main-layer">
       <header class="top-bar">
         <div class="top-left">
-          <a class="back-pill" href="./index.html" aria-label="返回互动游乐场">← 游乐场</a>
+          <nav class="nav-pill-group" aria-label="站点导航">
+            <a class="back-pill" href="./index.html" aria-label="返回互动游乐场">← 游乐场</a>
+            <span class="nav-pill-sep" aria-hidden="true"></span>
+            <a class="back-pill" href="/" aria-label="返回官网首页">首页</a>
+          </nav>
           <div class="brand-mark">
             <span class="brand-name">正福</span>
             <span class="stage-counter" id="stageCounter">1 / 8</span>
