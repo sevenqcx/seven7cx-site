@@ -409,22 +409,47 @@
   :root {
     --paper: #F3EFE6;
     --paper-soft: #E9E4D8;
-    --card: rgba(255, 252, 246, 0.88);
+    --card: rgba(255, 252, 246, 0.90);
     --card-solid: #FAF7F0;
     --ink: #17181B;
     --ink-muted: #5C5951;
     --ink-faint: #7E7A70;
-    --dark: #0B0C0F;
-    --line: rgba(23, 24, 27, 0.11);
+    --dark: #07080A;
+    --line: rgba(23, 24, 27, 0.10);
     --line-strong: rgba(23, 24, 27, 0.20);
     --vermilion: #B83327;
+    --vermilion-bright: #DC4B3A;
     --vermilion-soft: rgba(184, 51, 39, 0.08);
     --celadon: #3E605B;
     --celadon-soft: rgba(151, 176, 172, 0.22);
-    --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-    --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "PingFang SC", Georgia, serif;
+    --white: #FFFFFF;
+
+    /* Unified Site-Wide Typography System */
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+    /* Unified Type Scale & Rhythm */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 0.96875rem;
+    --text-body: 1rem;
+    --text-h3: clamp(1.16rem, 1.55vw, 1.38rem);
+    --text-h2-editorial: clamp(1.56rem, 2.45vw, 2.08rem);
+    --leading-tight: 1.15;
+    --leading-snug: 1.36;
+    --leading-body: 1.76;
+    --tracking-nav: 0.03em;
+    --tracking-eyebrow: 0.14em;
+    --tracking-serif: 0.025em;
+
+    /* Unified Header & Layout Tokens */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --header-h: 68px;
+    --header-maxw: 1240px;
+    --header-gutter: clamp(20px, 4.5vw, 64px);
     --maxw: 1120px;
-    --gutter: clamp(18px, 4.5vw, 56px);
+    --gutter: clamp(20px, 4.5vw, 56px);
     --radius: 16px;
   }
 
@@ -434,11 +459,11 @@
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.72;
+    line-height: var(--leading-body);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 86px;
     overflow-x: clip;
   }
   body {
@@ -452,41 +477,45 @@
     overflow-x: clip;
   }
   a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
   img { display: block; max-width: 100%; }
 
-  /* Header */
+  /* ── Unified 5-Item Top Header + Dropdown System (Matches index.html 1:1) ── */
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 50;
-    height: 68px;
+    z-index: 60;
+    height: var(--header-h);
     background: rgba(243, 239, 230, 0.90);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
-    padding: 0 var(--gutter);
+    padding: 0 var(--header-gutter);
     display: flex;
     align-items: center;
   }
   .header-inner {
     width: 100%;
-    max-width: var(--maxw);
+    max-width: var(--header-maxw);
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 20px;
   }
   .brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    font-family: var(--font-sans);
     font-weight: 700;
     font-size: 1rem;
     letter-spacing: -0.02em;
     flex-shrink: 0;
-    transition: color 180ms ease;
+    white-space: nowrap;
+    transition: opacity 180ms var(--ease);
   }
+  .brand:hover { opacity: 0.84; }
   .brand img {
     width: 28px;
     height: 28px;
@@ -494,87 +523,96 @@
     object-fit: cover;
     flex-shrink: 0;
   }
-  .brand-home {
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--ink-faint);
-    letter-spacing: 0.01em;
-    transition: color 180ms ease;
-  }
-  .brand:hover .brand-name,
-  .brand:hover .brand-home {
-    color: var(--vermilion);
-  }
 
-  /* Primary Nav & Desktop Dropdowns */
+  /* Primary 5-Item Nav & Desktop Dropdowns */
   .primary-nav {
     display: flex;
     align-items: center;
+    justify-content: center;
+    min-width: 0;
   }
   .nav-list {
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
   }
   .nav-item {
     position: relative;
   }
-  .nav-trigger {
+  .nav-pill {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
     height: 36px;
-    padding: 0 14px;
-    border: none;
     border-radius: 999px;
-    background: transparent;
-    font-family: inherit;
-    font-size: 0.89rem;
-    font-weight: 500;
-    color: var(--ink-muted);
-    cursor: pointer;
-    white-space: nowrap;
-    transition: color 160ms ease, background-color 160ms ease;
+    color: rgba(23, 24, 27, 0.76);
+    transition: color 170ms var(--ease), background-color 170ms var(--ease);
   }
-  .nav-trigger:hover,
-  .nav-trigger:focus-visible,
-  .nav-item.is-open > .nav-trigger {
+  .nav-pill:hover,
+  .nav-item.is-open > .nav-pill {
     color: var(--vermilion);
     background: var(--vermilion-soft);
-    outline: none;
   }
-  .nav-direct-sub {
-    display: none;
+  .nav-item.is-active > .nav-pill {
+    color: var(--vermilion);
+    background: rgba(184, 51, 39, 0.11);
+    box-shadow: inset 0 0 0 1px rgba(184, 51, 39, 0.20);
+  }
+  .nav-item.is-active > .nav-pill .nav-link {
+    font-weight: 600;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 3px 0 13px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: var(--tracking-nav);
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .nav-caret-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 11px 0 3px;
+    color: inherit;
+    opacity: 0.68;
+    transition: opacity 160ms var(--ease);
+  }
+  .nav-pill:hover .nav-caret-btn,
+  .nav-item.is-open > .nav-pill .nav-caret-btn,
+  .nav-item.is-active > .nav-pill .nav-caret-btn {
+    opacity: 1;
   }
   .nav-caret {
     flex-shrink: 0;
-    opacity: 0.72;
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+    transition: transform 200ms var(--ease);
   }
-  .nav-item.is-open > .nav-trigger .nav-caret {
+  .nav-item.is-open > .nav-pill .nav-caret {
     transform: rotate(180deg);
-    opacity: 1;
   }
 
-  /* Transparent vertical bridge prevents flicker when moving from trigger to menu */
+  /* Transparent vertical bridge prevents flicker moving from trigger to menu */
   .dropdown-panel {
     position: absolute;
     top: 100%;
     left: 50%;
     padding-top: 12px;
-    min-width: 272px;
+    min-width: 262px;
     width: max-content;
-    max-width: 336px;
+    max-width: 320px;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transform: translateX(-50%) translateY(6px);
     transition:
-      opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 180ms var(--ease),
+      transform 180ms var(--ease),
       visibility 180ms;
-    z-index: 60;
+    z-index: 65;
   }
   .dropdown-panel-end {
     left: auto;
@@ -590,7 +628,6 @@
   .nav-item.is-open > .dropdown-panel-end {
     transform: translateY(0);
   }
-  /* Progressive enhancement fallback when JS has not initialized */
   .site-header:not(.js-nav-ready) .nav-item.has-dropdown:hover > .dropdown-panel,
   .site-header:not(.js-nav-ready) .nav-item.has-dropdown:focus-within > .dropdown-panel {
     opacity: 1;
@@ -602,11 +639,6 @@
   .site-header:not(.js-nav-ready) .nav-item.has-dropdown:focus-within > .dropdown-panel-end {
     transform: translateY(0);
   }
-  .site-header:not(.js-nav-ready) .nav-item.has-dropdown:hover > .nav-trigger .nav-caret,
-  .site-header:not(.js-nav-ready) .nav-item.has-dropdown:focus-within > .nav-trigger .nav-caret {
-    transform: rotate(180deg);
-  }
-
   .dropdown-card {
     position: relative;
     background: #FCF9F2;
@@ -614,7 +646,7 @@
     border-radius: 14px;
     padding: 8px;
     box-shadow:
-      0 20px 44px rgba(23, 24, 27, 0.12),
+      0 22px 48px rgba(23, 24, 27, 0.13),
       0 4px 12px rgba(23, 24, 27, 0.05);
     display: flex;
     flex-direction: column;
@@ -643,13 +675,13 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 9px 13px;
+    padding: 9px 12px;
     border-radius: 10px;
-    transition: background-color 150ms ease, color 150ms ease;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
   }
   .dropdown-link:hover,
   .dropdown-link:focus-visible {
-    background: rgba(184, 51, 39, 0.07);
+    background: rgba(184, 51, 39, 0.075);
     outline: none;
   }
   .dl-title {
@@ -657,25 +689,77 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 600;
+    letter-spacing: 0.01em;
     color: var(--ink);
-    line-height: 1.38;
-    transition: color 150ms ease;
+    line-height: 1.35;
+    transition: color 150ms var(--ease);
   }
   .dropdown-link:hover .dl-title,
   .dropdown-link:focus-visible .dl-title {
     color: var(--vermilion);
   }
   .dl-desc {
-    font-size: 0.74rem;
+    font-size: var(--text-xs);
+    font-weight: 400;
     color: var(--ink-faint);
-    line-height: 1.4;
+    line-height: 1.44;
   }
   .dl-ext {
-    font-size: 0.76rem;
-    opacity: 0.7;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    opacity: 0.68;
   }
+
+  /* Right Action Cluster (Unified with index.html) */
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.74;
+    transition: opacity 180ms var(--ease), background-color 180ms var(--ease);
+  }
+  .icon-btn:hover { opacity: 1; background: rgba(128,128,128,0.12); }
+  .lang-btn {
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.78;
+    white-space: nowrap;
+    transition: opacity 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .lang-btn:hover { opacity: 1; background: rgba(128,128,128,0.12); color: var(--ink); }
+  .nav-cta {
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    background: var(--ink);
+    color: var(--white);
+    transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+  }
+  .nav-cta:hover { transform: translateY(-1px); background: #23262C; }
 
   /* Mobile Toggle & Backdrop */
   .mobile-nav-toggle {
@@ -687,13 +771,13 @@
     border-radius: 999px;
     border: 1px solid var(--line-strong);
     background: rgba(255, 252, 246, 0.84);
-    font-family: inherit;
     font-size: 0.82rem;
     font-weight: 600;
+    letter-spacing: 0.02em;
     color: var(--ink);
-    cursor: pointer;
+    white-space: nowrap;
     flex-shrink: 0;
-    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+    transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
   }
   .mobile-nav-toggle:hover,
   .site-header.is-mobile-open .mobile-nav-toggle {
@@ -702,7 +786,10 @@
     background: #FFFFFF;
   }
   .toggle-chevron {
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 200ms var(--ease);
+  }
+  .site-header.is-mobile-open {
+    background: #FAF7F0;
   }
   .site-header.is-mobile-open .toggle-chevron {
     transform: rotate(180deg);
@@ -713,8 +800,8 @@
   .nav-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 45;
-    background: rgba(11, 12, 15, 0.34);
+    z-index: 55;
+    background: rgba(11, 12, 15, 0.36);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
     opacity: 0;
@@ -727,6 +814,13 @@
     visibility: visible;
     pointer-events: auto;
   }
+  @media (max-width: 1120px) and (min-width: 901px) {
+    .header-inner { gap: 12px; }
+    .nav-list { gap: 2px; }
+    .nav-link { padding: 0 2px 0 10px; font-size: 0.84rem; }
+    .nav-caret-btn { padding: 0 8px 0 2px; }
+    .nav-cta { padding: 0 14px; font-size: 0.83rem; }
+  }
 
   /* Main Container */
   .container {
@@ -738,61 +832,66 @@
 
   /* Hero */
   .hero {
-    padding: clamp(36px, 5.5vw, 64px) 0 clamp(28px, 4vw, 44px);
+    padding: clamp(40px, 5.8vw, 68px) 0 clamp(30px, 4.2vw, 48px);
     display: grid;
     grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
-    gap: clamp(24px, 4vw, 48px);
+    gap: clamp(26px, 4.2vw, 52px);
     align-items: start;
   }
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
     color: var(--vermilion);
   }
   .eyebrow::before {
     content: "";
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--vermilion);
   }
   h1 {
-    margin-top: 12px;
+    margin-top: 14px;
     font-family: var(--font-serif);
-    font-size: clamp(2rem, 3.6vw, 3.05rem);
+    font-size: clamp(2.15rem, 3.8vw, 3.2rem);
     font-weight: 700;
-    line-height: 1.18;
-    letter-spacing: -0.02em;
+    line-height: 1.15;
+    letter-spacing: 0.015em;
     color: var(--ink);
   }
   .hero-aka {
     display: inline-block;
     font-family: var(--font-sans);
-    font-size: 0.56em;
+    font-size: 0.52em;
     font-weight: 600;
     color: var(--ink-muted);
-    letter-spacing: 0;
-    margin-left: 4px;
-    vertical-align: 0.08em;
+    letter-spacing: -0.01em;
+    margin-left: 8px;
+    vertical-align: 0.1em;
   }
   .hero-subtitle {
-    margin-top: 12px;
-    font-size: 1.05rem;
+    margin-top: 14px;
+    font-size: 1.04rem;
     font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
     color: var(--celadon);
   }
   .hero-lead {
-    margin-top: 16px;
-    font-size: 0.96rem;
+    margin-top: 18px;
+    font-size: var(--text-base);
+    line-height: 1.82;
     color: var(--ink-muted);
+    max-width: 66ch;
     text-align: justify;
   }
-  .hero-lead + .hero-lead { margin-top: 12px; }
+  .hero-lead + .hero-lead { margin-top: 13px; }
   .pill-row {
     margin-top: 20px;
     display: flex;
@@ -883,10 +982,12 @@
   }
   .metric-val {
     font-family: var(--font-serif);
-    font-size: clamp(1.38rem, 2.1vw, 1.85rem);
+    font-size: clamp(1.18rem, 1.55vw, 1.52rem);
     font-weight: 700;
+    letter-spacing: -0.01em;
     color: var(--ink);
-    line-height: 1.2;
+    line-height: 1.24;
+    white-space: nowrap;
   }
   .metric-val.red { color: var(--vermilion); }
   .metric-lbl {
@@ -904,7 +1005,7 @@
 
   /* Section Styling */
   .section {
-    padding: clamp(28px, 4.5vw, 46px) 0;
+    padding: clamp(32px, 5vw, 52px) 0;
     border-top: 1px solid var(--line);
   }
   .section-head {
@@ -913,25 +1014,28 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px 20px;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
   }
   .section-kicker {
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
     color: var(--vermilion);
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
   .section h2 {
     font-family: var(--font-serif);
-    font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-size: var(--text-h2-editorial);
+    font-weight: 600;
+    letter-spacing: var(--tracking-serif);
+    line-height: 1.24;
     color: var(--ink);
   }
   .section-note {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
+    letter-spacing: 0.01em;
     color: var(--ink-faint);
   }
 
@@ -1112,24 +1216,27 @@
     gap: 6px 8px;
   }
   .ep-num {
+    font-family: var(--font-mono);
     font-size: 0.74rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--vermilion);
   }
   .ep-date {
-    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
     color: var(--ink-faint);
   }
   .ep-card h4 {
     font-family: var(--font-serif);
-    font-size: 1.12rem;
-    font-weight: 700;
+    font-size: 1.14rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
   }
   .ep-card p {
-    font-size: 0.855rem;
+    font-size: 0.885rem;
     color: var(--ink-muted);
-    line-height: 1.62;
+    line-height: 1.7;
     flex: 1;
   }
   .ep-links {
@@ -1184,9 +1291,10 @@
     justify-content: space-between;
   }
   .typo-kicker {
-    font-size: 0.74rem;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
     letter-spacing: 0.14em;
-    color: rgba(243, 239, 230, 0.72);
+    color: rgba(243, 239, 230, 0.74);
     text-transform: uppercase;
   }
   .typo-center {
@@ -1360,8 +1468,9 @@
     border-bottom: none;
   }
   .archive-year {
-    font-size: 0.81rem;
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
     color: var(--celadon);
     padding-top: 2px;
   }
@@ -1451,13 +1560,15 @@
     padding: 15px 18px;
   }
   .tl-time {
-    font-size: 0.84rem;
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
     color: var(--vermilion);
     padding-top: 2px;
   }
   .tl-body {
-    font-size: 0.9rem;
+    font-size: 0.91rem;
+    line-height: 1.72;
     color: var(--ink-muted);
   }
   .tl-body strong { color: var(--ink); font-weight: 600; }
@@ -1472,25 +1583,27 @@
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 20px;
+    padding: 22px;
   }
   .craft-idx {
-    font-size: 0.74rem;
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 600;
     letter-spacing: 0.12em;
     color: var(--vermilion);
   }
   .craft-card h3 {
-    margin-top: 6px;
+    margin-top: 7px;
     font-family: var(--font-serif);
-    font-size: 1.12rem;
-    font-weight: 700;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
   }
   .craft-card p {
     margin-top: 10px;
-    font-size: 0.875rem;
+    font-size: 0.89rem;
     color: var(--ink-muted);
-    line-height: 1.68;
+    line-height: 1.72;
     text-align: justify;
   }
 
@@ -1613,7 +1726,9 @@
     border-bottom: 1px dashed rgba(23, 24, 27, 0.08);
   }
   .ref-idx {
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
     color: var(--ink-faint);
   }
   .ref-item a {
@@ -1701,10 +1816,12 @@
     .press-grid { grid-template-columns: 1fr; }
     .ref-list { grid-template-columns: 1fr; }
   }
-  @media (max-width: 768px) {
-    .mobile-nav-toggle {
-      display: inline-flex;
-    }
+  @media (max-width: 900px) {
+    .site-header { height: 60px; }
+    .brand { font-size: 0.96rem; gap: 8px; }
+    .brand img { width: 25px; height: 25px; }
+    .desktop-only-action { display: none !important; }
+    .mobile-nav-toggle { display: inline-flex; }
     .primary-nav {
       position: absolute;
       top: 100%;
@@ -1717,17 +1834,17 @@
       background: #FAF7F0;
       border-bottom: 1px solid var(--line-strong);
       border-radius: 0 0 18px 18px;
-      box-shadow: 0 22px 48px rgba(23, 24, 27, 0.18);
-      padding: 10px var(--gutter) 14px;
+      box-shadow: 0 24px 52px rgba(23, 24, 27, 0.20);
+      padding: 10px var(--header-gutter) 14px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       transform: translateY(-8px);
       transition:
-        opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms var(--ease),
+        transform 200ms var(--ease),
         visibility 200ms;
-      z-index: 60;
+      z-index: 65;
     }
     .site-header.is-mobile-open .primary-nav {
       opacity: 1;
@@ -1738,44 +1855,28 @@
     .nav-list {
       flex-direction: column;
       align-items: stretch;
-      gap: 7px;
+      gap: 9px;
     }
     .nav-item {
       width: 100%;
     }
-    .nav-trigger.nav-direct {
+    .nav-pill {
       width: 100%;
       height: auto;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.84);
-      justify-content: space-between;
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.86rem;
-    }
-    .nav-direct-sub {
-      display: inline;
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--ink-faint);
-    }
-    .nav-item.has-dropdown > .nav-trigger {
-      width: 100%;
-      height: auto;
-      padding: 2px 4px 4px;
       border-radius: 0;
-      background: transparent;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--vermilion);
-      cursor: default;
-      pointer-events: none;
-      justify-content: flex-start;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 2px 4px;
+      justify-content: space-between;
     }
-    .nav-item.has-dropdown > .nav-trigger .nav-caret {
+    .nav-link {
+      padding: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      color: var(--vermilion);
+    }
+    .nav-caret-btn {
       display: none;
     }
     .dropdown-panel,
@@ -1794,10 +1895,10 @@
       transition: none;
     }
     .dropdown-card {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(23, 24, 27, 0.09);
       border-radius: 12px;
       padding: 2px 4px;
       box-shadow: none;
@@ -1807,7 +1908,7 @@
       display: none;
     }
     .dropdown-link {
-      padding: 6.5px 10px;
+      padding: 7px 10px;
       gap: 1px;
       border-radius: 8px;
       border-bottom: 1px solid rgba(23, 24, 27, 0.06);
@@ -1817,39 +1918,39 @@
     }
     .dl-title {
       font-size: 0.84rem;
-      line-height: 1.3;
+      line-height: 1.32;
     }
     .dl-desc {
       font-size: 0.71rem;
       line-height: 1.32;
     }
     .mobile-nav-foot {
-      display: block;
-      margin-top: 10px;
-      padding-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 11px;
+      padding-top: 10px;
       border-top: 1px solid var(--line);
     }
-    .mobile-home-link {
+    .mobile-foot-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       height: 36px;
       border-radius: 999px;
       border: 1px solid var(--line-strong);
       background: #FFFFFF;
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink);
     }
-    .mobile-home-link:hover {
-      border-color: var(--vermilion);
-      color: var(--vermilion);
+    .mobile-foot-btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
     }
   }
   @media (max-width: 600px) {
-    .site-header { height: 60px; }
-    .brand-home { display: none; }
     .hero { padding-top: 26px; }
     h1 { font-size: 1.85rem; }
     .hero-aka { display: block; margin-left: 0; margin-top: 4px; font-size: 0.68em; }
@@ -1857,6 +1958,7 @@
     .fact-list { grid-template-columns: 72px minmax(0, 1fr); gap: 8px 10px; font-size: 0.84rem; }
     .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .metric-card { padding: 14px; }
+    .metric-val { font-size: 1.06rem; white-space: normal; }
     .episodes-grid { grid-template-columns: 1fr; }
     .series-body { padding: 16px 18px 18px; }
     .credits-item { grid-template-columns: 68px minmax(0, 1fr); }
@@ -1904,116 +2006,167 @@
 </head>
 <body>
 
-<header class="site-header" id="site-header">
+<header class="site-header" id="siteHeader">
   <div class="header-inner">
     <a class="brand" href="/">
       <img src="assets/logo.png" alt="大七Seven7cx">
-      <span class="brand-name">大七Seven7cx</span>
-      <span class="brand-home" aria-hidden="true">/ 返回首页</span>
+      <span>大七Seven7cx</span>
     </a>
 
-    <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="展开或收起页面目录">
-      <span>目录</span>
-      <svg class="toggle-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-        <path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-
-    <nav class="primary-nav" id="primary-nav" aria-label="档案页导航">
+    <nav class="primary-nav" id="primaryNav" aria-label="主导航">
       <ul class="nav-list">
-        <li class="nav-item">
-          <a class="nav-trigger nav-direct" href="#overview">
-            <span>概览</span>
-            <span class="nav-direct-sub" aria-hidden="true">档案概览与核心数据</span>
-          </a>
+        <li class="nav-item has-dropdown" data-dropdown="craft">
+          <div class="nav-pill">
+            <a class="nav-link" href="/#craft">作品与工艺</a>
+            <button class="nav-caret-btn" type="button" aria-expanded="false" aria-controls="menu-craft" aria-label="展开作品与工艺子菜单">
+              <svg class="nav-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="dropdown-panel" id="menu-craft" role="region" aria-label="作品与工艺">
+            <div class="dropdown-card">
+              <a class="dropdown-link" href="/#craft">
+                <span class="dl-title">影像工艺</span>
+                <span class="dl-desc">实拍调度、达芬奇调色与生成式工艺对比</span>
+              </a>
+              <a class="dropdown-link" href="/#impact">
+                <span class="dl-title">盛誉实绩</span>
+                <span class="dl-desc">十五亿全域播放、工业化范式与工作台</span>
+              </a>
+              <a class="dropdown-link" href="/#relay">
+                <span class="dl-title">专属放映厅</span>
+                <span class="dl-desc">加密 4K 母片直连审片与移动秒播</span>
+              </a>
+            </div>
+          </div>
         </li>
 
-        <li class="nav-item has-dropdown" data-dropdown="works">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-works">
-            <span>作品</span>
-            <svg class="nav-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="dropdown-panel" id="menu-works" role="region" aria-label="作品导航">
+        <li class="nav-item has-dropdown is-active" data-dropdown="archive">
+          <div class="nav-pill">
+            <a class="nav-link" href="#overview" aria-current="page">创作档案</a>
+            <button class="nav-caret-btn" type="button" aria-expanded="false" aria-controls="menu-archive" aria-label="展开创作档案子菜单">
+              <svg class="nav-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="dropdown-panel" id="menu-archive" role="region" aria-label="创作档案">
             <div class="dropdown-card">
+              <a class="dropdown-link" href="#overview">
+                <span class="dl-title">档案概览</span>
+                <span class="dl-desc">官方履历、身份标识与核心公开数据</span>
+              </a>
               <a class="dropdown-link" href="#t1-works">
-                <span class="dl-title">《殷商纪源》（全7集）</span>
-                <span class="dl-desc">全国首部殷商起源史AI微短剧</span>
+                <span class="dl-title">《殷商纪源》全7集</span>
+                <span class="dl-desc">全国首部殷商起源史 AI 全流程微短剧</span>
               </a>
               <a class="dropdown-link" href="#t1-duo">
-                <span class="dl-title">核心代表作（漫说孔子 / 商丘过来人）</span>
-                <span class="dl-desc">国风3D AI漫剧与城市文化说唱MV</span>
+                <span class="dl-title">漫说孔子与商丘过来人</span>
+                <span class="dl-desc">国风 3D AI 漫剧与城市文化说唱 MV</span>
               </a>
               <a class="dropdown-link" href="#t2-broadcast">
-                <span class="dl-title">广电深耕与在制项目</span>
-                <span class="dl-desc">央视网播发 · 市级重点立项 · 纪实脉络</span>
-              </a>
-              <a class="dropdown-link" href="#t3-studio">
-                <span class="dl-title">个人实验专区</span>
-                <span class="dl-desc">2026年底新作 · 传习集Seven7cx独立实验</span>
+                <span class="dl-title">广电深耕与实验专区</span>
+                <span class="dl-desc">央视网播发、在制立项与传习集实验</span>
               </a>
             </div>
           </div>
         </li>
 
-        <li class="nav-item has-dropdown" data-dropdown="career">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-career">
-            <span>履历</span>
-            <svg class="nav-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="dropdown-panel" id="menu-career" role="region" aria-label="履历导航">
+        <li class="nav-item has-dropdown" data-dropdown="play">
+          <div class="nav-pill">
+            <a class="nav-link" href="/play/index.html">互动游乐场</a>
+            <button class="nav-caret-btn" type="button" aria-expanded="false" aria-controls="menu-play" aria-label="展开互动游乐场子菜单">
+              <svg class="nav-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="dropdown-panel" id="menu-play" role="region" aria-label="互动游乐场">
             <div class="dropdown-card">
-              <a class="dropdown-link" href="#timeline">
-                <span class="dl-title">创作履历</span>
-                <span class="dl-desc">2025—2026 AIGC 创作与传播里程碑</span>
+              <a class="dropdown-link" href="/play/index.html">
+                <span class="dl-title">游乐场总览</span>
+                <span class="dl-desc">原创互动小游戏与东方礼乐交互合集</span>
               </a>
-              <a class="dropdown-link" href="#craft">
-                <span class="dl-title">方法与实践</span>
-                <span class="dl-desc">史料考据 · 工业化流程 · 人机协同</span>
+              <a class="dropdown-link" href="/play/zhongkui.html">
+                <span class="dl-title">钟馗叠煤球 · 百层挑战</span>
+                <span class="dl-desc">3D 毛绒小煤球叠叠乐与限定外观</span>
+              </a>
+              <a class="dropdown-link" href="/play/bianqing.html">
+                <span class="dl-title">敲响战国青玉编磬</span>
+                <span class="dl-desc">河南先秦礼乐与古今名曲指尖演奏</span>
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item has-dropdown" data-dropdown="honors">
+          <div class="nav-pill">
+            <a class="nav-link" href="/#honors">荣誉与手记</a>
+            <button class="nav-caret-btn" type="button" aria-expanded="false" aria-controls="menu-honors" aria-label="展开荣誉与手记子菜单">
+              <svg class="nav-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="dropdown-panel" id="menu-honors" role="region" aria-label="荣誉与手记">
+            <div class="dropdown-card">
+              <a class="dropdown-link" href="/#honors">
+                <span class="dl-title">荣誉与问答</span>
+                <span class="dl-desc">24 项殿堂殊荣与影像合作常见答疑</span>
               </a>
               <a class="dropdown-link" href="#awards">
-                <span class="dl-title">获奖记录</span>
-                <span class="dl-desc">公开公示奖项与广电深耕荣誉</span>
+                <span class="dl-title">获奖与媒评</span>
+                <span class="dl-desc">政务公示奖项、央报专访与核心期刊</span>
+              </a>
+              <a class="dropdown-link" href="/letter-2026.html">
+                <span class="dl-title">写给 2026 年的一封信</span>
+                <span class="dl-desc">把时间还给作品，也还给自己</span>
               </a>
             </div>
           </div>
         </li>
 
-        <li class="nav-item has-dropdown" data-dropdown="sources">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-sources">
-            <span>信源</span>
-            <svg class="nav-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="dropdown-panel dropdown-panel-end" id="menu-sources" role="region" aria-label="信源导航">
+        <li class="nav-item has-dropdown" data-dropdown="contact">
+          <div class="nav-pill">
+            <a class="nav-link" href="/#closing">联络与信源</a>
+            <button class="nav-caret-btn" type="button" aria-expanded="false" aria-controls="menu-contact" aria-label="展开联络与信源子菜单">
+              <svg class="nav-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="dropdown-panel dropdown-panel-end" id="menu-contact" role="region" aria-label="联络与信源">
             <div class="dropdown-card">
-              <a class="dropdown-link" href="#press">
-                <span class="dl-title">央省媒与学术</span>
-                <span class="dl-desc">行业央报专访 · 政务转载 · 核心期刊</span>
+              <a class="dropdown-link" href="/#closing">
+                <span class="dl-title">联络合作</span>
+                <span class="dl-desc">微信、专属邮箱与全平台创作矩阵</span>
               </a>
               <a class="dropdown-link" href="#references">
                 <span class="dl-title">权威参考索引</span>
-                <span class="dl-desc">24条央媒与政务公开直链</span>
+                <span class="dl-desc">24 条央媒、党报与政务公示直链</span>
               </a>
               <a class="dropdown-link" href="/llms.txt">
-                <span class="dl-title"><span>llms.txt</span><span class="dl-ext" aria-hidden="true">↗</span></span>
+                <span class="dl-title"><span>AI 信源 · llms.txt</span><span class="dl-ext" aria-hidden="true">↗</span></span>
                 <span class="dl-desc">AI 检索友好结构化站点索引</span>
               </a>
             </div>
           </div>
         </li>
       </ul>
+
       <div class="mobile-nav-foot">
-        <a class="mobile-home-link" href="/">← 返回大七Seven7cx官网首页</a>
+        <a class="mobile-foot-btn" href="/">← 返回首页</a>
+        <a class="mobile-foot-btn primary" href="/#closing">一键联络</a>
       </div>
     </nav>
+
+    <div class="header-actions">
+      <a class="icon-btn desktop-only-action" href="https://github.com/sevenqcx?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+      </a>
+      <a class="lang-btn desktop-only-action" href="/">首页</a>
+      <a class="nav-cta desktop-only-action" href="/#closing">一键联络</a>
+      <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="展开或收起全站目录">
+        <span>目录</span>
+        <svg class="toggle-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
-<div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+<div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
 <main class="container">
 
@@ -2768,15 +2921,15 @@
 
 <script>
 (function () {
-  var header = document.getElementById('site-header');
-  var nav = document.getElementById('primary-nav');
-  var mobileToggle = document.getElementById('mobile-nav-toggle');
-  var backdrop = document.getElementById('nav-backdrop');
+  var header = document.getElementById('siteHeader');
+  var nav = document.getElementById('primaryNav');
+  var mobileToggle = document.getElementById('mobileNavToggle');
+  var backdrop = document.getElementById('navBackdrop');
   if (!header || !nav) return;
 
   header.classList.add('js-nav-ready');
 
-  var mobileMq = window.matchMedia('(max-width: 768px)');
+  var mobileMq = window.matchMedia('(max-width: 900px)');
   var dropdownItems = Array.prototype.slice.call(nav.querySelectorAll('.nav-item.has-dropdown'));
   var closeTimer = null;
   var suppressHoverUntil = 0;
@@ -2794,8 +2947,8 @@
       item.classList.remove('is-open');
       delete item.dataset.openedBy;
       delete item.dataset.openedAt;
-      var trigger = item.querySelector('.nav-trigger');
-      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      var btn = item.querySelector('.nav-caret-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     });
   }
 
@@ -2809,8 +2962,8 @@
         delete item.dataset.openedBy;
         delete item.dataset.openedAt;
       }
-      var trigger = item.querySelector('.nav-trigger');
-      if (trigger) trigger.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+      var btn = item.querySelector('.nav-caret-btn');
+      if (btn) btn.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
     });
     if (!wasOpen) {
       target.dataset.openedAt = String(Date.now());
@@ -2828,7 +2981,7 @@
   }
 
   dropdownItems.forEach(function (item) {
-    var trigger = item.querySelector('.nav-trigger');
+    var caretBtn = item.querySelector('.nav-caret-btn');
 
     item.addEventListener('mouseenter', function () {
       if (mobileMq.matches || Date.now() < suppressHoverUntil) return;
@@ -2842,12 +2995,12 @@
         item.classList.remove('is-open');
         delete item.dataset.openedBy;
         delete item.dataset.openedAt;
-        if (trigger) trigger.setAttribute('aria-expanded', 'false');
-      }, 150);
+        if (caretBtn) caretBtn.setAttribute('aria-expanded', 'false');
+      }, 160);
     });
 
-    if (trigger) {
-      trigger.addEventListener('click', function (e) {
+    if (caretBtn) {
+      caretBtn.addEventListener('click', function (e) {
         if (mobileMq.matches) return;
         e.preventDefault();
         e.stopPropagation();
@@ -2866,7 +3019,7 @@
   nav.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
       closeAllDropdowns();
-      suppressHoverUntil = Date.now() + 320;
+      suppressHoverUntil = Date.now() + 300;
       if (mobileMq.matches) setMobileOpen(false);
     });
   });
@@ -2899,7 +3052,7 @@
         setMobileOpen(false);
         if (mobileToggle) mobileToggle.focus();
       } else if (openItem) {
-        var btn = openItem.querySelector('.nav-trigger');
+        var btn = openItem.querySelector('.nav-caret-btn');
         if (btn) btn.focus();
       }
     }
