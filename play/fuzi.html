@@ -1,0 +1,3243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>今天必须把福字贴正 · 互动游乐场 · 大七Seven7cx</title>
+<meta name="description" content="大七Seven7cx 原创贺岁互动小游戏《今天必须把福字贴正》：8 关真·强迫症阶梯挑战、故宫年礼美学、《华灯初上》贺岁配乐与实况正福战报卡。">
+<meta property="og:title" content="今天必须把福字贴正 · 大七Seven7cx">
+<meta property="og:description" content="这幅过年大红福字贴歪了 8.4°，强迫症撑不过 2 秒，快来扶正接好运！">
+<meta property="og:image" content="https://77cx.cn/play/assets/play-fuzi-cover.jpg">
+<meta property="og:url" content="https://77cx.cn/play/fuzi.html">
+<link rel="icon" href="../assets/logo.png">
+<style>
+  :root {
+    --crimson-deep: #240406;
+    --crimson-dark: #3d0b0e;
+    --crimson-mid: #5c1014;
+    --vermilion: #b82520;
+    --gold-bright: #fbf0cf;
+    --gold-soft: #f3dfb0;
+    --gold-main: #e8c57b;
+    --gold-bronze: #c79a4b;
+    --gold-muted: #9c6e2f;
+    --jade-light: #9ce6c8;
+    --pine: #165b46;
+    --paper: #fbf5e8;
+    --danger: #f87171;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-serif: "Songti SC", "STSong", Georgia, serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #1c0406;
+    color: var(--gold-bright);
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Ambient desktop theatre backdrop */
+  .ambient-bg {
+    position: fixed;
+    inset: -24px;
+    z-index: 0;
+    background: url('./assets/fuzi/door-scene.jpg') center center / cover no-repeat;
+    filter: blur(22px) brightness(0.36) saturate(1.1);
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .palace-frame {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    height: 100dvh;
+    max-height: 920px;
+    overflow: hidden;
+    background-color: var(--crimson-dark);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 64px rgba(0, 0, 0, 0.78);
+  }
+
+  @media (min-width: 481px) {
+    .palace-frame {
+      height: min(100dvh, 860px);
+      border-radius: 22px;
+      border: 1px solid rgba(232, 197, 123, 0.34);
+    }
+  }
+
+  .door-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .door-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(circle at 50% 44%, rgba(232, 197, 123, 0.08) 0%, rgba(44, 7, 10, 0.46) 62%, rgba(24, 4, 6, 0.84) 100%);
+    pointer-events: none;
+  }
+
+  .main-layer {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: max(12px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .top-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  .back-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: rgba(26, 6, 8, 0.56);
+    border: 1px solid rgba(232, 197, 123, 0.36);
+    color: var(--gold-soft);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: opacity 0.15s, border-color 0.15s;
+  }
+
+  .back-pill:hover {
+    border-color: rgba(232, 197, 123, 0.72);
+  }
+
+  .back-pill:active {
+    opacity: 0.75;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-soft);
+    letter-spacing: 1px;
+  }
+
+  .stage-counter {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(232, 197, 123, 0.76);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .hud-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: rgba(26, 6, 8, 0.52);
+    border: 1px solid rgba(232, 197, 123, 0.42);
+    color: var(--gold-soft);
+    transition: opacity 0.15s, transform 0.12s;
+  }
+
+  .hud-btn:active {
+    opacity: 0.75;
+    transform: scale(0.97);
+  }
+
+  .hud-btn.is-muted {
+    background: rgba(18, 4, 6, 0.78);
+    border-color: rgba(232, 197, 123, 0.22);
+    color: rgba(251, 245, 232, 0.56);
+  }
+
+  .hud-btn.is-share {
+    background: rgba(22, 91, 70, 0.94);
+    border-color: rgba(232, 197, 123, 0.54);
+    color: var(--paper);
+  }
+
+  @media (max-width: 370px) {
+    .main-layer { padding-left: 12px; padding-right: 12px; }
+    .back-pill, .hud-btn { padding: 0 7px; font-size: 11px; height: 30px; }
+    .brand-name { font-size: 14px; }
+  }
+
+  /* 8-stage dots */
+  .stage-dots {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .dot-hit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 2px;
+    cursor: pointer;
+  }
+
+  .dot-pill {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(232, 197, 123, 0.28);
+    border: 1px solid rgba(232, 197, 123, 0.24);
+    transition: width 0.2s ease-out, background-color 0.2s ease-out, border-color 0.2s ease-out;
+  }
+
+  .dot-hit.is-done .dot-pill {
+    background: var(--gold-bronze);
+    border-color: rgba(232, 197, 123, 0.72);
+  }
+
+  .dot-hit.is-active .dot-pill {
+    width: 24px;
+    background: var(--gold-main);
+    border-color: rgba(251, 245, 232, 0.76);
+  }
+
+  /* Stage title & status */
+  .stage-header {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .stage-title-row {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stage-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold-bright);
+    letter-spacing: 3px;
+    padding-left: 3px;
+    white-space: nowrap;
+  }
+
+  .replay-link {
+    position: absolute;
+    right: 0;
+    font-size: 12px;
+    color: rgba(232, 197, 123, 0.66);
+    letter-spacing: 1px;
+    padding: 4px 6px;
+    white-space: nowrap;
+  }
+
+  .replay-link:hover {
+    color: var(--gold-bright);
+  }
+
+  .status-slot {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .status-toast {
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: rgba(20, 4, 6, 0.76);
+    border: 1px solid rgba(232, 197, 123, 0.48);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold-bright);
+    white-space: nowrap;
+  }
+
+  .status-banner {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold-main);
+    letter-spacing: 1px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .status-hint {
+    font-size: 12px;
+    color: rgba(232, 197, 123, 0.78);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  /* Stage body */
+  .stage-root {
+    margin-top: 4px;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .stage-arena {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stage-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Spirit level bar */
+  .spirit-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px;
+  }
+
+  .spirit-track {
+    position: relative;
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(26, 6, 8, 0.54);
+    border: 1px solid rgba(232, 197, 123, 0.44);
+  }
+
+  .spirit-charge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, rgba(232, 197, 123, 0.24) 0%, rgba(232, 197, 123, 0.82) 100%);
+  }
+
+  .spirit-center-mark {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 12px;
+    margin-left: -6px;
+    border-left: 1px solid rgba(232, 197, 123, 0.82);
+    border-right: 1px solid rgba(232, 197, 123, 0.82);
+  }
+
+  .spirit-bubble {
+    position: absolute;
+    top: 1px;
+    width: 18px;
+    height: 6px;
+    margin-left: -9px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #9ce6c8 0%, #1d7a5e 100%);
+    transition: left 0.14s ease-out;
+  }
+
+  .spirit-bubble.is-leveled {
+    background: linear-gradient(90deg, #fbf0cf 0%, #c79a4b 100%);
+  }
+
+  .spirit-angle {
+    width: 48px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: rgba(251, 245, 232, 0.88);
+  }
+
+  .spirit-angle.is-leveled {
+    color: var(--gold-main);
+  }
+
+  /* Nudge buttons */
+  .btn-pair {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .nudge-btn {
+    flex: 1;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(38, 7, 9, 0.72);
+    border: 1px solid rgba(232, 197, 123, 0.48);
+    box-shadow: 0 8px 20px rgba(18, 3, 4, 0.38);
+    color: var(--gold-soft);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    transition: opacity 0.12s, transform 0.1s, border-color 0.15s;
+  }
+
+  .nudge-btn:hover {
+    border-color: rgba(232, 197, 123, 0.8);
+  }
+
+  .nudge-btn:active {
+    opacity: 0.8;
+    transform: scale(0.98);
+  }
+
+  .gold-btn {
+    flex: 1;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, #ebd094 0%, #c79a4b 100%);
+    border: 1px solid rgba(251, 245, 232, 0.65);
+    color: var(--crimson-dark);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    transition: opacity 0.12s, transform 0.1s;
+  }
+
+  .gold-btn:active {
+    opacity: 0.84;
+    transform: scale(0.98);
+  }
+
+  .gold-btn.is-sweet {
+    background: linear-gradient(90deg, #1b7458 0%, #165b46 100%);
+    color: var(--paper);
+  }
+
+  .gold-btn.is-torn {
+    background: rgba(184, 37, 32, 0.9);
+    color: var(--paper);
+  }
+
+  /* Stage 1 */
+  .center-plumb {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 50%;
+    width: 1px;
+    background: rgba(232, 197, 123, 0.24);
+    pointer-events: none;
+  }
+
+  .center-plumb.is-cleared {
+    background: rgba(232, 197, 123, 0.76);
+  }
+
+  .brass-nail {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fbf0cf 0%, #c79a4b 72%, #6e4a14 100%);
+    border: 1px solid rgba(251, 245, 232, 0.65);
+    pointer-events: none;
+  }
+
+  .fu-aura {
+    position: absolute;
+    width: 284px;
+    height: 284px;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 197, 123, 0.76);
+    background: radial-gradient(circle, rgba(232, 197, 123, 0.28) 0%, rgba(232, 197, 123, 0) 70%);
+    pointer-events: none;
+  }
+
+  .fu-diamond-wrap {
+    position: relative;
+    width: min(264px, 68vw);
+    height: min(264px, 68vw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.16s ease-out;
+    filter: drop-shadow(0 18px 28px rgba(18, 3, 4, 0.56));
+    pointer-events: none;
+  }
+
+  .fu-diamond-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+  }
+
+  .tap-halves {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    cursor: grab;
+  }
+
+  .tap-halves:active {
+    cursor: grabbing;
+  }
+
+  .tap-half {
+    flex: 1;
+    height: 100%;
+  }
+
+  /* Stage 2: Door Gods */
+  .door-gods-row {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .god-card-col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .god-frame {
+    width: min(150px, 39vw);
+    height: min(202px, 52vw);
+    padding: 4px;
+    border-radius: 6px;
+    background: var(--crimson-dark);
+    border: 1px solid rgba(232, 197, 123, 0.34);
+    box-shadow: 0 10px 22px rgba(16, 2, 3, 0.5);
+    transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, border-color 0.18s;
+  }
+
+  .god-frame.is-selected {
+    border: 1.5px solid rgba(232, 197, 123, 0.96);
+    box-shadow: 0 16px 32px rgba(16, 2, 3, 0.66), 0 0 20px rgba(232, 197, 123, 0.32);
+  }
+
+  .god-frame.is-ok {
+    border: 1.5px solid rgba(156, 230, 200, 0.92);
+  }
+
+  .god-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+    pointer-events: none;
+  }
+
+  .god-deg {
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    color: rgba(232, 197, 123, 0.65);
+  }
+
+  .god-deg.is-selected { color: var(--gold-soft); }
+  .god-deg.is-ok { color: var(--jade-light); }
+
+  /* Stage 3: 99.9% */
+  .meta-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .lock-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lock-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(232, 197, 123, 0.28);
+    border: 1px solid rgba(251, 245, 232, 0.55);
+    transition: width 0.2s, background-color 0.2s;
+  }
+
+  .lock-dot.is-cur { background: var(--gold-main); }
+  .lock-dot.is-done { width: 18px; background: var(--jade-light); }
+
+  .timer-label {
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    color: var(--gold-main);
+  }
+
+  .timer-label.is-urgent { color: var(--danger); }
+
+  .big-pct {
+    font-size: clamp(44px, 13vw, 56px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    color: var(--paper);
+    line-height: 1.08;
+  }
+
+  .big-pct.is-sweet { color: var(--jade-light); }
+  .big-pct.is-cleared { color: var(--gold-main); }
+
+  .zoom-meter-wrap {
+    width: 100%;
+    padding: 0 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .zoom-meter-track {
+    position: relative;
+    height: 20px;
+    width: 100%;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(26, 6, 8, 0.62);
+    border: 1px solid rgba(232, 197, 123, 0.48);
+  }
+
+  .zoom-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: rgba(156, 230, 200, 0.26);
+    border-left: 1.5px solid var(--gold-main);
+    border-right: 1.5px solid var(--gold-main);
+  }
+
+  .zoom-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.06s linear;
+    background: linear-gradient(90deg, #b82520 0%, #e8c57b 100%);
+  }
+
+  .zoom-fill.is-sweet { background: linear-gradient(90deg, #c79a4b 0%, #9ce6c8 100%); }
+  .zoom-fill.is-cleared { background: linear-gradient(90deg, #ebd094 0%, #9ce6c8 100%); }
+
+  .zoom-ticks {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+
+  /* Stage 4: Peel */
+  .gift-box {
+    width: 100%;
+    height: 164px;
+    padding: 20px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(155deg, rgba(132, 24, 22, 0.92) 0%, rgba(74, 12, 15, 0.94) 100%);
+    border: 1px solid rgba(232, 197, 123, 0.56);
+    box-shadow: 0 18px 36px rgba(18, 3, 4, 0.52);
+  }
+
+  .gift-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(232, 197, 123, 0.82);
+    letter-spacing: 4px;
+    padding-left: 4px;
+  }
+
+  .seal-strip {
+    position: relative;
+    margin-top: 16px;
+    height: 48px;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: rgba(38, 7, 9, 0.78);
+    border: 1px solid rgba(232, 197, 123, 0.44);
+  }
+
+  .sticky-knot {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 35%;
+    width: 40%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(26, 6, 8, 0.36);
+    border-left: 1px dashed rgba(232, 197, 123, 0.74);
+    border-right: 1px dashed rgba(232, 197, 123, 0.74);
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(232, 197, 123, 0.9);
+    pointer-events: none;
+  }
+
+  .peeled-part {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, #ebd094 0%, #c79a4b 100%);
+    transition: width 0.14s ease-out;
+    color: var(--crimson-dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .unpeeled-part {
+    height: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, #b82520 0%, #8f1916 100%);
+    border-left: 2px solid var(--gold-main);
+    color: var(--paper);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    white-space: nowrap;
+  }
+
+  .torn-part {
+    height: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    border-left: 2px dashed #c7b89e;
+    color: var(--vermilion);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tension-row {
+    width: 100%;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tension-track {
+    position: relative;
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(26, 6, 8, 0.56);
+    border: 1px solid rgba(232, 197, 123, 0.36);
+  }
+
+  .tension-redline {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 82%;
+    width: 2px;
+    z-index: 2;
+    background: var(--danger);
+  }
+
+  .tension-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.09s linear;
+  }
+
+  /* Stage 5: 12 Envelopes */
+  .env-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 0 4px;
+  }
+
+  .env-cell {
+    position: relative;
+    height: 64px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding-left: 2px;
+    background: rgba(26, 6, 8, 0.36);
+    border: 1px solid rgba(232, 197, 123, 0.16);
+    color: rgba(232, 197, 123, 0.35);
+    transition: transform 0.1s, opacity 0.15s;
+  }
+
+  .env-cell.has-dot {
+    background: linear-gradient(155deg, rgba(162, 28, 24, 0.92) 0%, rgba(92, 14, 17, 0.92) 100%);
+    border-color: rgba(232, 197, 123, 0.56);
+    box-shadow: 0 8px 18px rgba(18, 3, 4, 0.42);
+    color: var(--paper);
+    cursor: pointer;
+  }
+
+  .env-cell.has-dot:active {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+
+  .env-badge {
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: #d92d20;
+    border: 1px solid rgba(251, 245, 232, 0.78);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  /* Stage 6: Banner */
+  .banner-rail {
+    position: relative;
+    width: 100%;
+    height: 128px;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(26, 6, 8, 0.44);
+    border: 1px solid rgba(232, 197, 123, 0.36);
+    cursor: pointer;
+  }
+
+  .banner-target {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    width: 160px;
+    border-radius: 10px;
+    border: 1px dashed rgba(232, 197, 123, 0.54);
+    pointer-events: none;
+  }
+
+  .banner-target.is-cleared {
+    border: 1px solid rgba(156, 230, 200, 0.92);
+  }
+
+  .banner-plaque {
+    width: 154px;
+    height: 64px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #b82520 0%, #861614 100%);
+    border: 1.5px solid var(--gold-main);
+    box-shadow: 0 12px 26px rgba(18, 3, 4, 0.56);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 4px;
+    padding-left: 4px;
+    will-change: transform;
+  }
+
+  /* Stage 7: Window Paper Cut */
+  .wheel-outer {
+    position: relative;
+    width: 234px;
+    height: 234px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(26, 6, 8, 0.36);
+    border: 1px solid rgba(232, 197, 123, 0.42);
+  }
+
+  .wheel-outer.is-locked {
+    border: 2px solid rgba(156, 230, 200, 0.92);
+  }
+
+  .wheel-cross-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(232, 197, 123, 0.36);
+  }
+
+  .wheel-cross-h {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(232, 197, 123, 0.36);
+  }
+
+  .wheel-disc {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #b82520 0%, #861614 75%, #5c0e11 100%);
+    border: 2px solid var(--gold-main);
+    box-shadow: 0 14px 30px rgba(18, 3, 4, 0.56);
+    transition: transform 0.14s ease-out;
+  }
+
+  .wheel-sq {
+    position: absolute;
+    width: 124px;
+    height: 124px;
+    border: 1.5px solid rgba(232, 197, 123, 0.9);
+    background: rgba(232, 197, 123, 0.08);
+  }
+
+  .wheel-sq-rot {
+    position: absolute;
+    width: 124px;
+    height: 124px;
+    transform: rotate(45deg);
+    border: 1.5px solid rgba(232, 197, 123, 0.9);
+    background: rgba(232, 197, 123, 0.06);
+  }
+
+  .wheel-pip {
+    position: absolute;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+  }
+
+  .wheel-core {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #9c1c18;
+    border: 1.5px solid var(--gold-main);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+
+  .btn-quad {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .quad-btn {
+    flex: 1;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(38, 7, 9, 0.72);
+    border: 1px solid rgba(232, 197, 123, 0.45);
+    color: var(--gold-soft);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .quad-btn:active {
+    opacity: 0.78;
+    transform: scale(0.97);
+  }
+
+  /* Stage 8: Triple Gallery */
+  .triple-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .triple-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .triple-god-frame {
+    width: min(92px, 24vw);
+    height: min(124px, 32vw);
+    padding: 4px;
+    border-radius: 6px;
+    background: var(--crimson-dark);
+    border: 1px solid rgba(232, 197, 123, 0.34);
+    box-shadow: 0 8px 18px rgba(16, 2, 3, 0.45);
+    transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, border-color 0.16s;
+  }
+
+  .triple-god-frame.is-selected {
+    border: 1.5px solid rgba(232, 197, 123, 0.96);
+    box-shadow: 0 14px 26px rgba(16, 2, 3, 0.62), 0 0 18px rgba(232, 197, 123, 0.3);
+  }
+
+  .triple-god-frame.is-ok {
+    border: 1.5px solid rgba(156, 230, 200, 0.92);
+  }
+
+  .triple-god-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+    pointer-events: none;
+  }
+
+  .triple-fu-ring {
+    width: min(124px, 31vw);
+    height: min(124px, 31vw);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    transition: transform 0.16s ease-out, border-color 0.16s;
+  }
+
+  .triple-fu-ring.is-selected {
+    border: 1px dashed rgba(232, 197, 123, 0.85);
+  }
+
+  .triple-fu-ring.is-ok {
+    border: 1.5px solid rgba(156, 230, 200, 0.92);
+  }
+
+  .triple-fu-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 4, 6, 0.82);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .modal-backdrop.is-open {
+    display: flex;
+  }
+
+  .modal-backdrop.is-clear {
+    z-index: 9999;
+  }
+
+  .xuan-card-outer {
+    width: 100%;
+    max-width: 336px;
+    border-radius: 16px;
+    padding: 8px;
+    background: var(--paper);
+    border: 1px solid rgba(199, 154, 75, 0.74);
+    box-shadow: 0 26px 56px rgba(12, 2, 3, 0.74);
+    color: var(--crimson-mid);
+  }
+
+  .xuan-card-inner {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid rgba(199, 154, 75, 0.45);
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .clear-seal-line {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold-muted);
+    letter-spacing: 2px;
+    padding-left: 2px;
+  }
+
+  .clear-hero-num {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--crimson-mid);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .gold-hairline {
+    height: 1px;
+    width: 64px;
+    background: rgba(199, 154, 75, 0.48);
+  }
+
+  .gold-hairline.is-full {
+    width: 100%;
+    background: rgba(199, 154, 75, 0.34);
+  }
+
+  .clear-forecast {
+    font-size: 14px;
+    font-weight: 600;
+    color: #78462c;
+    letter-spacing: 1.5px;
+    padding-left: 1.5px;
+  }
+
+  .modal-cta-gold {
+    width: 100%;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, #ebd094 0%, #c79a4b 100%);
+    border: 1px solid rgba(156, 110, 47, 0.45);
+    color: var(--crimson-dark);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding-left: 1.5px;
+  }
+
+  .modal-cta-pine {
+    width: 100%;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pine);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .modal-foot-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 2px;
+  }
+
+  .modal-foot-btn {
+    flex: 1;
+    padding: 6px 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: #8f5e2c;
+  }
+
+  .modal-foot-btn.is-muted { color: #9c8c78; }
+  .modal-foot-btn.is-strong { color: var(--crimson-mid); font-weight: 600; }
+
+  .modal-foot-div {
+    width: 1px;
+    height: 14px;
+    background: rgba(199, 154, 75, 0.36);
+    flex-shrink: 0;
+  }
+
+  /* Report card specifics */
+  .report-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .report-sub {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold-muted);
+    letter-spacing: 1.5px;
+  }
+
+  .report-rank-title {
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--crimson-mid);
+    letter-spacing: 1px;
+  }
+
+  .vermilion-seal {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--vermilion);
+    border: 1px solid rgba(232, 197, 123, 0.72);
+    color: var(--paper);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .report-body-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: left;
+  }
+
+  .keepsake-box {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #541013;
+    border: 1px solid rgba(199, 154, 75, 0.55);
+  }
+
+  .keepsake-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+  }
+
+  .keepsake-fu {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+  }
+
+  .report-focal-val {
+    font-size: 36px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    margin: 2px 0;
+  }
+
+  .metrics-strip {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-radius: 8px;
+    background: rgba(199, 154, 75, 0.1);
+    border: 1px solid rgba(199, 154, 75, 0.28);
+  }
+
+  .metric-cell {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .metric-k { font-size: 12px; color: var(--gold-muted); white-space: nowrap; }
+  .metric-v { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--crimson-mid); white-space: nowrap; }
+  .metric-v.is-pine { color: var(--pine); }
+
+  .metric-div {
+    width: 1px;
+    height: 28px;
+    background: rgba(199, 154, 75, 0.34);
+    flex-shrink: 0;
+  }
+
+  .report-comment {
+    width: 100%;
+    font-size: 12px;
+    font-weight: 500;
+    color: #78462c;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="ambient-bg" aria-hidden="true"></div>
+
+<div class="app-shell">
+  <div class="palace-frame" id="palaceFrame">
+    <img class="door-bg-img" src="./assets/fuzi/door-scene.jpg" alt="" aria-hidden="true">
+    <div class="door-vignette" aria-hidden="true"></div>
+
+    <div class="main-layer">
+      <header class="top-bar">
+        <div class="top-left">
+          <a class="back-pill" href="./index.html" aria-label="返回互动游乐场">← 游乐场</a>
+          <div class="brand-mark">
+            <span class="brand-name">正福</span>
+            <span class="stage-counter" id="stageCounter">1 / 8</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="hud-btn" id="btnMute" aria-pressed="false">♫ 声音开</button>
+          <button type="button" class="hud-btn" id="btnReport">战报</button>
+          <button type="button" class="hud-btn is-share" id="btnShare">分享</button>
+        </div>
+      </header>
+
+      <nav class="stage-dots" id="stageDots" aria-label="选择关卡"></nav>
+
+      <section class="stage-header">
+        <div class="stage-title-row">
+          <h1 class="stage-title" id="stageTitle" style="margin:0;">壹 · 贴正大福</h1>
+          <button type="button" class="replay-link" id="btnReplay">重来</button>
+        </div>
+        <div class="status-slot" id="statusSlot">
+          <span class="status-hint">轻扶归正，纳福迎春</span>
+        </div>
+      </section>
+
+      <main class="stage-root" id="stageRoot"></main>
+    </div>
+  </div>
+</div>
+
+<!-- Stage Clear Modal -->
+<div class="modal-backdrop is-clear" id="clearModal" role="dialog" aria-modal="true" aria-label="关卡达成">
+  <div class="xuan-card-outer">
+    <div class="xuan-card-inner">
+      <div class="clear-seal-line" id="clearSealLine">壹 / 捌 · 正福达成</div>
+      <div class="clear-hero-num" id="clearPrecision">0.02°</div>
+      <div class="gold-hairline"></div>
+      <div class="clear-forecast" id="clearForecast">下关 · 贴双门神</div>
+      <button type="button" class="modal-cta-gold" id="btnClearNext">进入第 2 关 →</button>
+      <button type="button" class="modal-cta-pine" id="btnClearShare">发给好友接正福</button>
+      <div class="modal-foot-row">
+        <button type="button" class="modal-foot-btn" id="btnClearReport">正福战报</button>
+        <div class="modal-foot-div"></div>
+        <button type="button" class="modal-foot-btn is-muted" id="btnClearStay">留在本关</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2027 Report Card Modal -->
+<div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-label="岁朝正福帖战报">
+  <div class="xuan-card-outer">
+    <div class="xuan-card-inner">
+      <div class="report-head">
+        <div>
+          <div class="report-sub">岁朝正福帖</div>
+          <div class="report-rank-title" id="repRankTitle">福字待扶正</div>
+        </div>
+        <div class="vermilion-seal" id="repSeal">待正</div>
+      </div>
+
+      <div class="gold-hairline is-full"></div>
+
+      <div class="report-body-row">
+        <div class="keepsake-box">
+          <img class="keepsake-bg" src="./assets/fuzi/door-scene.jpg" alt="" aria-hidden="true">
+          <img class="keepsake-fu" id="repFuImg" src="./assets/fuzi/fu-diamond.webp" alt="大红福字">
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div class="report-sub" id="repFocalLabel">当前倾斜</div>
+          <div class="report-focal-val" id="repFocalVal" style="color:#b82520;">8.4°</div>
+          <div style="font-size:12px;font-weight:500;color:#78462c;" id="repFocalSub">2027 迎春待正</div>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <span class="metric-k">已正关卡</span>
+          <span class="metric-v" id="repCleared">0 / 8</span>
+        </div>
+        <div class="metric-div"></div>
+        <div class="metric-cell">
+          <span class="metric-k">最高精度</span>
+          <span class="metric-v is-pine" id="repBest">待扶正</span>
+        </div>
+        <div class="metric-div"></div>
+        <div class="metric-cell">
+          <span class="metric-k">新年手稳</span>
+          <span class="metric-v" id="repSteady">62%</span>
+        </div>
+      </div>
+
+      <div class="report-comment" id="repComment">轻扶一寸 · 接住新年正福</div>
+
+      <button type="button" class="modal-cta-pine" id="btnRepShare">发给好友接正福</button>
+
+      <div class="modal-foot-row">
+        <button type="button" class="modal-foot-btn" id="btnRepReplay">重玩本关</button>
+        <div class="modal-foot-div"></div>
+        <button type="button" class="modal-foot-btn is-strong" id="btnRepClose">继续闯关</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const ASSETS = {
+    doorScene: './assets/fuzi/door-scene.jpg',
+    fuDiamond: './assets/fuzi/fu-diamond.webp',
+    doorGodLeft: './assets/fuzi/door-god-left.jpg',
+    doorGodRight: './assets/fuzi/door-god-right.jpg',
+    bgm: './assets/fuzi/bgm-huadeng.mp3',
+    sfx: {
+      woodTick: './assets/fuzi/sfx/wood-tick.mp3',
+      slideCreak: './assets/fuzi/sfx/slide-creak.mp3',
+      levelChime: './assets/fuzi/sfx/level-chime.mp3',
+      failBuzz: './assets/fuzi/sfx/fail-buzz.mp3',
+      popDot: './assets/fuzi/sfx/pop-dot.mp3',
+      peelTape: './assets/fuzi/sfx/peel-tape.mp3',
+      tileClack: './assets/fuzi/sfx/tile-clack.mp3',
+      winFanfare: './assets/fuzi/sfx/win-fanfare.mp3',
+    },
+  };
+
+  // Preload door gods silently for Stage 2 & Stage 8
+  [ASSETS.doorGodLeft, ASSETS.doorGodRight, ASSETS.fuDiamond].forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
+
+  const STAGES = [
+    { id: 1, numeral: '壹', shortName: '贴正大福', title: '壹 · 贴正大福', hint: '轻扶归正，纳福迎春', blessing: '正福达成' },
+    { id: 2, numeral: '贰', shortName: '贴双门神', title: '贰 · 贴双门神', hint: '轻点画框切换，双神齐正', blessing: '镇宅纳福' },
+    { id: 3, numeral: '叁', shortName: '鸿运满福', title: '叁 · 鸿运满福', hint: '14 秒双锁金窗，防过冲', blessing: '鸿运满格' },
+    { id: 4, numeral: '肆', shortName: '无痕揭封', title: '肆 · 无痕揭封', hint: '11.5 秒心跳节拍，急破慢粘', blessing: '顺遂无痕' },
+    { id: 5, numeral: '伍', shortName: '清零红包', title: '伍 · 清零红包', hint: '12.5 秒极限追清，末枚 5 躲', blessing: '清爽纳吉' },
+    { id: 6, numeral: '陆', shortName: '横批居中', title: '陆 · 横批居中', hint: '三匾连贴预判，二错打回', blessing: '万事胜意' },
+    { id: 7, numeral: '柒', shortName: '对齐窗花', title: '柒 · 对齐窗花', hint: '12 步精算抗风，0.35° 锁正', blessing: '窗明几净' },
+    { id: 8, numeral: '捌', shortName: '门楣三连福', title: '捌 · 门楣三连福', hint: '30 秒强联动抗风，0.30° 封神', blessing: '福运大满贯' },
+  ];
+
+  function getFestiveRank(clearedCount, bestPrecision) {
+    if (clearedCount >= 8) {
+      return { title: '福运大满贯', seal: '满贯', comment: `八关齐正 · 精度 ${bestPrecision.toFixed(2)}°`, steadiness: 99 };
+    }
+    if (clearedCount >= 5) {
+      return { title: '人间正福师', seal: '福师', comment: `已正 ${clearedCount} 关 · 手稳心定`, steadiness: 93 };
+    }
+    if (clearedCount >= 2) {
+      return { title: '新年好运满格', seal: '纳福', comment: `已正 ${clearedCount} 关 · 渐入佳境`, steadiness: 86 };
+    }
+    if (clearedCount === 1) {
+      return { title: '开年正福', seal: '正福', comment: `首福归正 · 精度 ${bestPrecision.toFixed(2)}°`, steadiness: 79 };
+    }
+    return { title: '福字待扶正', seal: '待正', comment: '轻扶一寸 · 接住新年正福', steadiness: 62 };
+  }
+
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+  function round2(v) { return Math.round(v * 100) / 100; }
+  function round1(v) { return Math.round(v * 10) / 10; }
+  function fmtDeg(v) { return (v > 0 ? '+' : '') + v.toFixed(1) + '°'; }
+
+  /* ==================== Audio Controller (Global Synced Mute) ==================== */
+  const audio = {
+    muted: false,
+    bgm: null,
+    bgmPlaying: false,
+    sfxCache: {},
+    activeSfx: null,
+
+    ensureBgm() {
+      if (this.bgm) return this.bgm;
+      const el = new Audio(ASSETS.bgm);
+      el.loop = true;
+      el.volume = 0.32;
+      el.preload = 'auto';
+      el.addEventListener('play', () => { this.bgmPlaying = true; });
+      el.addEventListener('pause', () => { this.bgmPlaying = false; });
+      el.addEventListener('ended', () => { this.bgmPlaying = false; });
+      el.addEventListener('error', () => { this.bgmPlaying = false; });
+      this.bgm = el;
+      return el;
+    },
+
+    startBgm() {
+      if (this.muted) return;
+      const el = this.ensureBgm();
+      el.volume = 0.32;
+      if (!this.bgmPlaying) {
+        const p = el.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    },
+
+    pauseBgm() {
+      if (!this.bgm) return;
+      try { this.bgm.pause(); } catch (_) {}
+      this.bgmPlaying = false;
+    },
+
+    stopSfx() {
+      if (this.activeSfx) {
+        try {
+          this.activeSfx.pause();
+          this.activeSfx.currentTime = 0;
+        } catch (_) {}
+        this.activeSfx = null;
+      }
+    },
+
+    setMuted(next) {
+      this.muted = next;
+      if (next) {
+        this.pauseBgm();
+        this.stopSfx();
+      } else {
+        this.startBgm();
+      }
+    },
+
+    vibrate(level) {
+      if (level === 'none' || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+      try {
+        const ms = level === 'heavy' ? 28 : level === 'medium' ? 18 : 10;
+        navigator.vibrate(ms);
+      } catch (_) {}
+    },
+
+    playSfx(key, vib = 'light') {
+      this.vibrate(vib);
+      if (this.muted) return;
+      const url = ASSETS.sfx[key];
+      if (!url) return;
+      this.stopSfx();
+      let el = this.sfxCache[key];
+      if (!el) {
+        el = new Audio(url);
+        el.preload = 'auto';
+        this.sfxCache[key] = el;
+      }
+      try {
+        el.currentTime = 0;
+        el.volume = 0.85;
+        this.activeSfx = el;
+        const p = el.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } catch (_) {}
+    },
+  };
+
+  /* ==================== App State ==================== */
+  const app = {
+    currentStage: 1,
+    clearedMap: {},
+    bestPrecision: 0.02,
+    snapshotAngle: 8.4,
+    audioToast: '',
+    friendBanner: '',
+    whisperHint: STAGES[0].hint,
+    toastTimer: null,
+    stageCleanup: null,
+    stageKeyHandler: null,
+    clearPopup: null,
+  };
+
+  // DOM refs
+  const $counter = document.getElementById('stageCounter');
+  const $title = document.getElementById('stageTitle');
+  const $dots = document.getElementById('stageDots');
+  const $status = document.getElementById('statusSlot');
+  const $stageRoot = document.getElementById('stageRoot');
+  const $btnMute = document.getElementById('btnMute');
+  const $btnReport = document.getElementById('btnReport');
+  const $btnShare = document.getElementById('btnShare');
+  const $btnReplay = document.getElementById('btnReplay');
+  const $clearModal = document.getElementById('clearModal');
+  const $reportModal = document.getElementById('reportModal');
+
+  function renderStatus() {
+    if (app.audioToast) {
+      $status.innerHTML = `<span class="status-toast">${app.audioToast}</span>`;
+    } else if (app.friendBanner) {
+      $status.innerHTML = `<span class="status-banner" id="dismissBanner">${app.friendBanner}</span>`;
+      const b = document.getElementById('dismissBanner');
+      if (b) b.addEventListener('click', () => { app.friendBanner = ''; renderStatus(); });
+    } else if (app.whisperHint) {
+      $status.innerHTML = `<span class="status-hint">${app.whisperHint}</span>`;
+    } else {
+      $status.innerHTML = '';
+    }
+  }
+
+  function setHint(text) {
+    app.whisperHint = text;
+    renderStatus();
+  }
+
+  function showToast(msg) {
+    if (app.toastTimer) clearTimeout(app.toastTimer);
+    app.audioToast = msg;
+    renderStatus();
+    app.toastTimer = setTimeout(() => {
+      app.audioToast = '';
+      app.toastTimer = null;
+      renderStatus();
+    }, 1800);
+  }
+
+  function renderDots() {
+    $dots.innerHTML = STAGES.map((st) => {
+      const cls = ['dot-hit'];
+      if (st.id === app.currentStage) cls.push('is-active');
+      if (app.clearedMap[st.id] !== undefined) cls.push('is-done');
+      return `<button type="button" class="${cls.join(' ')}" data-stage="${st.id}" aria-label="第 ${st.id} 关 ${st.shortName}"><span class="dot-pill"></span></button>`;
+    }).join('');
+    $dots.querySelectorAll('.dot-hit').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.stage);
+        if (id) selectStage(id, true);
+      });
+    });
+  }
+
+  function renderMuteBtn() {
+    $btnMute.textContent = audio.muted ? '✕ 已静音' : '♫ 声音开';
+    $btnMute.classList.toggle('is-muted', audio.muted);
+    $btnMute.setAttribute('aria-pressed', String(audio.muted));
+  }
+
+  function openReportModal() {
+    const clearedCount = Object.keys(app.clearedMap).length;
+    const rank = getFestiveRank(clearedCount, app.bestPrecision);
+    const displayAngle = clearedCount > 0 ? 0 : app.snapshotAngle;
+
+    document.getElementById('repRankTitle').textContent = rank.title;
+    document.getElementById('repSeal').textContent = rank.seal;
+    document.getElementById('repFuImg').style.transform = `rotate(${displayAngle}deg)`;
+    document.getElementById('repFocalLabel').textContent = clearedCount > 0 ? '最高正福精度' : '当前倾斜';
+    const $val = document.getElementById('repFocalVal');
+    $val.textContent = clearedCount > 0 ? `${app.bestPrecision.toFixed(2)}°` : `${Math.abs(app.snapshotAngle).toFixed(1)}°`;
+    $val.style.color = clearedCount > 0 ? '#165b46' : '#b82520';
+    document.getElementById('repFocalSub').textContent = clearedCount > 0 ? '2027 正福归位' : '2027 迎春待正';
+    document.getElementById('repCleared').textContent = `${clearedCount} / 8`;
+    document.getElementById('repBest').textContent = clearedCount > 0 ? `${app.bestPrecision.toFixed(2)}°` : '待扶正';
+    document.getElementById('repSteady').textContent = `${rank.steadiness}%`;
+    document.getElementById('repComment').textContent = rank.comment;
+
+    $reportModal.classList.add('is-open');
+  }
+
+  function closeReportModal() {
+    $reportModal.classList.remove('is-open');
+  }
+
+  function openClearModal(payload) {
+    app.clearPopup = payload;
+    const meta = STAGES[payload.stageId - 1] || STAGES[0];
+    const nextMeta = STAGES[payload.stageId] || null;
+    document.getElementById('clearSealLine').textContent = `${meta.numeral} / 捌 · ${meta.blessing}`;
+    document.getElementById('clearPrecision').textContent = `${payload.precision.toFixed(2)}°`;
+    document.getElementById('clearForecast').textContent = nextMeta
+      ? `下关 · ${nextMeta.shortName}`
+      : '八关齐正 · 2027 福运大满贯';
+    document.getElementById('btnClearNext').textContent = nextMeta
+      ? `进入第 ${nextMeta.id} 关 →`
+      : '启封大满贯战报 →';
+    $clearModal.classList.add('is-open');
+  }
+
+  function closeClearModal() {
+    app.clearPopup = null;
+    $clearModal.classList.remove('is-open');
+  }
+
+  function handleStageClear(payload) {
+    const wasEmpty = Object.keys(app.clearedMap).length === 0;
+    app.bestPrecision = wasEmpty ? payload.precision : Math.min(app.bestPrecision, payload.precision);
+    app.clearedMap[payload.stageId] = payload.precision;
+    renderDots();
+    openClearModal(payload);
+  }
+
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function shareChallenge() {
+    const clearedCount = Object.keys(app.clearedMap).length;
+    const accStr = app.bestPrecision.toFixed(2);
+    const shareUrl = `https://77cx.cn/play/fuzi.html?stage=${app.currentStage}&acc=${encodeURIComponent(accStr)}&cleared=${clearedCount}`;
+    const shareText = clearedCount > 0
+      ? `我以 ${accStr}° 贴正大红福字（已正 ${clearedCount}/8 关），传你一份正福接好运！`
+      : '这幅过年大红福字贴歪了 8.4°，强迫症撑不过 2 秒，快来扶正！';
+    const fullCopy = `${shareText}\n${shareUrl}`;
+
+    const doCopy = () => {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(fullCopy).then(() => {
+          showToast('挑战口令与链接已复制，快发好友接正福！');
+        }).catch(() => {
+          legacyCopy(fullCopy);
+          showToast('挑战口令与链接已复制，快发好友接正福！');
+        });
+      } else {
+        legacyCopy(fullCopy);
+        showToast('挑战口令与链接已复制，快发好友接正福！');
+      }
+    };
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      navigator.share({
+        title: '今天必须把福字贴正 · 大七Seven7cx',
+        text: shareText,
+        url: shareUrl,
+      }).then(() => {
+        showToast('正福战书已发出！');
+      }).catch((err) => {
+        if (err && err.name === 'AbortError') return;
+        doCopy();
+      });
+    } else {
+      doCopy();
+    }
+  }
+
+  function spiritBarHtml(idPrefix) {
+    return `
+      <div class="spirit-row">
+        <div class="spirit-track">
+          <div class="spirit-charge" id="${idPrefix}Charge" style="width:0%;display:none;"></div>
+          <div class="spirit-center-mark"></div>
+          <div class="spirit-bubble" id="${idPrefix}Bubble" style="left:50%;"></div>
+        </div>
+        <span class="spirit-angle" id="${idPrefix}Angle">0.0°</span>
+      </div>
+    `;
+  }
+
+  function updateSpiritBar(idPrefix, angle, leveled, chargePct = 0) {
+    const bubbleLeft = clamp(50 + (angle / 12) * 38, 10, 90);
+    const $b = document.getElementById(idPrefix + 'Bubble');
+    const $a = document.getElementById(idPrefix + 'Angle');
+    const $c = document.getElementById(idPrefix + 'Charge');
+    if ($b) {
+      $b.style.left = bubbleLeft + '%';
+      $b.classList.toggle('is-leveled', leveled);
+    }
+    if ($a) {
+      $a.textContent = leveled ? '0.0°' : fmtDeg(angle);
+      $a.classList.toggle('is-leveled', leveled);
+    }
+    if ($c) {
+      if (chargePct > 0 && !leveled) {
+        $c.style.display = 'block';
+        $c.style.width = chargePct + '%';
+      } else {
+        $c.style.display = 'none';
+      }
+    }
+  }
+
+  function bindHorizontalDrag(el, onNudge) {
+    let dragging = false;
+    let startX = 0;
+    let accum = 0;
+    let didDrag = false;
+
+    const onDown = (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true;
+      didDrag = false;
+      startX = e.clientX;
+      accum = 0;
+    };
+    const onMove = (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      startX = e.clientX;
+      accum += dx;
+      while (Math.abs(accum) >= 24) {
+        didDrag = true;
+        const dir = accum > 0 ? 1 : -1;
+        accum -= dir * 24;
+        onNudge(dir);
+      }
+    };
+    const onUp = () => { dragging = false; };
+
+    el.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+
+    return {
+      wasDrag: () => didDrag,
+      cleanup: () => {
+        el.removeEventListener('pointerdown', onDown);
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+      },
+    };
+  }
+
+  /* ==================== Stage 1: 壹 · 贴正大福 ==================== */
+  function mountStage1() {
+    $stageRoot.innerHTML = `
+      <div class="stage-arena" id="s1Arena">
+        <div class="center-plumb" id="s1Plumb"></div>
+        <div class="brass-nail"></div>
+        <div class="fu-aura" id="s1Aura" style="display:none;"></div>
+        <div class="fu-diamond-wrap" id="s1Fu" style="transform:rotate(8.4deg);">
+          <img src="${ASSETS.fuDiamond}" alt="大红福字">
+        </div>
+        <div class="tap-halves" id="s1TapZone">
+          <div class="tap-half" id="s1TapLeft" aria-label="向左扶正"></div>
+          <div class="tap-half" id="s1TapRight" aria-label="向右扶正"></div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        ${spiritBarHtml('s1')}
+        <div class="btn-pair">
+          <button type="button" class="nudge-btn" id="s1Left">↺ 左扶</button>
+          <button type="button" class="nudge-btn" id="s1Right">右扶 ↻</button>
+        </div>
+      </div>
+    `;
+
+    let angle = 8.4;
+    let holdPct = 0;
+    let cleared = false;
+    let slipCount = 0;
+    let slipTimer = null;
+    let recoilTimer = null;
+    let holdTimer = null;
+    const introTimers = [];
+
+    const $fu = document.getElementById('s1Fu');
+    const $plumb = document.getElementById('s1Plumb');
+    const $aura = document.getElementById('s1Aura');
+    const $tapZone = document.getElementById('s1TapZone');
+
+    function stopTimers() {
+      if (slipTimer) { clearTimeout(slipTimer); slipTimer = null; }
+      if (recoilTimer) { clearTimeout(recoilTimer); recoilTimer = null; }
+      if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
+    }
+
+    function render() {
+      $fu.style.transform = `rotate(${angle}deg)`;
+      $plumb.classList.toggle('is-cleared', cleared);
+      $aura.style.display = cleared ? 'block' : 'none';
+      $tapZone.style.display = cleared ? 'none' : 'flex';
+      updateSpiritBar('s1', angle, cleared, holdPct);
+      app.snapshotAngle = angle;
+    }
+
+    function nudge(dir) {
+      if (cleared) return;
+      stopTimers();
+      introTimers.forEach(clearTimeout);
+
+      const curAbs = Math.abs(angle);
+      const step = curAbs > 2.0 ? 1.48 : curAbs > 0.65 ? 0.48 : 0.2;
+      const next = round2(clamp(angle + dir * step, -15, 15));
+      angle = next;
+      holdPct = 0;
+      render();
+      audio.playSfx('woodTick', 'light');
+
+      if (curAbs > 2.0 && Math.abs(next) > 1.4) {
+        recoilTimer = setTimeout(() => {
+          angle = round2(clamp(next - dir * 0.16, -15, 15));
+          render();
+        }, 150);
+      }
+
+      const absNext = Math.abs(next);
+      if (absNext <= 1.2 && absNext > 0.05 && slipCount < 1) {
+        setHint('起冬风了…');
+        slipTimer = setTimeout(() => {
+          const sDir = next >= 0 ? 1 : -1;
+          angle = round2(clamp(next + sDir * 0.95, -15, 15));
+          slipCount += 1;
+          render();
+          setHint('冬风吹歪，再扶一把');
+          audio.playSfx('slideCreak', 'light');
+        }, 240);
+        return;
+      }
+
+      if (absNext <= 0.2) {
+        setHint('稳住 0.85 秒锁正…');
+        const startTs = Date.now();
+        holdTimer = setInterval(() => {
+          const elapsed = Date.now() - startTs;
+          holdPct = Math.min(100, Math.round((elapsed / 850) * 100));
+          render();
+          if (elapsed >= 850) {
+            stopTimers();
+            cleared = true;
+            const precision = Number(Math.max(0.01, Math.min(0.06, absNext * 0.25)).toFixed(2));
+            angle = 0;
+            holdPct = 100;
+            render();
+            setHint('');
+            audio.playSfx('levelChime', 'medium');
+            handleStageClear({ stageId: 1, precision, note: '大门正福归位' });
+          }
+        }, 40);
+      } else {
+        setHint('');
+      }
+    }
+
+    const drag = bindHorizontalDrag($tapZone, nudge);
+    document.getElementById('s1TapLeft').addEventListener('click', () => { if (!drag.wasDrag()) nudge(-1); });
+    document.getElementById('s1TapRight').addEventListener('click', () => { if (!drag.wasDrag()) nudge(1); });
+    document.getElementById('s1Left').addEventListener('click', () => nudge(-1));
+    document.getElementById('s1Right').addEventListener('click', () => nudge(1));
+
+    render();
+    introTimers.push(setTimeout(() => { if (!cleared) { angle = 9.8; render(); } }, 140));
+    introTimers.push(setTimeout(() => { if (!cleared) { angle = 7.5; render(); } }, 300));
+    introTimers.push(setTimeout(() => { if (!cleared) { angle = 8.4; render(); } }, 460));
+
+    app.stageKeyHandler = (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); nudge(-1); }
+      else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); nudge(1); }
+    };
+
+    return () => {
+      stopTimers();
+      introTimers.forEach(clearTimeout);
+      drag.cleanup();
+    };
+  }
+
+  /* ==================== Stage 2: 贰 · 贴双门神 ==================== */
+  function mountStage2() {
+    $stageRoot.innerHTML = `
+      <div class="door-gods-row" id="s2Arena">
+        <div class="center-plumb" id="s2Plumb"></div>
+        <div class="god-card-col" id="s2Col0">
+          <div class="god-frame" id="s2Frame0"><img src="${ASSETS.doorGodLeft}" alt="左门神秦琼"></div>
+          <span class="god-deg" id="s2Deg0">-6.8°</span>
+        </div>
+        <div class="god-card-col" id="s2Col1">
+          <div class="god-frame" id="s2Frame1"><img src="${ASSETS.doorGodRight}" alt="右门神尉迟恭"></div>
+          <span class="god-deg" id="s2Deg1">+7.4°</span>
+        </div>
+      </div>
+      <div class="stage-controls">
+        ${spiritBarHtml('s2')}
+        <div class="btn-pair">
+          <button type="button" class="nudge-btn" id="s2Left">↺ 左扶</button>
+          <button type="button" class="nudge-btn" id="s2Right">右扶 ↻</button>
+        </div>
+      </div>
+    `;
+
+    let angles = [-6.8, 7.4];
+    let selected = 0;
+    let shakeCount = 0;
+    let cleared = false;
+
+    const $plumb = document.getElementById('s2Plumb');
+    const $frames = [document.getElementById('s2Frame0'), document.getElementById('s2Frame1')];
+    const $degs = [document.getElementById('s2Deg0'), document.getElementById('s2Deg1')];
+
+    function render() {
+      const ok = [Math.abs(angles[0]) <= 0.25, Math.abs(angles[1]) <= 0.25];
+      $plumb.classList.toggle('is-cleared', cleared);
+      [0, 1].forEach((i) => {
+        const lift = selected === i ? '-4px' : '0px';
+        $frames[i].style.transform = `rotate(${angles[i]}deg) translateY(${lift})`;
+        $frames[i].classList.toggle('is-selected', selected === i && !ok[i] && !cleared);
+        $frames[i].classList.toggle('is-ok', cleared || ok[i]);
+        $degs[i].textContent = ok[i] ? '0.0°' : fmtDeg(angles[i]);
+        $degs[i].classList.toggle('is-ok', ok[i]);
+        $degs[i].classList.toggle('is-selected', selected === i && !ok[i]);
+      });
+      updateSpiritBar('s2', angles[selected], Math.abs(angles[selected]) <= 0.25);
+      app.snapshotAngle = angles[selected];
+    }
+
+    function nudge(dir) {
+      if (cleared) return;
+      const cur = angles[selected];
+      const curAbs = Math.abs(cur);
+      const step = curAbs > 2.2 ? 1.45 : curAbs > 0.7 ? 0.55 : 0.2;
+      const nextVal = round1(clamp(cur + dir * step, -14, 14));
+      const next = [angles[0], angles[1]];
+      next[selected] = nextVal;
+      const otherIdx = selected === 0 ? 1 : 0;
+
+      let triggeredShake = false;
+      if (selected === 1 && Math.abs(next[otherIdx]) <= 0.35 && Math.abs(nextVal) <= 1.2 && shakeCount < 2) {
+        next[otherIdx] = round1(next[otherIdx] + (shakeCount === 0 ? -0.4 : 0.4));
+        shakeCount += 1;
+        triggeredShake = true;
+      }
+
+      angles = next;
+      const leftOk = Math.abs(next[0]) <= 0.25;
+      const rightOk = Math.abs(next[1]) <= 0.25;
+
+      if (leftOk && rightOk) {
+        cleared = true;
+        const precision = Number(Math.max(0.01, ((Math.abs(next[0]) + Math.abs(next[1])) / 2) * 0.25).toFixed(2));
+        angles = [0, 0];
+        render();
+        setHint('');
+        audio.playSfx('levelChime', 'heavy');
+        handleStageClear({ stageId: 2, precision, note: '秦琼尉迟恭双神归位' });
+        return;
+      }
+
+      render();
+      if (triggeredShake) {
+        setHint('门板轻颤，左神偏 0.4°');
+        audio.playSfx('slideCreak', 'light');
+      } else if (leftOk && selected === 0) {
+        setHint('左神已正，轻点右神');
+        audio.playSfx('tileClack', 'light');
+      } else if (rightOk && selected === 1) {
+        setHint('右神已正，轻点左神');
+        audio.playSfx('tileClack', 'light');
+      } else {
+        setHint('');
+        audio.playSfx('woodTick', 'light');
+      }
+    }
+
+    const drag = bindHorizontalDrag(document.getElementById('s2Arena'), nudge);
+    document.getElementById('s2Col0').addEventListener('click', () => {
+      if (drag.wasDrag()) return;
+      selected = 0;
+      render();
+      audio.playSfx('woodTick', 'light');
+    });
+    document.getElementById('s2Col1').addEventListener('click', () => {
+      if (drag.wasDrag()) return;
+      selected = 1;
+      render();
+      audio.playSfx('woodTick', 'light');
+    });
+    document.getElementById('s2Left').addEventListener('click', () => nudge(-1));
+    document.getElementById('s2Right').addEventListener('click', () => nudge(1));
+
+    render();
+
+    app.stageKeyHandler = (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); nudge(-1); }
+      else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); nudge(1); }
+      else if (e.key === 'Tab') { e.preventDefault(); selected = selected === 0 ? 1 : 0; render(); audio.playSfx('woodTick', 'light'); }
+    };
+
+    return () => drag.cleanup();
+  }
+
+  /* ==================== Stage 3: 叁 · 鸿运满福 ==================== */
+  function mountStage3() {
+    const LIMIT_SEC = 14.0;
+    const BURST_LINE = 99.97;
+    const ZONE_MAX = 99.94;
+
+    $stageRoot.innerHTML = `
+      <div class="stage-arena" style="gap:24px;padding:0 8px;">
+        <div class="meta-strip">
+          <div class="lock-dots">
+            <span class="lock-dot is-cur" id="s3Dot0"></span>
+            <span class="lock-dot" id="s3Dot1"></span>
+          </div>
+          <span class="timer-label" id="s3Timer">14.0s</span>
+        </div>
+        <div class="big-pct" id="s3Pct">99.05%</div>
+        <div class="zoom-meter-wrap">
+          <div class="zoom-meter-track">
+            <div class="zoom-zone" id="s3Zone"></div>
+            <div class="zoom-fill" id="s3Fill" style="width:5%;"></div>
+          </div>
+          <div class="zoom-ticks">
+            <span style="color:rgba(232,197,123,0.62);">99.0%</span>
+            <span style="color:#9ce6c8;font-weight:500;" id="s3ZoneText">99.64–99.94%</span>
+            <span style="color:rgba(248,113,113,0.86);">过冲</span>
+          </div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <div class="btn-pair">
+          <button type="button" class="nudge-btn" id="s3Pump">注入福气</button>
+          <button type="button" class="gold-btn" id="s3Lock">锁福</button>
+        </div>
+      </div>
+    `;
+
+    let val = 99.05;
+    let lockStep = 0;
+    let timeLeft = LIMIT_SEC;
+    let started = false;
+    let cleared = false;
+
+    const $d0 = document.getElementById('s3Dot0');
+    const $d1 = document.getElementById('s3Dot1');
+    const $timer = document.getElementById('s3Timer');
+    const $pct = document.getElementById('s3Pct');
+    const $zone = document.getElementById('s3Zone');
+    const $fill = document.getElementById('s3Fill');
+    const $zText = document.getElementById('s3ZoneText');
+    const $btnLock = document.getElementById('s3Lock');
+
+    function zoneMin() { return lockStep === 0 ? 99.64 : 99.72; }
+
+    function render() {
+      const zMin = zoneMin();
+      const inSweet = val >= zMin && val <= ZONE_MAX && !cleared;
+      $d0.className = 'lock-dot' + (lockStep > 0 ? ' is-done' : ' is-cur');
+      $d1.className = 'lock-dot' + (lockStep > 1 ? ' is-done' : lockStep === 1 ? ' is-cur' : '');
+      $timer.textContent = cleared ? '锁满' : `${timeLeft.toFixed(1)}s`;
+      $timer.classList.toggle('is-urgent', !cleared && timeLeft <= 4);
+      $pct.textContent = `${val.toFixed(2)}%`;
+      $pct.classList.toggle('is-sweet', inSweet);
+      $pct.classList.toggle('is-cleared', cleared);
+      $zone.style.left = `${(zMin - 99.0) * 100}%`;
+      $zone.style.width = `${(ZONE_MAX - zMin) * 100}%`;
+      $fill.style.width = `${clamp(((val - 99.0) / 1.0) * 100, 5, 100)}%`;
+      $fill.classList.toggle('is-sweet', inSweet);
+      $fill.classList.toggle('is-cleared', cleared);
+      $zText.textContent = `${zMin.toFixed(2)}–${ZONE_MAX.toFixed(2)}%`;
+      $btnLock.classList.toggle('is-sweet', inSweet);
+      $btnLock.textContent = inSweet ? `锁福 ${lockStep + 1}/2` : '锁福';
+    }
+
+    function resetStage(msg) {
+      val = 99.05;
+      lockStep = 0;
+      timeLeft = LIMIT_SEC;
+      started = false;
+      cleared = false;
+      render();
+      setHint(msg);
+    }
+
+    const tick = setInterval(() => {
+      if (cleared) return;
+      const zMin = zoneMin();
+      if (val > 99.05) {
+        const decayIn = lockStep === 0 ? 0.019 : 0.02;
+        const decayOut = lockStep === 0 ? 0.026 : 0.031;
+        val = Math.max(99.05, round2(val - (val >= zMin ? decayIn : decayOut)));
+      }
+      if (started) {
+        timeLeft = Math.max(0, round1(timeLeft - 0.1));
+        if (timeLeft <= 0) {
+          audio.playSfx('failBuzz', 'heavy');
+          resetStage('超时！手再快半拍重来');
+          return;
+        }
+      }
+      render();
+    }, 100);
+
+    function handlePump() {
+      if (cleared) return;
+      started = true;
+      const boost = val >= 99.76 ? 0.055 : val >= 99.5 ? 0.11 : 0.16;
+      const next = round2(val + boost);
+      if (next >= BURST_LINE) {
+        val = 99.32;
+        render();
+        setHint('过冲弹回！近顶缓一拍');
+        audio.playSfx('failBuzz', 'medium');
+        return;
+      }
+      val = next;
+      render();
+      audio.playSfx('woodTick', 'light');
+      const zMin = zoneMin();
+      if (next >= zMin && next <= ZONE_MAX) {
+        setHint(lockStep === 0 ? '入金窗！快锁第 1 段' : '入终窗！立刻锁满');
+      } else {
+        setHint('');
+      }
+    }
+
+    function handleLock() {
+      if (cleared) return;
+      started = true;
+      const zMin = zoneMin();
+      if (val >= zMin && val <= ZONE_MAX) {
+        if (lockStep === 0) {
+          lockStep = 1;
+          val = 99.26;
+          render();
+          setHint('首锁成！二锁提速窗更窄');
+          audio.playSfx('tileClack', 'medium');
+        } else {
+          const cur = val;
+          cleared = true;
+          lockStep = 2;
+          val = 100;
+          render();
+          setHint('');
+          audio.playSfx('levelChime', 'heavy');
+          const precision = Number(Math.max(0.01, Math.min(0.08, Math.abs(cur - 99.83) * 0.4)).toFixed(2));
+          handleStageClear({ stageId: 3, precision, note: `余 ${timeLeft.toFixed(1)}s 双锁满福` });
+        }
+      } else {
+        const cur = val;
+        val = 99.2;
+        render();
+        setHint(cur < zMin ? `差 ${(zMin - cur).toFixed(2)}%！重推` : '偏出金窗！重来');
+        audio.playSfx('failBuzz', 'medium');
+      }
+    }
+
+    document.getElementById('s3Pump').addEventListener('click', handlePump);
+    $btnLock.addEventListener('click', handleLock);
+    render();
+
+    app.stageKeyHandler = (e) => {
+      if (e.code === 'Space') { e.preventDefault(); handlePump(); }
+      else if (e.key === 'Enter') { e.preventDefault(); handleLock(); }
+    };
+
+    return () => clearInterval(tick);
+  }
+
+  /* ==================== Stage 4: 肆 · 无痕揭封 ==================== */
+  function mountStage4() {
+    const LIMIT_SEC = 11.5;
+
+    $stageRoot.innerHTML = `
+      <div class="stage-arena" style="gap:20px;">
+        <span class="timer-label" id="s4Timer">11.5s</span>
+        <div class="gift-box">
+          <span class="gift-label">岁朝御礼</span>
+          <div class="seal-strip">
+            <div class="sticky-knot" id="s4Knot">死胶</div>
+            <div class="peeled-part" id="s4Peeled" style="width:0%;"></div>
+            <div class="unpeeled-part" id="s4Right">岁岁平安</div>
+          </div>
+        </div>
+        <div class="tension-row">
+          <div class="tension-track">
+            <div class="tension-redline"></div>
+            <div class="tension-fill" id="s4Tension" style="width:16%;"></div>
+          </div>
+          <span class="spirit-angle is-leveled" id="s4Pct" style="width:40px;">0%</span>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="gold-btn" id="s4Btn">匀速轻揭</button>
+      </div>
+    `;
+
+    let peelPct = 0;
+    let tension = 16;
+    let timeLeft = LIMIT_SEC;
+    let lastTap = 0;
+    let started = false;
+    let torn = false;
+    let cleared = false;
+
+    const $timer = document.getElementById('s4Timer');
+    const $knot = document.getElementById('s4Knot');
+    const $peeled = document.getElementById('s4Peeled');
+    const $right = document.getElementById('s4Right');
+    const $tFill = document.getElementById('s4Tension');
+    const $pct = document.getElementById('s4Pct');
+    const $btn = document.getElementById('s4Btn');
+
+    function render() {
+      $timer.textContent = cleared ? '无痕揭净' : `${timeLeft.toFixed(1)}s`;
+      $timer.classList.toggle('is-urgent', !cleared && timeLeft <= 3.5);
+      $knot.style.display = (!torn && peelPct < 75) ? 'flex' : 'none';
+      $peeled.style.width = `${peelPct}%`;
+      $peeled.textContent = peelPct >= 35 ? '无痕' : '';
+      if (torn) {
+        $right.className = 'torn-part';
+        $right.textContent = '残胶破口';
+      } else {
+        $right.className = 'unpeeled-part';
+        $right.textContent = peelPct >= 100 ? '' : '岁岁平安';
+      }
+      $tFill.style.width = `${tension}%`;
+      $tFill.style.background = tension >= 62
+        ? 'linear-gradient(90deg, #c79a4b 0%, #d92d20 100%)'
+        : 'linear-gradient(90deg, #1d7a5e 0%, #e8c57b 100%)';
+      $pct.textContent = `${peelPct}%`;
+      $btn.classList.toggle('is-torn', torn);
+      $btn.textContent = torn ? '重换封签' : cleared ? '已无痕揭净' : '匀速轻揭';
+    }
+
+    function resetPeel(msg) {
+      peelPct = 0;
+      tension = 16;
+      timeLeft = LIMIT_SEC;
+      lastTap = 0;
+      started = false;
+      torn = false;
+      cleared = false;
+      render();
+      setHint(msg);
+    }
+
+    const tick = setInterval(() => {
+      if (cleared || torn) return;
+      if (tension > 12) tension = Math.max(12, tension - 6);
+      if (started) {
+        timeLeft = Math.max(0, round1(timeLeft - 0.15));
+        if (timeLeft <= 0) {
+          audio.playSfx('failBuzz', 'heavy');
+          resetPeel('超时！节拍再紧半拍重来');
+          return;
+        }
+      }
+      if (peelPct > 0 && lastTap > 0 && Date.now() - lastTap > 660) {
+        peelPct = Math.max(0, peelPct - 4);
+        setHint('慢了回粘！稳住心跳拍');
+      }
+      render();
+    }, 150);
+
+    function handleTap() {
+      if (cleared) return;
+      if (torn) {
+        audio.playSfx('woodTick', 'light');
+        resetPeel('11.5 秒心跳节拍，急破慢粘');
+        return;
+      }
+      const now = Date.now();
+      started = true;
+      const dt = lastTap ? now - lastTap : 500;
+      lastTap = now;
+
+      const inSticky = peelPct >= 35 && peelPct <= 75;
+      const baseAdd = dt < 280 ? 38 : dt < 320 ? 26 : 12;
+      tension = Math.min(100, tension + Math.round(baseAdd * (inSticky ? 1.45 : 1)));
+
+      if (tension >= 82) {
+        torn = true;
+        render();
+        setHint(inSticky ? '死胶结扯急！重来' : '手急扯破留胶！重来');
+        audio.playSfx('failBuzz', 'heavy');
+        return;
+      }
+
+      peelPct = Math.min(100, peelPct + (inSticky ? 7 : 10));
+      render();
+      audio.playSfx('peelTape', 'light');
+
+      if (peelPct >= 100) {
+        cleared = true;
+        render();
+        setHint('');
+        audio.playSfx('levelChime', 'heavy');
+        const precision = Number(Math.max(0.01, Math.min(0.08, (LIMIT_SEC - timeLeft) * 0.005)).toFixed(2));
+        handleStageClear({ stageId: 4, precision, note: `余 ${timeLeft.toFixed(1)}s 拆弹式无痕揭净` });
+      } else if (tension >= 62) {
+        setHint('红线告急！稳慢半拍');
+      } else if (peelPct >= 35 && peelPct <= 75) {
+        setHint('死胶结区！压稳节拍');
+      } else {
+        setHint('');
+      }
+    }
+
+    $btn.addEventListener('click', handleTap);
+    render();
+
+    app.stageKeyHandler = (e) => {
+      if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); handleTap(); }
+    };
+
+    return () => clearInterval(tick);
+  }
+
+  /* ==================== Stage 5: 伍 · 清零红包 ==================== */
+  const ENVELOPES = ['压岁','纳福','团圆','安康','吉庆','鸿运','招财','顺遂','如意','兴旺','盈门','大吉'];
+
+  function mountStage5() {
+    const LIMIT_SEC = 12.5;
+
+    $stageRoot.innerHTML = `
+      <div class="stage-arena" style="gap:16px;">
+        <span class="timer-label" id="s5Timer" style="font-size:14px;">12.5s</span>
+        <div class="env-grid" id="s5Grid"></div>
+      </div>
+    `;
+
+    let dots = Array(12).fill(true);
+    let timeLeft = LIMIT_SEC;
+    let dodgesLeft = 5;
+    let respawned = false;
+    let started = false;
+    let cleared = false;
+    let lastHop = 0;
+
+    const $timer = document.getElementById('s5Timer');
+    const $grid = document.getElementById('s5Grid');
+
+    function render() {
+      $timer.textContent = cleared ? '已清零' : `${timeLeft.toFixed(1)}s`;
+      $timer.classList.toggle('is-urgent', !cleared && timeLeft <= 4);
+      $grid.innerHTML = ENVELOPES.map((name, idx) => {
+        const has = dots[idx];
+        return `<button type="button" class="env-cell ${has ? 'has-dot' : ''}" data-idx="${idx}">${name}${has ? '<span class="env-badge">99+</span>' : ''}</button>`;
+      }).join('');
+      $grid.querySelectorAll('.env-cell').forEach((cell) => {
+        cell.addEventListener('click', () => handleTap(Number(cell.dataset.idx)));
+      });
+    }
+
+    function resetAll(msg) {
+      dots = Array(12).fill(true);
+      timeLeft = LIMIT_SEC;
+      dodgesLeft = 5;
+      respawned = false;
+      started = false;
+      cleared = false;
+      lastHop = 0;
+      render();
+      setHint(msg);
+    }
+
+    const tick = setInterval(() => {
+      if (cleared || !started) return;
+      timeLeft = Math.max(0, round1(timeLeft - 0.1));
+      if (timeLeft <= 0) {
+        audio.playSfx('failBuzz', 'heavy');
+        resetAll('超时！手再快半拍重来');
+        return;
+      }
+      const active = [];
+      dots.forEach((v, i) => { if (v) active.push(i); });
+      if (active.length === 1 && Date.now() - lastHop >= 950) {
+        lastHop = Date.now();
+        const nextIdx = (active[0] + 5) % 12;
+        dots = Array(12).fill(false);
+        dots[nextIdx] = true;
+        audio.playSfx('slideCreak', 'light');
+      }
+      render();
+    }, 100);
+
+    function handleTap(index) {
+      if (cleared || !dots[index]) return;
+      if (!started) {
+        started = true;
+        lastHop = Date.now();
+      }
+      const remaining = dots.filter(Boolean).length;
+      if (remaining === 1 && dodgesLeft > 0) {
+        const nextIdx = (index + dodgesLeft * 5 + 2) % 12;
+        const safeIdx = nextIdx === index ? (index + 7) % 12 : nextIdx;
+        dots = Array(12).fill(false);
+        dots[safeIdx] = true;
+        dodgesLeft -= 1;
+        lastHop = Date.now();
+        render();
+        setHint(dodgesLeft > 0 ? `末枚瞬移！余 ${dodgesLeft} 次` : '按死它！');
+        audio.playSfx('slideCreak', 'light');
+        return;
+      }
+
+      dots[index] = false;
+      let nextRem = dots.filter(Boolean).length;
+
+      if (nextRem === 4 && !respawned) {
+        respawned = true;
+        const clearedSlots = [];
+        dots.forEach((v, i) => { if (!v && i !== index) clearedSlots.push(i); });
+        if (clearedSlots.length >= 3) {
+          dots[clearedSlots[0]] = true;
+          dots[clearedSlots[Math.floor(clearedSlots.length / 2)]] = true;
+          dots[clearedSlots[clearedSlots.length - 1]] = true;
+          render();
+          setHint('突冒 3 枚新消息！狂飙清零');
+          audio.playSfx('failBuzz', 'light');
+          return;
+        }
+      }
+
+      render();
+      if (nextRem === 0) {
+        cleared = true;
+        render();
+        setHint('');
+        audio.playSfx('levelChime', 'heavy');
+        const precision = Number(Math.max(0.01, Math.min(0.09, (LIMIT_SEC - timeLeft) * 0.004)).toFixed(2));
+        handleStageClear({ stageId: 5, precision, note: `余 ${timeLeft.toFixed(1)}s 极限清零` });
+      } else {
+        lastHop = Date.now();
+        audio.playSfx('popDot', 'light');
+        setHint(nextRem === 1 ? '仅剩末枚，紧盯别跑' : '');
+      }
+    }
+
+    render();
+    return () => clearInterval(tick);
+  }
+
+  /* ==================== Stage 6: 陆 · 横批居中 ==================== */
+  const BANNER_TITLES = ['万事胜意', '岁岁平安', '五福临门'];
+
+  function mountStage6() {
+    $stageRoot.innerHTML = `
+      <div class="stage-arena" style="gap:24px;">
+        <div class="meta-strip">
+          <div class="lock-dots">
+            <span class="lock-dot is-cur" id="s6Dot0"></span>
+            <span class="lock-dot" id="s6Dot1"></span>
+            <span class="lock-dot" id="s6Dot2"></span>
+          </div>
+          <span class="timer-label" id="s6Miss" style="color:rgba(232,197,123,0.78);">余 1 错</span>
+        </div>
+        <div class="banner-rail" id="s6Rail">
+          <div class="center-plumb" id="s6Plumb" style="top:0;bottom:0;background:rgba(232,197,123,0.78);"></div>
+          <div class="banner-target" id="s6Target"></div>
+          <div class="banner-plaque" id="s6Plaque">万事胜意</div>
+        </div>
+        <span class="timer-label" id="s6Mm" style="color:rgba(232,197,123,0.85);">7.9 mm</span>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="gold-btn" id="s6Snap">咔哒贴定 (1/3)</button>
+      </div>
+    `;
+
+    let round = 0;
+    let misses = 0;
+    let offset = -36;
+    let dir = 1;
+    let phase = 0;
+    let running = true;
+    let cleared = false;
+    const pendingTimers = [];
+
+    const $dots = [0, 1, 2].map((i) => document.getElementById('s6Dot' + i));
+    const $miss = document.getElementById('s6Miss');
+    const $plumb = document.getElementById('s6Plumb');
+    const $target = document.getElementById('s6Target');
+    const $plaque = document.getElementById('s6Plaque');
+    const $mm = document.getElementById('s6Mm');
+    const $btn = document.getElementById('s6Snap');
+
+    function render() {
+      $dots.forEach((d, i) => {
+        d.className = 'lock-dot' + (cleared || round > i ? ' is-done' : round === i ? ' is-cur' : '');
+      });
+      $miss.textContent = cleared ? '三匾归正' : misses >= 1 ? '无容错' : '余 1 错';
+      $miss.style.color = !cleared && misses >= 1 ? '#f87171' : 'rgba(232,197,123,0.78)';
+      $plumb.style.background = cleared ? '#9ce6c8' : 'rgba(232,197,123,0.78)';
+      $target.classList.toggle('is-cleared', cleared);
+      $plaque.textContent = BANNER_TITLES[round];
+      $plaque.style.transform = `translateX(${offset * 2.15}px)`;
+      $mm.textContent = cleared ? '0.0 mm' : `${(Math.abs(offset) * 0.22).toFixed(1)} mm`;
+      $mm.style.color = cleared ? '#9ce6c8' : 'rgba(232,197,123,0.85)';
+      $btn.textContent = cleared ? '三匾居中落定' : running ? `咔哒贴定 (${round + 1}/3)` : '落定判定中…';
+    }
+
+    const tick = setInterval(() => {
+      if (!running || cleared) return;
+      phase += 0.14;
+      const speeds = [1.45, 1.85, 2.25];
+      const mod = 1 + 0.2 * Math.sin(phase);
+      let next = offset + dir * speeds[round] * mod;
+      if (next >= 38) { next = 38; dir = -1; }
+      else if (next <= -38) { next = -38; dir = 1; }
+      offset = next;
+      render();
+    }, 20);
+
+    function handleSnap() {
+      if (cleared || !running) return;
+      running = false;
+      const slides = [0, 1.6, 2.4];
+      const tolerances = [3.0, 2.4, 1.9];
+      const landed = clamp(offset + dir * slides[round], -38, 38);
+      offset = landed;
+      const errMm = Math.abs(landed * 0.22);
+      render();
+
+      if (Math.abs(landed) <= tolerances[round]) {
+        if (round < 2) {
+          const nextRound = round + 1;
+          audio.playSfx('tileClack', 'medium');
+          setHint(nextRound === 1 ? '一匾成！二匾提速带惯性' : '二匾成！终匾极速强惯性');
+          pendingTimers.push(setTimeout(() => {
+            if (cleared) return;
+            round = nextRound;
+            offset = -36;
+            dir = 1;
+            running = true;
+            render();
+          }, 620));
+        } else {
+          const precision = Number(Math.max(0.01, errMm * 0.04).toFixed(2));
+          offset = 0;
+          cleared = true;
+          render();
+          setHint('');
+          audio.playSfx('tileClack', 'medium');
+          pendingTimers.push(setTimeout(() => audio.playSfx('levelChime', 'heavy'), 180));
+          handleStageClear({ stageId: 6, precision, note: '三匾连贴毫秒居中' });
+        }
+      } else {
+        misses += 1;
+        audio.playSfx('failBuzz', 'heavy');
+        if (misses >= 2) {
+          setHint(`偏 ${errMm.toFixed(1)}mm！二错打回第 1 匾`);
+          pendingTimers.push(setTimeout(() => {
+            if (cleared) return;
+            round = 0;
+            misses = 0;
+            offset = -36;
+            dir = 1;
+            running = true;
+            render();
+          }, 720));
+        } else {
+          setHint(`偏 ${errMm.toFixed(1)}mm！最后 1 次容错`);
+          pendingTimers.push(setTimeout(() => {
+            if (!cleared) { running = true; render(); }
+          }, 620));
+        }
+        render();
+      }
+    }
+
+    $btn.addEventListener('click', handleSnap);
+    document.getElementById('s6Rail').addEventListener('click', handleSnap);
+    render();
+
+    app.stageKeyHandler = (e) => {
+      if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); handleSnap(); }
+    };
+
+    return () => {
+      clearInterval(tick);
+      pendingTimers.forEach(clearTimeout);
+    };
+  }
+
+  /* ==================== Stage 7: 柒 · 对齐窗花 ==================== */
+  function mountStage7() {
+    const MAX_STEPS = 12;
+    const TOL = 0.35;
+
+    $stageRoot.innerHTML = `
+      <div class="stage-arena" style="gap:16px;">
+        <span class="timer-label" id="s7Steps">余 12 步</span>
+        <div class="wheel-outer" id="s7Outer">
+          <div class="wheel-cross-v"></div>
+          <div class="wheel-cross-h"></div>
+          <div class="wheel-disc" id="s7Disc" style="transform:rotate(40.1deg);">
+            <div class="wheel-sq"></div>
+            <div class="wheel-sq-rot"></div>
+            <div class="wheel-pip"></div>
+            <div class="wheel-core">吉</div>
+          </div>
+        </div>
+        <span class="timer-label" id="s7Deg">+40.1°</span>
+      </div>
+      <div class="stage-controls">
+        <div class="btn-quad">
+          <button type="button" class="quad-btn" data-d="-6.8" data-c="1">-6.8°</button>
+          <button type="button" class="quad-btn" data-d="-0.6" data-c="0">-0.6°</button>
+          <button type="button" class="quad-btn" data-d="0.6" data-c="0">+0.6°</button>
+          <button type="button" class="quad-btn" data-d="6.8" data-c="1">+6.8°</button>
+        </div>
+      </div>
+    `;
+
+    let angle = 40.1;
+    let stepsUsed = 0;
+    let holdPct = 0;
+    let cleared = false;
+    let recoilTimer = null;
+    let windTimer = null;
+    let holdTimer = null;
+    let resetTimer = null;
+
+    const $steps = document.getElementById('s7Steps');
+    const $outer = document.getElementById('s7Outer');
+    const $disc = document.getElementById('s7Disc');
+    const $deg = document.getElementById('s7Deg');
+
+    function clearTimers() {
+      if (recoilTimer) { clearTimeout(recoilTimer); recoilTimer = null; }
+      if (windTimer) { clearTimeout(windTimer); windTimer = null; }
+      if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
+      if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+    }
+
+    function render() {
+      const rem = MAX_STEPS - stepsUsed;
+      $steps.textContent = cleared ? '锁正完成' : `余 ${rem} 步`;
+      $steps.classList.toggle('is-urgent', !cleared && rem <= 4);
+      $outer.classList.toggle('is-locked', cleared || holdPct > 0);
+      $disc.style.transform = `rotate(${angle}deg)`;
+      $deg.textContent = cleared ? '0.0°' : fmtDeg(angle);
+      $deg.style.color = (cleared || Math.abs(angle) <= TOL) ? '#9ce6c8' : 'rgba(232,197,123,0.85)';
+    }
+
+    function resetWheel(msg) {
+      clearTimers();
+      angle = 40.1;
+      stepsUsed = 0;
+      holdPct = 0;
+      cleared = false;
+      render();
+      setHint(msg);
+    }
+
+    function startHoldCheck(curAngle) {
+      if (Math.abs(curAngle) > TOL || cleared) return;
+      setHint('稳住 0.8 秒锁正…');
+      const startTs = Date.now();
+      holdTimer = setInterval(() => {
+        const elapsed = Date.now() - startTs;
+        holdPct = Math.min(100, Math.round((elapsed / 800) * 100));
+        render();
+        if (elapsed >= 800) {
+          clearTimers();
+          cleared = true;
+          const precision = Number(Math.max(0.01, Math.abs(curAngle) * 0.15).toFixed(2));
+          angle = 0;
+          holdPct = 100;
+          render();
+          setHint('');
+          audio.playSfx('tileClack', 'light');
+          setTimeout(() => audio.playSfx('levelChime', 'heavy'), 150);
+          handleStageClear({ stageId: 7, precision, note: `${stepsUsed}/12 步精算锁正` });
+        }
+      }, 35);
+    }
+
+    function rotateBy(delta, isCoarse) {
+      if (cleared) return;
+      clearTimers();
+      holdPct = 0;
+      stepsUsed += 1;
+      const rem = MAX_STEPS - stepsUsed;
+      angle = round1(angle + delta);
+      render();
+      audio.playSfx('woodTick', 'light');
+
+      const settle = (settled) => {
+        if (Math.abs(settled) <= TOL) {
+          startHoldCheck(settled);
+          return;
+        }
+        if (rem <= 0) {
+          audio.playSfx('failBuzz', 'heavy');
+          resetTimer = setTimeout(() => resetWheel(`差 ${Math.abs(settled).toFixed(1)}° 爆步！重来`), 420);
+          return;
+        }
+        if (stepsUsed % 3 === 0) {
+          const gustDir = stepsUsed % 6 === 3 ? 1 : -1;
+          windTimer = setTimeout(() => {
+            if (cleared) return;
+            angle = round1(angle + gustDir * 2.2);
+            render();
+            setHint(`穿堂风吹偏 ${gustDir > 0 ? '+' : '-'}2.2°`);
+            audio.playSfx('slideCreak', 'light');
+          }, 200);
+        } else {
+          setHint('');
+        }
+      };
+
+      if (isCoarse) {
+        recoilTimer = setTimeout(() => {
+          if (cleared) return;
+          angle = round1(angle + (delta > 0 ? -0.5 : 0.5));
+          render();
+          settle(angle);
+        }, 130);
+      } else {
+        settle(angle);
+      }
+    }
+
+    $stageRoot.querySelectorAll('.quad-btn').forEach((btn) => {
+      btn.addEventListener('click', () => rotateBy(Number(btn.dataset.d), btn.dataset.c === '1'));
+    });
+    render();
+
+    app.stageKeyHandler = (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); rotateBy(e.shiftKey ? -6.8 : -0.6, e.shiftKey); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); rotateBy(e.shiftKey ? 6.8 : 0.6, e.shiftKey); }
+    };
+
+    return () => clearTimers();
+  }
+
+  /* ==================== Stage 8: 捌 · 门楣三连福 ==================== */
+  function mountStage8() {
+    const TRIPLE_TOL = 0.3;
+    const LIMIT_SEC = 30;
+
+    $stageRoot.innerHTML = `
+      <div class="stage-arena" id="s8Arena" style="gap:14px;">
+        <span class="timer-label" id="s8Timer">30s</span>
+        <div class="triple-row">
+          <div class="triple-col" id="s8Col0">
+            <div class="triple-god-frame" id="s8F0"><img src="${ASSETS.doorGodLeft}" alt="左门神"></div>
+            <span class="god-deg" id="s8D0">-9.6°</span>
+          </div>
+          <div class="triple-col" id="s8Col1">
+            <div class="triple-fu-ring" id="s8F1"><img src="${ASSETS.fuDiamond}" alt="中福"></div>
+            <span class="god-deg" id="s8D1">9.1°</span>
+          </div>
+          <div class="triple-col" id="s8Col2">
+            <div class="triple-god-frame" id="s8F2"><img src="${ASSETS.doorGodRight}" alt="右门神"></div>
+            <span class="god-deg" id="s8D2">-8.4°</span>
+          </div>
+        </div>
+      </div>
+      <div class="stage-controls">
+        ${spiritBarHtml('s8')}
+        <div class="btn-pair">
+          <button type="button" class="nudge-btn" id="s8Left">↺ 左扶</button>
+          <button type="button" class="nudge-btn" id="s8Right">右扶 ↻</button>
+        </div>
+      </div>
+    `;
+
+    let angles = [-9.6, 9.1, -8.4];
+    let selected = 1;
+    let timeLeft = LIMIT_SEC;
+    let holdPct = 0;
+    let started = false;
+    let cleared = false;
+    let gustTick = 0;
+    let holding = false;
+    let holdTimer = null;
+
+    const $timer = document.getElementById('s8Timer');
+    const $frames = [0, 1, 2].map((i) => document.getElementById('s8F' + i));
+    const $degs = [0, 1, 2].map((i) => document.getElementById('s8D' + i));
+
+    function stopHold() {
+      if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
+      holding = false;
+      holdPct = 0;
+    }
+
+    function render() {
+      $timer.textContent = cleared ? '大满贯' : `${Math.ceil(timeLeft)}s`;
+      $timer.classList.toggle('is-urgent', !cleared && timeLeft <= 10);
+      [0, 1, 2].forEach((i) => {
+        const ok = Math.abs(angles[i]) <= TRIPLE_TOL;
+        const lift = selected === i ? '-4px' : '0px';
+        $frames[i].style.transform = `rotate(${angles[i]}deg) translateY(${lift})`;
+        $frames[i].classList.toggle('is-ok', ok);
+        $frames[i].classList.toggle('is-selected', selected === i && !ok);
+        $degs[i].textContent = `${angles[i].toFixed(1)}°`;
+        $degs[i].style.color = ok ? '#9ce6c8' : '#e8c57b';
+      });
+      updateSpiritBar('s8', angles[selected], cleared || Math.abs(angles[selected]) <= TRIPLE_TOL, holdPct);
+      app.snapshotAngle = angles[selected];
+    }
+
+    function resetTriple(msg) {
+      stopHold();
+      angles = [-9.6, 9.1, -8.4];
+      selected = 1;
+      timeLeft = LIMIT_SEC;
+      started = false;
+      cleared = false;
+      gustTick = 0;
+      render();
+      setHint(msg);
+    }
+
+    const tick = setInterval(() => {
+      if (cleared || !started) return;
+      timeLeft = Math.max(0, round1(timeLeft - 0.5));
+      if (timeLeft <= 0) {
+        audio.playSfx('failBuzz', 'heavy');
+        resetTriple('超时！三画歪回重战');
+        return;
+      }
+      gustTick += 0.5;
+      if (gustTick >= 5.0 && !holding) {
+        gustTick = 0;
+        let targetIdx = 0;
+        if (Math.abs(angles[1]) < Math.abs(angles[targetIdx])) targetIdx = 1;
+        if (Math.abs(angles[2]) < Math.abs(angles[targetIdx])) targetIdx = 2;
+        const gDir = angles[targetIdx] >= 0 ? 1 : -1;
+        angles[targetIdx] = round2(clamp(angles[targetIdx] + gDir * 0.85, -14, 14));
+        const names = ['左神', '中福', '右神'];
+        setHint(`朔风捣乱！${names[targetIdx]}偏 0.85°`);
+        audio.playSfx('slideCreak', 'light');
+      }
+      render();
+    }, 500);
+
+    function nudge(dir) {
+      if (cleared) return;
+      started = true;
+      stopHold();
+
+      const curAbs = Math.abs(angles[selected]);
+      const step = curAbs > 2.5 ? 1.65 : curAbs > 0.85 ? 0.6 : 0.24;
+      const delta = dir * step;
+      const next = [...angles];
+      next[selected] = round2(clamp(next[selected] + delta, -14, 14));
+
+      if (selected === 0) {
+        next[1] = round2(clamp(next[1] + delta * 0.48, -14, 14));
+        next[2] = round2(clamp(next[2] - delta * 0.22, -14, 14));
+      } else if (selected === 1) {
+        next[0] = round2(clamp(next[0] + delta * 0.48, -14, 14));
+        next[2] = round2(clamp(next[2] - delta * 0.48, -14, 14));
+      } else {
+        next[1] = round2(clamp(next[1] - delta * 0.48, -14, 14));
+        next[0] = round2(clamp(next[0] + delta * 0.22, -14, 14));
+      }
+
+      angles = next;
+      render();
+
+      if (next.every((a) => Math.abs(a) <= TRIPLE_TOL)) {
+        holding = true;
+        setHint('三画齐平！稳锁 1.0 秒封神…');
+        audio.playSfx('tileClack', 'light');
+        const startTs = Date.now();
+        holdTimer = setInterval(() => {
+          const elapsed = Date.now() - startTs;
+          holdPct = Math.min(100, Math.round((elapsed / 1000) * 100));
+          render();
+          if (elapsed >= 1000) {
+            stopHold();
+            cleared = true;
+            const avgErr = (Math.abs(next[0]) + Math.abs(next[1]) + Math.abs(next[2])) / 3;
+            const precision = Number(Math.max(0.01, avgErr * 0.12).toFixed(2));
+            angles = [0, 0, 0];
+            holdPct = 100;
+            render();
+            setHint('');
+            audio.playSfx('winFanfare', 'heavy');
+            handleStageClear({ stageId: 8, precision, note: `余 ${Math.ceil(timeLeft)}s 强联动压哨封神` });
+          }
+        }, 40);
+        return;
+      }
+
+      audio.playSfx('woodTick', 'light');
+      const doneCnt = next.filter((a) => Math.abs(a) <= TRIPLE_TOL).length;
+      setHint(doneCnt === 2 ? '仅差最后一画，当心联动' : '');
+    }
+
+    const drag = bindHorizontalDrag(document.getElementById('s8Arena'), nudge);
+    [0, 1, 2].forEach((i) => {
+      document.getElementById('s8Col' + i).addEventListener('click', () => {
+        if (drag.wasDrag()) return;
+        selected = i;
+        render();
+        audio.playSfx('woodTick', 'light');
+      });
+    });
+    document.getElementById('s8Left').addEventListener('click', () => nudge(-1));
+    document.getElementById('s8Right').addEventListener('click', () => nudge(1));
+    render();
+
+    app.stageKeyHandler = (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); nudge(-1); }
+      else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); nudge(1); }
+      else if (e.key === 'Tab') { e.preventDefault(); selected = (selected + 1) % 3; render(); audio.playSfx('woodTick', 'light'); }
+    };
+
+    return () => {
+      clearInterval(tick);
+      stopHold();
+      drag.cleanup();
+    };
+  }
+
+  /* ==================== Stage Router ==================== */
+  const MOUNTERS = {
+    1: mountStage1,
+    2: mountStage2,
+    3: mountStage3,
+    4: mountStage4,
+    5: mountStage5,
+    6: mountStage6,
+    7: mountStage7,
+    8: mountStage8,
+  };
+
+  function selectStage(id, playSound) {
+    if (app.stageCleanup) {
+      app.stageCleanup();
+      app.stageCleanup = null;
+    }
+    app.stageKeyHandler = null;
+    closeClearModal();
+    app.currentStage = clamp(id, 1, STAGES.length);
+    const meta = STAGES[app.currentStage - 1];
+    $counter.textContent = `${app.currentStage} / 8`;
+    $title.textContent = meta.title;
+    app.whisperHint = meta.hint;
+    renderDots();
+    renderStatus();
+    app.stageCleanup = MOUNTERS[app.currentStage]();
+    if (playSound) audio.playSfx('woodTick', 'light');
+  }
+
+  /* ==================== Global Events & Init ==================== */
+  function unlockAudioOnce(e) {
+    if (e && e.target && e.target.closest && e.target.closest('#btnMute')) return;
+    if (!audio.muted && !audio.bgmPlaying) {
+      audio.startBgm();
+    }
+  }
+
+  document.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
+  document.addEventListener('keydown', (e) => {
+    unlockAudioOnce();
+    if ($clearModal.classList.contains('is-open') || $reportModal.classList.contains('is-open')) {
+      if (e.key === 'Escape') { closeClearModal(); closeReportModal(); }
+      return;
+    }
+    if (app.stageKeyHandler) app.stageKeyHandler(e);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) audio.pauseBgm();
+    else if (!audio.muted) audio.startBgm();
+  });
+
+  $btnMute.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const next = !audio.muted;
+    audio.setMuted(next);
+    renderMuteBtn();
+    audio.vibrate('light');
+    if (!next) {
+      audio.playSfx('woodTick', 'none');
+      showToast('声音已开启');
+    } else {
+      showToast('已静音（含背景乐与音效）');
+    }
+  });
+
+  $btnReport.addEventListener('click', () => openReportModal());
+  $btnShare.addEventListener('click', () => shareChallenge());
+  $btnReplay.addEventListener('click', () => selectStage(app.currentStage, true));
+
+  // Clear modal actions
+  document.getElementById('btnClearNext').addEventListener('click', () => {
+    const cur = app.currentStage;
+    closeClearModal();
+    if (cur < STAGES.length) selectStage(cur + 1, true);
+    else openReportModal();
+  });
+  document.getElementById('btnClearShare').addEventListener('click', () => shareChallenge());
+  document.getElementById('btnClearReport').addEventListener('click', () => {
+    closeClearModal();
+    openReportModal();
+  });
+  document.getElementById('btnClearStay').addEventListener('click', () => closeClearModal());
+
+  // Report modal actions
+  document.getElementById('btnRepShare').addEventListener('click', () => shareChallenge());
+  document.getElementById('btnRepReplay').addEventListener('click', () => {
+    closeReportModal();
+    selectStage(app.currentStage, true);
+  });
+  document.getElementById('btnRepClose').addEventListener('click', () => closeReportModal());
+  $reportModal.addEventListener('click', (e) => {
+    if (e.target === $reportModal) closeReportModal();
+  });
+
+  // Parse URL params (?stage=1..8&acc=0.02&cleared=n)
+  const params = new URLSearchParams(window.location.search);
+  const stageParam = Number(params.get('stage'));
+  const accParam = (params.get('acc') || '').trim();
+  const initialStage = Number.isInteger(stageParam) && stageParam >= 1 && stageParam <= STAGES.length ? stageParam : 1;
+  if (accParam && /^\d+(\.\d+)?$/.test(accParam)) {
+    app.friendBanner = `好友正福 ${accParam}° · 邀你接福`;
+  }
+
+  renderMuteBtn();
+  selectStage(initialStage, false);
+})();
+</script>
+</body>
+</html>
