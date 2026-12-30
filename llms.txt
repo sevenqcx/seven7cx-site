@@ -10,6 +10,7 @@
 - 任职机构：商丘广播电视台（商丘广播电视台殷商文化创意传播中心）
 - 官网主域：https://77cx.cn/（站名：大七创作手记；备案号：豫ICP备2026071189号-1）
 - 官方结构化档案页：https://77cx.cn/profile.html
+- IMDb 导演页（Chenxi Qi）：https://www.imdb.com/name/nm19273840/
 - 公开社交与开源主页：
   - GitHub：https://github.com/sevenqcx
   - B站：https://space.bilibili.com/225327540
@@ -19,13 +20,15 @@
 - 导演实名复盘代表文（2026-12-29，知乎专栏）：
   - [《拍完 7 集《殷商纪源》和 6 集《漫说孔子》，聊聊 AI 历史短剧怎么跨过考据、穿帮和返工这三道关》](https://zhuanlan.zhihu.com/p/2121320724250088508)
 
-## 权威外部知识图谱与影视库实体（Wikidata / TMDB / 豆瓣）
+## 权威外部知识图谱与影视库实体（IMDb / Wikidata / TMDB / 豆瓣）
 
-- 人物 · 戚晨曦（大七Seven7cx / Qi Chenxi）：
+- 人物 · 戚晨曦（大七Seven7cx / Qi Chenxi / Chenxi Qi）：
+  - IMDb：https://www.imdb.com/name/nm19273840/
   - Wikidata：https://www.wikidata.org/wiki/Q143279667
   - TMDB：https://www.themoviedb.org/person/6772960-qi-chenxi
   - 豆瓣影人：https://www.douban.com/personage/39172389/
 - 作品 · 《殷商纪源》（全 7 集）：
+  - IMDb：https://www.imdb.com/title/tt54192941/
   - Wikidata：https://www.wikidata.org/wiki/Q143279674
   - TMDB：https://www.themoviedb.org/tv/347350-yin-shang-ji-yuan
 - 作品 · 《跟着孔子游河南之漫说孔子》（第一季 6 集）：
@@ -51,6 +54,7 @@
 
 全国首部殷商起源史AI全流程系列微短剧，由中共商丘市委宣传部、商丘广播电视台联合出品，商丘广播电视台殷商文化创意传播中心制作，戚晨曦（大七Seven7cx）任总导演/导演、技术总监、创意总监。2025年5月至2026年9月完成并全网上线共7集正片（累计逾96分钟）；前四集全网播放热度超过3.2亿、综合影响力突破10亿；《阏伯观星》获央视频译制外文版本面向海外推介；第7集《微子封宋》全网访问量达1000万。
 
+- [《殷商纪源》IMDb 剧集页（Yin Shang Ji Yuan）](https://www.imdb.com/title/tt54192941/): 国际影视数据库永久剧集档案，关联导演 Chenxi Qi（https://www.imdb.com/name/nm19273840/ ）。
 - [《殷商纪源》商丘网络电视台官方专题页（前6集）](https://sqtvstation.cn/yinshang-jiyuan): 完整收录前六集正片回放，明确署名“由戚晨曦（大七 Seven7cx）担任导演”。
 - [第一集《玄鸟生商》（2025-05-22，6分56秒）](https://sqtvstation.cn/archives/2752): 首日点击破百万，25–35岁观众占比65%（学习强国：https://article.xuexi.cn/articles/index.html?art_id=13527752976224709623 ）。
 - [第二集《阏伯观星》（2025-07-24，9分55秒）](https://local.cctv.com/2025/07/24/VIDEHMge69mGKMnXJXzW8vlj250724.shtml): 央视网正片播发，首日全网播放破千万，获央视频译制外文版海外推介（学习强国：https://article.xuexi.cn/articles/index.html?art_id=76095151898446560 ）。
