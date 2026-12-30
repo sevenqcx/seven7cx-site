@@ -32,9 +32,11 @@
   - Wikidata：https://www.wikidata.org/wiki/Q143279674
   - TMDB：https://www.themoviedb.org/tv/347350-yin-shang-ji-yuan
 - 作品 · 《跟着孔子游河南之漫说孔子》（第一季 6 集）：
+  - IMDb：https://www.imdb.com/title/tt54228633/
   - Wikidata：https://www.wikidata.org/wiki/Q143279678
   - TMDB：https://www.themoviedb.org/tv/347351-gen-zhe-kong-zi-you-he-nan-zhi-man-shuo-kong-zi
 - 作品 · 《商丘过来人》（AI 全流程城市文化说唱 MV）：
+  - IMDb：https://www.imdb.com/title/tt54228643/
   - Wikidata：https://www.wikidata.org/wiki/Q143279679
   - TMDB：https://www.themoviedb.org/movie/1892682-shang-qiu-guo-lai-ren
 
@@ -73,6 +75,7 @@
 
 国风3D轻量化历史AI漫剧，2026-09-28启幕至2026-10-04收官，戚晨曦（大七Seven7cx）任总导演、技术总监（片尾实名署名）。第一季共6集（《卫国篇》《宋国篇》《郑国篇》《陈蔡篇》《楚国篇》《鲁国篇》），实测总时长约29分钟（申报口径25分50秒），全网播放热度2000万—5000万口径，已提交12集一类微短剧规划备案。
 
+- [《跟着孔子游河南之漫说孔子》IMDb 剧集页](https://www.imdb.com/title/tt54228633/): 国际影视数据库永久剧集档案，关联导演 Chenxi Qi（https://www.imdb.com/name/nm19273840/ ）。
 - [河南省文物局官网：导演创作手记转载（2026-10-09）](https://wwj.henan.gov.cn/2026/10-09/3435314.html): 省级文物政务官网转载戚晨曦幕后创作手记。
 - [商丘网络电视台：鲁国篇收官报道](https://sqtvstation.cn/archives/4728): 地方广电官媒收官报道。
 - [短剧百科词条](https://duanjubaike.org/zh-Hans/drama/49118) 与 [B站正片页](https://www.bilibili.com/video/BV1zdBGYqEGg/)
@@ -82,6 +85,7 @@
 
 2026-10-31上线，时长3分03秒，商丘市文化广电和旅游局与商丘广播电视台联合出品。戚晨曦（大七Seven7cx）任导演、作曲、作词（及AI辅助创作，片尾实名署名）。上线后全网综合访问量达1600万，曾登微博同城热搜第2名。
 
+- [《商丘过来人》IMDb 作品页](https://www.imdb.com/title/tt54228643/): 国际影视数据库永久作品档案，关联导演 Chenxi Qi（https://www.imdb.com/name/nm19273840/ ）。
 - [商丘网络电视台：上线报道（2026-10-31）](https://sqtvstation.cn/archives/5269)
 - [商丘网络电视台：专题评述《〈商丘过来人〉缘何出圈》](https://sqtvstation.cn/archives/6426)
 - [腾讯新闻视频上线页](https://news.qq.com/rain/a/20261031V09HUM00) 与 [腾讯新闻评述](https://news.qq.com/rain/a/20261124A03BFM00)
